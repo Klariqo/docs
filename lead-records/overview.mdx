@@ -1,0 +1,89 @@
+---
+title: "Lead records"
+description: "A Klariqo lead record is a signed, timestamped record of the moment a visitor gave consent on your web form. How publishers capture them, and how buyers keep them."
+---
+
+A lead record is a signed, timestamped record of one consent moment on a web form. When a visitor submits your form with the permission box ticked, Klariqo records what they were shown and what they ticked, signs it, and seals it with an independent timestamp. The record gets one link, and that link travels with the lead to whoever receives it.
+
+There are two sides to a lead record:
+
+- **Publishers** own the form. Capturing records is free.
+- **Buyers** receive the lead. A buyer can keep the record, so the evidence stays available to them for five years.
+
+<Note>
+A lead record is evidence of what happened on the form. It doesn't make anyone compliant, and it isn't legal advice. What it gives you is a record you can check without trusting Klariqo.
+</Note>
+
+## What a record contains
+
+<Steps>
+  <Step title="The site and the form">
+    The verified site the form was on, and the exact version of the form setup that was used.
+  </Step>
+  <Step title="The consent wording">
+    The exact consent text the visitor was shown, byte for byte. The record carries its fingerprint, and the download includes the text itself.
+  </Step>
+  <Step title="What was ticked">
+    That the permission checkbox was ticked, and which contact choices were ticked (for example, phone or email), if your form has them.
+  </Step>
+  <Step title="When">
+    The moment the visitor submitted, and the moment Klariqo received it.
+  </Step>
+  <Step title="The seal">
+    Klariqo's signature over the record. The record is then sealed into a batch that carries an RFC 3161 trusted timestamp from DigiCert, an independent authority.
+  </Step>
+</Steps>
+
+## What it doesn't capture
+
+Nothing is read until the visitor submits the form with the permission box ticked. Then only the fields you set up are read. There's no session recording, no screen replay, no keystroke capture, and no browsing history. The visitor's phone number isn't stored in the record.
+
+## Set up your form (publishers)
+
+<Steps>
+  <Step title="Verify your site">
+    Add your site in the **Lead records** section of your dashboard, then add the DNS TXT record it shows you. This proves you control the domain. Records can only be captured on verified sites.
+  </Step>
+  <Step title="Paste the snippet">
+    Add the one-line script your dashboard gives you to the page with your form. It carries your install key, so there's nothing else to configure in the code.
+  </Step>
+  <Step title="Point Klariqo at your form">
+    Open the picker from your dashboard. It opens your own page, where you click the consent wording, the permission checkbox and, if you have them, the contact choices and the phone field. You can also enter the form details by hand.
+  </Step>
+  <Step title="Send a test record">
+    Run the install check from your dashboard. It creates a record labelled as a test through the same signing and timestamping path. Test records can never be kept by a buyer.
+  </Step>
+</Steps>
+
+## How the link reaches the buyer
+
+When a visitor submits, the snippet adds two hidden fields to your form, so they travel in whatever you already post:
+
+| Field | What it holds |
+|---|---|
+| `klr_url` | The lead record's link |
+| `klr_status` | `issued` when the link is there, or a short reason code when it isn't |
+
+Your form is never blocked. The snippet waits up to three seconds for the link. If it doesn't arrive in time, the lead goes out as normal with an empty `klr_url`, and `klr_status` says why.
+
+The same link works for every recipient. There's no setup per buyer or per network.
+
+## The record link
+
+Anyone with the link can open the record's public page. It shows that the lead record exists, the date it was issued, whether its timestamp is complete, and whether it can still be kept. It shows no personal data.
+
+## Keep a record (buyers)
+
+A buyer keeps a record from their Klariqo account, using the record's link.
+
+- **When.** A record can be kept for 90 days after it was captured.
+- **For how long.** Each keep holds the evidence for five years from when you kept it.
+- **Price.** Keeping is charged per record from your prepaid balance. Your first 10,000 records are free, once, shared with your recorded calls. Current prices are on [the pricing page](https://klariqo.com/pricing/).
+- **Once per record.** Keeping the same record again, or retrying a keep, never charges twice.
+- **If the price changes** between seeing it and confirming (for example, your last free record was just used), nothing is charged. You see the new price and confirm again.
+- **If the timestamp is still completing**, try again shortly.
+- **Test records and records whose proof failed** can't be kept.
+
+## Download and verify
+
+A kept record downloads as a bundle you can check yourself with standard tools, without trusting Klariqo. See [verify a lead record](/lead-records/verify-a-lead-record).

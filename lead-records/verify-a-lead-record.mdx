@@ -1,0 +1,43 @@
+---
+title: "Verify a lead record"
+description: "What is in a kept lead record's download, and how to check it yourself with standard tools, without trusting Klariqo."
+---
+
+When you keep a lead record, you can download its evidence as a ZIP bundle. Everything in it can be checked with standard, open tools. The bundle's `README.txt` has the exact commands for that record. This page explains what each check proves.
+
+## What's in the bundle
+
+| File | What it is |
+|---|---|
+| `statement.jws` | The signed lead record, exactly as issued |
+| `disclosure.txt` | The exact consent wording the visitor saw |
+| `proof.json` | A Merkle proof (RFC 9162) that the record is in the timestamped batch |
+| `batch.tsr` | The DigiCert RFC 3161 timestamp over that batch |
+| `keys-<version>.json` and `.tsr` | Klariqo's signing-key history, with its own DigiCert timestamp |
+| `*-tsa-chain.pem` | The timestamp authority's certificates (the root isn't included, on purpose) |
+| `*-ocsp-original.der` and `*-ocsp-capture.jws` | The certificate status response captured for each timestamp, and Klariqo's signed note of when it was captured |
+| `README.txt` | The step-by-step commands for this record |
+
+## The checks
+
+<Steps>
+  <Step title="Trust nothing from the bundle">
+    Fetch Klariqo's published key list from the address in the README and confirm it matches the bundle's copy byte for byte. Take the timestamp authority's root certificate from your own trust store, not from the bundle.
+  </Step>
+  <Step title="The signature and the wording">
+    Check the record's signature with the key it names, and that the key was valid when the record was received. Then check that the fingerprint of `disclosure.txt` matches the one in the record. A match means this is exactly the wording the visitor saw.
+  </Step>
+  <Step title="Inclusion">
+    Use `proof.json` to recompute the batch's Merkle root from the record. It must match. This proves the record was part of the batch that was timestamped.
+  </Step>
+  <Step title="The timestamps">
+    Verify both DigiCert timestamps with OpenSSL, as of their own time. This proves the batch, and Klariqo's key list, existed at that moment. It still works after the authority's certificates expire.
+  </Step>
+  <Step title="Certificate status">
+    Check the captured status response: that it says the timestamp authority's certificate was good, who signed it, and that its times fit the rules in the README. Any later revocation evidence is included and explained there too.
+  </Step>
+</Steps>
+
+<Note>
+These checks prove what was recorded on the form, and when. They don't prove who the visitor was, or that a lead was used lawfully. Klariqo provides the evidence; how you rely on it is your decision.
+</Note>

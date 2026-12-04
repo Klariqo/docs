@@ -54,6 +54,13 @@
         ]
       },
       {
+        "group": "Lead records",
+        "pages": [
+          "lead-records/overview",
+          "lead-records/verify-a-lead-record"
+        ]
+      },
+      {
         "group": "Call QA",
         "pages": [
           "call-qa/overview",
