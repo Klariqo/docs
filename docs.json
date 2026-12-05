@@ -49,6 +49,7 @@
           "compliance-records/signed-vcons",
           "compliance-records/verify-a-vcon",
           "compliance-records/verify-the-timestamp",
+          "compliance-records/klariqo-signing-certificate",
           "compliance-records/evidence-boundary",
           "compliance-records/find-calls-from-a-list"
         ]

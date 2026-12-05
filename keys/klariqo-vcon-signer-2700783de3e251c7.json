@@ -1,0 +1,17 @@
+{
+  "statement": "Klariqo production call-record signing certificate",
+  "publisher": "Klariqo",
+  "scope": "Production Klariqo Call Records (signed vCon files, JWS RS256 carrying the certificate in x5c). Demo records use a separate demo key and are not covered by this statement.",
+  "how_to_use": "A call record is attributable to this key when its JWS signature verifies AND the SHA-256 of the DER certificate decoded from x5c[0] of that same signature equals certificate_sha256 below. Klariqo publishes this self-signed certificate as its own; no outside certificate authority issued it.",
+  "key_id": "klariqo-2700783de3e251c7",
+  "certificate_sha256": "2700783de3e251c7adcec6b9f72ff51694f56be342667522391c254adb86016b",
+  "public_key_spki_sha256": "25d61b167190a856895d5cd9f4a7a06e0cee612c1322f1e1928de46635bf6fdf",
+  "certificate_subject": "CN=Klariqo vCon Signer, O=Klariqo",
+  "certificate_self_signed": true,
+  "certificate_valid_from": "2026-01-01T00:00:00Z",
+  "certificate_valid_to": "2028-01-01T00:00:00Z",
+  "first_production_use_per_klariqo_records": "2026-06-14",
+  "certificate_pem": "-----BEGIN CERTIFICATE-----\nMIIC7DCCAdSgAwIBAgIUbsQeLFhr6Fe342B3rLH3VcFu2XQwDQYJKoZIhvcNAQEL\nBQAwMDEcMBoGA1UEAwwTS2xhcmlxbyB2Q29uIFNpZ25lcjEQMA4GA1UECgwHS2xh\ncmlxbzAeFw0yNjAxMDEwMDAwMDBaFw0yODAxMDEwMDAwMDBaMDAxHDAaBgNVBAMM\nE0tsYXJpcW8gdkNvbiBTaWduZXIxEDAOBgNVBAoMB0tsYXJpcW8wggEiMA0GCSqG\nSIb3DQEBAQUAA4IBDwAwggEKAoIBAQChCBaxG6VOHT+23baIi8usGqPz954aI+1U\ncjy5YV9gnqgnhrpzHulYgHUa9X07QdEaz2dQIcCtdhHLT2dZihS3OZxXAG5qAXxp\nBOZn2LjTWFPpvUOQVsJGKfeFz3Tkxn4t9cwt/DgSm969jtPxC4FD0dTuQfrvlB9R\ncxnlul5ufdXPP4QfqZtcnx5UmTqZHU+Lp3aN83xaKoxvB/kH0QT9tmYwiy6nDPqh\nC4PF0QovwUlmjJff1xYzIYsl84T/1XUuaoHvb3GqkjK5qVgu9cDLkS4OamUtAnSv\nuXCcyF0WTSpQWX9WxyDZ5lcfH6M720hdmXTq6pNH9cebxAOnnKtZAgMBAAEwDQYJ\nKoZIhvcNAQELBQADggEBADcTn/g4Q89lozB/KQTb76KkLO12I7n7zYlyieLgLY2u\ntkukwF4+yx7baNQ+9haozkkGF2YeeEpL94/JgSSEntwfyNH+henM9gfup3X082Ly\njGzeToQvwEx6WifTZINgxL6VFFWGcHQTqjdwJ9KKumjGXp8jNzawpc/VI35UJbsL\nB0dcy0/BzQhM78xqId3Zis+LzSfDmjqNlEVp77Qn+BIICXUGXSd3cezu9EljLcyy\n6QKXDfELM8ruat5McT8q+SU45VmOCqOVJ+BUwJweKCFIdaDRQzMt6J9SJdCJW7wS\ndmlVex2nmBffm+SWikfTlYbDZ6zncBDm2nV6nSk0z34=\n-----END CERTIFICATE-----\n",
+  "statement_prepared_at": "2026-12-05T03:27:47Z",
+  "about_the_timestamp": "DigiCert has timestamped this exact file (RFC 3161). That shows these exact bytes existed no later than the timestamp time. It does not show when this statement became public, who controls the key, or when the key was first used."
+}
