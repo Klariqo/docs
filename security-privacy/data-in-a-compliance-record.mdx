@@ -22,6 +22,9 @@ This page describes the data shape at a high level. Examples are synthetic only.
   <Step title="Content hash">
     A SHA-512 content hash that fingerprints the recording.
   </Step>
+  <Step title="Lead record reference">
+    With automatic keeping enabled, a signed compliance record may include the ID of a lead record kept by your account, the SHA-256 fingerprint of its exact signed statement, and the dialer field where Klariqo read the reference when it imported the recording. The signed field capture omits the original link and its fingerprint. See [lead records inside compliance records](/lead-records/lead-records-in-call-records).
+  </Step>
   <Step title="QA result">
     With QA on, the quality and compliance review attached to the record. QA results can include statuses such as pass, needs_review, fail, not_applicable, or error.
   </Step>

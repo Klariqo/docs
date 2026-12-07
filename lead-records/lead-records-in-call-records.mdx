@@ -1,0 +1,49 @@
+---
+title: "Lead records inside compliance records"
+description: "Use automatic keeping to attach a reference to a kept lead record when Klariqo processes a recording from your dialer."
+---
+
+A lead record captures the wording registered for a form and the checkbox states reported at submission. When Klariqo processes a recording from a supported dialer connection, it can add a reference to the lead record in your signed compliance record. Automatic keeping is off by default.
+
+## How it works
+
+<Steps>
+  <Step title="Pass the lead record link to your dialer">
+    When a form submission includes a lead record link, it travels in `klr_url`. Map `klr_url` to a lead field in your dialer.
+  </Step>
+  <Step title="Klariqo reads the field when it imports the recording">
+    Klariqo reads the reference from the lead field you configured for the call. If your account already has an active keep and the evidence is available, Klariqo can reuse it without charging again or extending the keep. Otherwise, it can keep an eligible lead record for five years from the date of the new keep.
+  </Step>
+  <Step title="The signed compliance record can carry the reference">
+    The attachment includes the lead record ID, the SHA-256 fingerprint of its exact signed statement, and the dialer field it came from. It records that Klariqo read the field when it imported the recording, and includes the read time when available.
+  </Step>
+</Steps>
+
+A compliance record can be signed without the attachment. For example, the field may be empty, the lead record's proof may still be pending, or the keep may exceed your paid limit. Once Klariqo signs the compliance record, its contents are fixed.
+
+## Turn it on
+
+<Steps>
+  <Step title="Add the dialer field">
+    In **Settings** → **Fields**, add the lead field that holds `klr_url`, and set its **Buyers see** choice to **Fingerprint only**.
+  </Step>
+  <Step title="Choose the field and set a limit">
+    As the account owner, open **Lead records** → **Kept**. Under **Keep lead records automatically**, select the field under **Lead record link**, set a **Monthly limit**, and turn on automatic keeping to approve the displayed price.
+  </Step>
+</Steps>
+
+New keeps use any remaining allowance from your account's first 10,000 free records, shared with eligible call records. After that, a new lead record keep costs 1¢ from your prepaid balance. The limit applies to paid automatic keeps each calendar month in UTC. Set it to $0 to use only your remaining free allowance. If the paid price changes, new automatic keeps pause until the account owner approves the new price.
+
+## Check the reference
+
+1. Download the signed compliance record and [verify its signature](/compliance-records/verify-a-vcon). In the verified signed payload, find the attachment with `purpose` set to `klariqo_lead_record` and read its `statement_sha256` value.
+2. In **Lead records** → **Kept**, download the corresponding lead record. Compute the SHA-256 fingerprint of the extracted `statement.jws` file as downloaded. A match shows that the attachment refers to those exact signed statement bytes.
+3. [Verify the lead record's inclusion in its DigiCert-timestamped batch](/lead-records/verify-a-lead-record). If the compliance record has a DigiCert timestamp, [verify it separately](/compliance-records/verify-the-timestamp) against the original signed file.
+
+The lead record's contents are in its own download. The signed field capture omits the travelling link and its fingerprint. Public lookups of either record ID omit the association. Anyone you share the signed compliance record with can read the attachment.
+
+## What the reference shows
+
+The attachment records which lead record Klariqo found through the field you configured and that your account had an active keep when Klariqo added the reference. The signature binds that reference to the compliance record. A verified timestamp establishes that the matching file or batch existed by the stamped time.
+
+The dialer supplies the pairing. The reference alone cannot establish who submitted the form, who answered the call, or whether the recorded choices authorize the call.

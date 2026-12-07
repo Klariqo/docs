@@ -58,7 +58,8 @@
         "group": "Lead records",
         "pages": [
           "lead-records/overview",
-          "lead-records/verify-a-lead-record"
+          "lead-records/verify-a-lead-record",
+          "lead-records/lead-records-in-call-records"
         ]
       },
       {
