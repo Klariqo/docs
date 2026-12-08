@@ -1,0 +1,74 @@
+---
+title: "Keep lead records from your own system"
+description: "Use an account API key to keep a lead record when a lead arrives, then download its evidence file."
+---
+
+If you buy leads, your system can keep each lead record the moment the lead arrives, with no one signing in. Later, it can download the evidence file for any record you kept.
+
+## Before you start
+
+<Steps>
+  <Step title="Create an API key">
+    In the dashboard, go to **Lead records**, then **API keys**, and select **New key**. Name it and choose what it may do: **Keep**, **Download**, or both. Copy the key when it appears. It starts with `klq_` and is shown only once. Klariqo stores only a fingerprint of it. An account owner or admin can create and revoke keys.
+  </Step>
+  <Step title="Turn on Keeping by API">
+    On the same page, the account owner sets a monthly limit for paid keeps and turns on **Keeping by API**. Keeps use your free records first; free keeps don't count toward the limit. Downloading works without this switch.
+  </Step>
+</Steps>
+
+Send the key in the `Authorization` header as `Bearer klq_...`. Call the API from your server, never from a browser.
+
+## Keep a lead record
+
+```bash
+curl -X POST "https://klr-api.klariqo.com/v1/klr/<lead record ID or link>/retain" \
+  -H "Authorization: Bearer $KLARIQO_API_KEY" \
+  -H "Idempotency-Key: <a new UUID for this keep>"
+```
+
+You can use the lead record ID or the full lead record link that arrived with the lead. Generate one `Idempotency-Key` per keep and reuse it on every retry of that keep, so a retry never charges twice.
+
+A successful keep returns `200`:
+
+```json
+{
+  "klr_id": "klr_...",
+  "display_id": "KLR-....",
+  "status": "active",
+  "retained_at": "2026-12-08T10:15:02Z",
+  "retain_until": "2031-12-08T10:15:02Z",
+  "price_micros": 10000,
+  "price_source": "balance"
+}
+```
+
+`price_micros` is the price in millionths of a dollar. `price_source` is `free_allowance` when a free record was used.
+
+### When a keep doesn't go through
+
+| Status | Code | What to do |
+|---|---|---|
+| 409 | `timestamp_pending` | The record's timestamp proof isn't ready yet. Accept the lead, then retry later with the same `Idempotency-Key`, after the `Retry-After` seconds. |
+| 402 | `cap_reached`, `insufficient_funds`, `billing_hold` | Raise the monthly limit or add funds, then retry with the same key. |
+| 409 | `price_changed` | The price changed. The account owner approves the new price in the dashboard. |
+| 403 | `api_off` | Keeping by API is turned off for the account. |
+| 409 | `operation_conflict` | The `Idempotency-Key` was already used for a different record. Use a new UUID. |
+| 410 | `claim_window_closed`, `expired` | The record can no longer be kept. |
+| 404 | `not_found` | No such lead record. |
+| 401 / 403 | `unauthorized` / `forbidden` | The key is missing, revoked, or not allowed to keep records. |
+| 429 | `rate_limited` | Slow down and retry after `Retry-After` seconds. |
+
+## Download the evidence file
+
+```bash
+curl -o lead-record.zip "https://klr-api.klariqo.com/v1/klr/<lead record ID or link>/export" \
+  -H "Authorization: Bearer $KLARIQO_API_KEY"
+```
+
+You get the same evidence file as the dashboard download, for records your account kept. Anyone can check it offline with the steps inside the file. See [Verify a lead record](/lead-records/verify-a-lead-record).
+
+A `410 evidence_removed` means the evidence can no longer be served. A `503` means it is temporarily unavailable, so retry after `Retry-After` seconds.
+
+## Revoke a key
+
+Revoke a key in the dashboard at any time. A keep that was in progress either finishes before the revoke or is refused. Every request after that is refused.

@@ -59,7 +59,8 @@
         "pages": [
           "lead-records/overview",
           "lead-records/verify-a-lead-record",
-          "lead-records/lead-records-in-call-records"
+          "lead-records/lead-records-in-call-records",
+          "lead-records/keep-by-api"
         ]
       },
       {
