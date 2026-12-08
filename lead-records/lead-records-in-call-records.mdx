@@ -47,3 +47,16 @@ The lead record's contents are in its own download. The signed field capture omi
 The attachment records which lead record Klariqo found through the field you configured and that your account had an active keep when Klariqo added the reference. The signature binds that reference to the compliance record. A verified timestamp establishes that the matching file or batch existed by the stamped time.
 
 The dialer supplies the pairing. The reference alone cannot establish who submitted the form, who answered the call, or whether the recorded choices authorize the call.
+
+## Download a lead record with its calls
+
+In **Lead records** → **Kept**, select **Download with calls** on a kept lead record. You get one ZIP file:
+
+- `lead-record/`: the lead record's own evidence, the same as its regular download. Start with `START-HERE.pdf`.
+- `call-records/`: each compliance record that carries this lead record's reference, as the exact signed file Klariqo published, with its DigiCert timestamp token.
+- `chain-manifest.jws`: a list of those records in the order Klariqo added them, signed with the same published key as the lead record. Each entry includes its position and the fingerprint of the previous entry.
+- `VERIFY-THE-CHAIN.txt`: step-by-step checks for your technical expert, all done offline.
+
+The list shows the compliance records that Klariqo linked to this lead record in your account. It is in the order Klariqo added them, which can differ from the order the calls were dialed. Removing, replacing or reordering an entry breaks the fingerprint links. The file does not show calls that never reached Klariqo, and a later download can include records added since.
+
+The download is available to the account owner, as with other call record downloads.
