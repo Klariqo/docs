@@ -24,7 +24,7 @@ Your Genesys admin does this part. They need the **OAuth > Client > Add** permis
     Go to **Menu**, then **IT and Integrations**, then **OAuth**, and click **Add client**. In some orgs this is under **Admin**, then **Integrations**, then **OAuth**. Name it `Klariqo (read-only)` and choose the grant type **Client Credentials**. Genesys explains each field in its [OAuth client guide](https://help.genesys.cloud/articles/create-an-oauth-client/).
   </Step>
   <Step title="Assign the role, and check its divisions">
-    Turn on the role you created. Each role on the client is tied to a division. Include every division whose calls you want covered, not just the Home division. If a division is missing, Klariqo can't see its calls.
+    Turn on the role you created. Each role on the client is tied to a division, and Genesys starts with the Home division only. Add every other division whose calls you want covered. If a division is missing, Klariqo can't see its calls.
   </Step>
   <Step title="Leave the allowed IP addresses empty">
     Klariqo doesn't connect to Genesys from a fixed IP address, so a limit here would block it. Keep the default token duration.
@@ -65,6 +65,7 @@ Records are made from calls after you connect. Earlier calls are not imported.
 | The login couldn't download a recording | Check the **Recording > Recording > View** permission, and the role's Divisions. |
 | Nothing to check yet | The login works, but it found no completed calls from the last 7 days. If your team made calls, check the role's Divisions. |
 | Recordings aren't ready yet | Genesys can take a little while after a call ends. Test again later. |
+| This is on our side, not your login | Your login isn't the problem. Try again in a few minutes. |
 
 Still stuck? Email [hello@klariqo.com](mailto:hello@klariqo.com) with the result you see. Never send us your Client secret by email.
 
