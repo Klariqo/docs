@@ -79,6 +79,7 @@
         "pages": [
           "dialer-integrations/overview",
           "dialer-integrations/connect-vicidial",
+          "dialer-integrations/connect-genesys",
           "dialer-integrations/fix-a-connection-test",
           "dialer-integrations/field-enrichment",
           "dialer-integrations/connect-vicidial-voice",

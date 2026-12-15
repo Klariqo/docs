@@ -1,0 +1,78 @@
+---
+title: "Connect Genesys Cloud"
+description: "Connect Klariqo to Genesys Cloud with a read-only login, so your completed calls become signed, independently timestamped call records."
+---
+
+Klariqo reads your completed calls and their recordings from Genesys Cloud, and turns each one it successfully processes into a signed call record. The login is read-only. Klariqo never places calls and never changes your Genesys setup.
+
+You need two people for this, or one person with both roles: the owner of your Klariqo account, and a Genesys Cloud admin.
+
+## Step 1: create a login in Genesys Cloud
+
+Your Genesys admin does this part. They need the **OAuth > Client > Add** permission.
+
+<Steps>
+  <Step title="Create a role with two permissions">
+    Create a role, for example `Klariqo read-only`, with:
+
+    - **Analytics > Conversation Detail > View**, to find your completed calls.
+    - **Recording > Recording > View**, to download their recordings.
+
+    Then assign that role to yourself. Genesys only lets you give an OAuth client a role that you hold.
+  </Step>
+  <Step title="Add an OAuth client">
+    Go to **Menu**, then **IT and Integrations**, then **OAuth**, and click **Add client**. In some orgs this is under **Admin**, then **Integrations**, then **OAuth**. Name it `Klariqo (read-only)` and choose the grant type **Client Credentials**. Genesys explains each field in its [OAuth client guide](https://help.genesys.cloud/articles/create-an-oauth-client/).
+  </Step>
+  <Step title="Assign the role, and check its divisions">
+    Turn on the role you created. Each role on the client is tied to a division. Include every division whose calls you want covered, not just the Home division. If a division is missing, Klariqo can't see its calls.
+  </Step>
+  <Step title="Leave the allowed IP addresses empty">
+    Klariqo doesn't connect to Genesys from a fixed IP address, so a limit here would block it. Keep the default token duration.
+  </Step>
+  <Step title="Save, and copy the secret straight away">
+    Copy the **Client ID** and the **Client secret** before you click **Finish**. Genesys shows the secret only once. If you lose it, generate a new one on the same client.
+  </Step>
+  <Step title="Note your region">
+    The address you use to sign in to Genesys shows your region. For example, `apps.mypurecloud.com` is US East, and `apps.mypurecloud.de` is Europe (Frankfurt).
+  </Step>
+</Steps>
+
+## Step 2: connect it in Klariqo
+
+<Steps>
+  <Step title="Choose Genesys Cloud">
+    In your Klariqo dashboard, start the dialer setup and pick **Genesys Cloud**.
+  </Step>
+  <Step title="Enter the three values">
+    Pick your region, then paste the Client ID and the Client secret. The secret is stored encrypted and is never shown again.
+  </Step>
+  <Step title="Confirm your authorization">
+    Confirm that these calls were lawfully recorded and that you are authorized to submit them.
+  </Step>
+  <Step title="Test the connection">
+    The test signs in, looks for your recent calls, and downloads a recording. When it passes, Klariqo starts collecting your completed calls.
+  </Step>
+</Steps>
+
+Records are made from calls after you connect. Earlier calls are not imported.
+
+## What each test result means
+
+| Result | What to do |
+| --- | --- |
+| Genesys didn't accept the Client ID and secret for this region | Check all three values with your admin. A correct login with the wrong region also fails here. |
+| The login couldn't see your calls | Check that the role has both permissions and covers the Divisions these calls are in. |
+| The login couldn't download a recording | Check the **Recording > Recording > View** permission, and the role's Divisions. |
+| Nothing to check yet | The login works, but it found no completed calls from the last 7 days. If your team made calls, check the role's Divisions. |
+| Recordings aren't ready yet | Genesys can take a little while after a call ends. Test again later. |
+
+Still stuck? Email [hello@klariqo.com](mailto:hello@klariqo.com) with the result you see. Never send us your Client secret by email.
+
+## Good to know
+
+- **One Genesys org per Klariqo account.** Once calls have been found, the region and Client ID can't be changed from the dashboard. You can still replace the secret. To move to a different org, contact us.
+- **Your own dialer fields** can't be added to Genesys call records. [Field enrichment](/dialer-integrations/field-enrichment) works with VICIdial.
+
+<Warning>
+  Klariqo processes recordings you provide and warrant you have the right to review. Signed records support evidence, provenance, and audit-readiness. They do not make you compliant, do not prove consent by themselves, and do not replace review by your counsel.
+</Warning>

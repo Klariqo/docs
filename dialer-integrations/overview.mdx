@@ -1,15 +1,18 @@
 ---
 title: "Dialer integrations"
-description: "How Klariqo sits on top of the dialer you already run, on VICIdial, for compliance and QA, with optional voice AI."
+description: "How Klariqo sits on top of the dialer you already run, on VICIdial or Genesys Cloud, for compliance and QA, with optional voice AI on VICIdial."
 ---
 
-Klariqo connects to the dialer you already run. It does not replace your dialer, your campaigns, or your agents. It joins as a layer on top. Most customers connect for **compliance and QA**, where Klariqo reviews your calls from their recordings and produces signed records. Klariqo can also run its **AI voice agent** on your dialer.
+Klariqo connects to the dialer you already run. It does not replace your dialer, your campaigns, or your agents. It joins as a layer on top. Most customers connect for **compliance and QA**, where Klariqo reviews your calls from their recordings and produces signed records. On VICIdial, Klariqo can also run its **AI voice agent**.
 
 ## Connect your dialer
 
 <CardGroup cols={2}>
   <Card title="VICIdial (compliance and QA)" icon="clipboard-check" href="/dialer-integrations/connect-vicidial">
     Review your calls for quality and compliance, with no AI on your calls. The default, lightest setup: recording access only.
+  </Card>
+  <Card title="Genesys Cloud (compliance and QA)" icon="cloud" href="/dialer-integrations/connect-genesys">
+    Turn your completed Genesys Cloud calls into signed call records, with a read-only login your admin creates.
   </Card>
   <Card title="VICIdial (voice AI)" icon="phone" href="/dialer-integrations/connect-vicidial-voice">
     Run Klariqo's AI voice agent on your VICIdial as a remote SIP agent. A heavier setup, done by your VICIdial administrator.
@@ -18,3 +21,7 @@ Klariqo connects to the dialer you already run. It does not replace your dialer,
     What each Test connection result means, and what to change.
   </Card>
 </CardGroup>
+
+## On another dialer?
+
+We build the connector with your team. Email [hello@klariqo.com](mailto:hello@klariqo.com) and tell us which dialer you run.

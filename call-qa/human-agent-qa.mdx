@@ -1,21 +1,21 @@
 ---
 title: "Human-agent QA"
-description: "How Klariqo reviews human-agent VICIdial calls from the recording against the same scorecard, and attaches QA results to the signed compliance record."
+description: "How Klariqo reviews human-agent calls from the recording against the same scorecard, and attaches QA results to the signed compliance record."
 ---
 
-Human-agent QA reviews calls handled by your human agents on VICIdial. Klariqo reviews those calls from the call recordings.
+Human-agent QA reviews calls handled by your human agents on VICIdial or Genesys Cloud. Klariqo reviews those calls from the call recordings.
 
 The same scorecard QA and sentiment analysis apply. This lets you use one operating ruleset across AI calls and human-agent calls.
 
 <Note>
-  Setting this up? See [Connect VICIdial](/dialer-integrations/connect-vicidial), then [turn on QA](/call-qa/turn-on-qa). It needs only recording access, not the SIP voice setup.
+  Setting this up? See [Connect VICIdial](/dialer-integrations/connect-vicidial) or [Connect Genesys Cloud](/dialer-integrations/connect-genesys), then [turn on QA](/call-qa/turn-on-qa). It needs only recording access, not the SIP voice setup.
 </Note>
 
 ## How human-agent QA works
 
 <Steps>
   <Step title="The human-agent call is recorded">
-    The review starts from the customer's VICIdial call recording.
+    The review starts from the customer's call recording.
   </Step>
   <Step title="The recording is transcribed">
     Klariqo transcribes the recording and attributes turns to the agent or the customer.
