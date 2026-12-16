@@ -28,6 +28,12 @@
     },
     "indexing": "all"
   },
+  "redirects": [
+    {
+      "source": "/compliance-records/third-party-witnessing",
+      "destination": "/compliance-records/verify-the-timestamp"
+    }
+  ],
   "navigation": {
     "pages": [
       {
