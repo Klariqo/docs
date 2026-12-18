@@ -54,7 +54,7 @@ The dialer supplies the pairing. The reference alone cannot establish who submit
 
 In **Lead records** → **Kept**, select **Download with calls** on a kept lead record. You get one ZIP file:
 
-- `START-HERE-TIMELINE.pdf`: one plain page, from the form to the signed calls, with each DigiCert time and file fingerprint. It's a readable summary of the signed files, ready to hand to a lawyer.
+- `START-HERE-TIMELINE.pdf`: one plain page, from the form to the signed calls, with DigiCert's times and each record's ID. It's a readable summary of the signed files, ready to hand to a lawyer.
 
 - `lead-record/`: the lead record's own evidence, the same as its regular download. Start with `START-HERE.pdf`.
 - `call-records/`: each compliance record that carries this lead record's reference, as the exact signed file Klariqo published, with its DigiCert timestamp token.
@@ -64,3 +64,5 @@ In **Lead records** → **Kept**, select **Download with calls** on a kept lead 
 The list shows the compliance records that Klariqo linked to this lead record in your account. It is in the order Klariqo added them, which can differ from the order the calls were dialed. Removing, replacing or reordering an entry breaks the fingerprint links. The file does not show calls that never reached Klariqo, and a later download can include records added since.
 
 The download is available to the account owner, as with other call record downloads.
+
+For one call, open the call: the **Lead record behind this call** card has **Download one-page summary**. It is the same page for that call alone, with the ID and SHA-256 fingerprint of both records.
