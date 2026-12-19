@@ -1,55 +1,25 @@
 ---
-title: "Voice AI connection troubleshooting"
-description: "Confirm Klariqo's voice AI is registered on your VICIdial and fix common SIP connection issues: registration failures, one-way audio, and codec mismatches."
+title: "Voice AI connection help"
+description: "Voice AI on VICIdial is set up and tested together with Klariqo. What to send us if a call does not connect, the audio is wrong, or a transfer goes to the wrong place."
 "og:image": "https://docs.klariqo.com/images/og/dialer-integrations-troubleshooting.png?v=5bd471e8"
 "twitter:image": "https://docs.klariqo.com/images/og/dialer-integrations-troubleshooting.png?v=5bd471e8"
 ---
 
-After you connect VICIdial for voice AI, Klariqo registers as a SIP peer on your system. This page helps you confirm it is working and resolve the common issues.
+Voice AI on VICIdial is set up and tested together with Klariqo (see [Connect VICIdial for voice AI](/dialer-integrations/connect-vicidial-voice)), so we work through any connection problem with your team.
 
 <Note>
-  This page is for the voice AI setup ([Connect VICIdial for voice AI](/dialer-integrations/connect-vicidial-voice)). If you connected for compliance and QA only, there is no SIP peer to register. See [fix a failed connection test](/dialer-integrations/fix-a-connection-test) instead.
+  If you connected for compliance and QA only, there is no voice connection to check. See [fix a failed connection test](/dialer-integrations/fix-a-connection-test) instead.
 </Note>
 
-## Confirm Klariqo is registered
+## What we check with you
 
-On your VICIdial server, run:
+- **The connection is refused or never comes up.** Usually a firewall, most often the one your cloud provider runs above the server.
+- **No audio, or audio one way.** Usually closed audio ports or a NAT setting on your server.
+- **The wrong script, or a transfer goes to the wrong place.** We check the configuration linked to your extension or transfer number.
 
-```text
-asterisk -rx "sip show peers" | grep klariqo
-```
+## What to send Klariqo
 
-You want to see the `klariqo-ai` peer with status `OK`. If it shows `UNKNOWN` or `UNREACHABLE`, Klariqo has not registered yet. Re-check the IP whitelist and that SIP was reloaded, then contact Klariqo.
-
-## "Extension unavailable" or "Agent not available"
-
-Work through these in order:
-
-- **Is the Klariqo IP whitelisted?** Confirm `35.232.23.234` is allowed on both the server firewall and the cloud-provider firewall.
-- **Was SIP reloaded?** Run `asterisk -rx "sip reload"`.
-- **Is the extension registered?** Run `asterisk -rx "sip show peers"` and look for `klariqo-ai`.
-- **Are Klariqo's packets arriving at all?** Run `tcpdump -ni any port 5060` while Klariqo tries to connect. Zero packets means a firewall, usually the cloud layer, is dropping them upstream. This is the most decisive test when everything looks right but registration keeps failing.
-
-## No audio or one-way audio
-
-- **Is the RTP port range open?** Open UDP ports `16384` to `32768` to the Klariqo IP.
-- **Is NAT configured?** Your Asterisk should have its external address set to the server's public IP.
-
-## Wrong AI script, or transfer goes to the wrong place
-
-Contact Klariqo with your extension name or your transfer extension number, and we will check the configuration linked to it.
-
-## Verify the transfer dialplan
-
-If you set up transfers, confirm the entry exists (replace `9999` with the extension you used):
-
-```text
-asterisk -rx "dialplan show 9999@default"
-```
-
-If nothing shows, the Carriers entry was not saved. Re-open the carrier in VICIdial Admin and confirm the Dialplan Entry field is filled in. The default context is `[default]`. If your install puts it elsewhere, swap the context name in the command.
-
-## What to send Klariqo if you are stuck
+[Contact us](https://klariqo.com/contact/) with:
 
 - A screenshot of your phone extension settings.
 - A screenshot of your remote agent settings.
