@@ -1,11 +1,11 @@
 ---
 title: "Compliance records"
-description: "What a Klariqo compliance record is, what it contains, and why the signed, timestamped, independently verifiable record is trustworthy without trusting us."
+description: "What a Klariqo compliance record is, what it contains, and what its signature and trusted timestamp let you check for yourself."
 "og:image": "https://docs.klariqo.com/images/og/compliance-records-overview.png?v=afe16135"
 "twitter:image": "https://docs.klariqo.com/images/og/compliance-records-overview.png?v=afe16135"
 ---
 
-Every recorded call on Klariqo produces a compliance record: a signed, independently verifiable account of the call that sits on top of the dialer you already run. This section explains what is in that record and why you can trust it.
+For each in-scope recorded call it successfully processes, Klariqo produces a compliance record: a signed, independently verifiable account of the call that sits on top of the dialer you already run. Some call records from June 2026 are not signed vCons, and call records created before August 2026 do not carry a DigiCert timestamp. This section explains what is in that record and what you can check yourself.
 
 If you read one page, read [the evidence chain](/compliance-records/evidence-chain). It walks a call from audio to verified record in one place.
 
@@ -16,26 +16,26 @@ If you read one page, read [the evidence chain](/compliance-records/evidence-cha
     Who was on the call and the conversation itself: the transcript, a reference to the recording, and the SHA-512 content hash that fingerprints that recording.
   </Step>
   <Step title="The analysis">
-    With [QA on](/call-qa/turn-on-qa), signed analysis is attached to the record: the quality and compliance review of the call, and its sentiment.
+    The signed record carries the transcript and the recording reference. With [QA on](/call-qa/turn-on-qa), the quality and compliance review and sentiment stay private in your account and are not part of the signed record.
   </Step>
   <Step title="The signature">
-    A JWS signature over the whole record, carrying Klariqo's signing certificate, so any later change is detectable.
+    A JWS signature over the record's content (the signed payload), carrying Klariqo's signing certificate, so any later change to the signed payload is detectable.
   </Step>
 </Steps>
 
 You can also bind selected fields from your dialer into the signed record, such as a consent reference or the disposition. See [add your dialer's fields](/dialer-integrations/field-enrichment).
 
-## Why you can trust it
+## What you can check
 
 <CardGroup cols={3}>
   <Card title="Signed" icon="signature" href="/compliance-records/signed-vcons">
-    Tamper-evident. Any edit after signing breaks the signature.
+    Tamper-evident. Any edit to the signed payload after signing breaks the signature.
   </Card>
   <Card title="Timestamped" icon="clock" href="/compliance-records/verify-the-timestamp">
-    An independent trusted timestamp from DigiCert proves the record existed at a point in time, without seeing its contents.
+    An independent trusted timestamp from DigiCert shows the exact signed file existed no later than the stamped time, without DigiCert seeing its contents. It is requested after signing and can be pending or fail.
   </Card>
   <Card title="Verifiable" icon="circle-check" href="/compliance-records/verify-a-vcon">
-    You can check any record yourself, no trust in Klariqo required.
+    You can check a signed record's signature yourself and compare its certificate with Klariqo's published one.
   </Card>
 </CardGroup>
 
@@ -44,5 +44,5 @@ You can also bind selected fields from your dialer into the signed record, such 
 Klariqo records are vCons, the IETF-track standard for a conversation record. Klariqo issues a signed call record; it does not own the standard. See [what is a vCon](/compliance-records/what-is-a-vcon).
 
 <Warning>
-  A compliance record is evidence and provenance, not a legal judgment. It proves what the record contains and that it was not altered. It does not make you compliant, and you remain responsible for your scripts, consent, retention, and counsel review. See [the evidence boundary](/compliance-records/evidence-boundary).
+  A compliance record is evidence and provenance, not a legal judgment. A valid signature shows the signed payload was not changed after signing. It does not make you compliant, and you remain responsible for your scripts, consent, retention, and counsel review. See [the evidence boundary](/compliance-records/evidence-boundary).
 </Warning>

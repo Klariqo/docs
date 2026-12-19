@@ -9,10 +9,10 @@ A Klariqo compliance record is strong evidence. It is not a legal verdict. Being
 
 ## What a record can show
 
-- The record's contents, the transcript, a reference to the recording, and any QA result and sentiment, exactly as they were signed.
-- That the record was not altered since it was signed.
-- That it was signed by Klariqo's published key (self-asserted).
-- That an independent authority (DigiCert) timestamped the record's fingerprint at a point in time.
+- The record's contents, the transcript and a reference to the recording, exactly as they were signed.
+- That the signed payload was not changed after it was signed, when the signature is valid. This covers the signed content, not the exact bytes of a file.
+- That it was signed with Klariqo's production key, when the certificate in that same valid signature matches Klariqo's [published production certificate](/compliance-records/klariqo-signing-certificate). The link between that key and Klariqo comes from Klariqo's own publication (self-asserted).
+- Where the record carries a DigiCert timestamp, that the exact timestamped file existed no later than the stamped time.
 
 ## What a record does not do
 
@@ -23,13 +23,13 @@ A Klariqo compliance record is strong evidence. It is not a legal verdict. Being
 
 ## Where your responsibility sits
 
-You own your scripts, your consent practices, your retention policy, and review by your counsel. Klariqo gives you a tamper-evident, independently verifiable record of what happened on the call. The compliance program around it is yours.
+You own your scripts, your consent practices, your retention policy, and review by your counsel. Klariqo gives you a tamper-evident, independently verifiable record of what the received recording and the signed record preserve about the call. The compliance program around it is yours.
 
 <CardGroup cols={2}>
   <Card title="The evidence chain" icon="link" href="/compliance-records/evidence-chain">
     See exactly what the record captures, end to end.
   </Card>
   <Card title="Verify a vCon" icon="circle-check" href="/compliance-records/verify-a-vcon">
-    Check any record's integrity yourself.
+    Check a signed record's signature yourself.
   </Card>
 </CardGroup>
