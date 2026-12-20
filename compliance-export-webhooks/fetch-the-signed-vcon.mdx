@@ -17,7 +17,7 @@ A webhook delivers a pointer, not the record itself. To get the record, fetch it
     Fetch the URL promptly. It returns the signed vCon, the full compliance record.
   </Step>
   <Step title="Verify it">
-    Check the signature, the same way the public verifier does, and confirm the recording's SHA-512 content hash in the record. See [verify a vCon](/compliance-records/verify-a-vcon).
+    Check the signature, the same way the public verifier does. See [verify a vCon](/compliance-records/verify-a-vcon). To check the audio: Hash the bytes of the recording referenced by the signed dialog using SHA-512. Encode the digest as unpadded base64url and prefix it with `sha512-`. Compare the resulting string with the recording dialog's `content_hash` in the verified payload. A normal hex SHA-512 output looks different even for the right file. The public verifier does not make this comparison.
   </Step>
 </Steps>
 
@@ -28,7 +28,7 @@ A webhook delivers a pointer, not the record itself. To get the record, fetch it
 
 <CardGroup cols={2}>
   <Card title="Verify a vCon" icon="circle-check" href="/compliance-records/verify-a-vcon">
-    How to check a signed record's integrity.
+    How to check a signed record's signature.
   </Card>
   <Card title="Verify signatures" icon="shield-check" href="/compliance-export-webhooks/verify-signatures">
     Confirm the webhook delivery itself.

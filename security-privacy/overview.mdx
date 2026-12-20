@@ -13,22 +13,22 @@ This page explains that split.
 
 <Steps>
   <Step title="Signs compliance records">
-    Klariqo signs a record for each recorded call. The record is signed with a JWS signature using RS256, and the signature carries Klariqo's signing certificate.
+    Klariqo signs a record for each in-scope recorded call it successfully processes. Some call records from June 2026 are not signed vCons. The record is signed with a JWS signature using RS256, and the signature carries Klariqo's signing certificate.
   </Step>
   <Step title="Makes changes detectable">
-    A signed record is tamper-evident. If the signed vCon is changed after signing, verification fails.
+    A signed record is tamper-evident. If the signed payload is changed after signing, signature verification fails.
   </Step>
   <Step title="Fingerprints the recording">
     A SHA-512 content hash fingerprints the recording inside the record. This helps tie the record to the recording content.
   </Step>
   <Step title="Secures dialer connections">
-    Recording connections use HTTPS by default. Plain HTTP is refused unless your account owner accepts the risk for that address. Voice AI connections use SIP digest authentication, and audio to Klariqo travels over an encrypted WebSocket.
+    Recording connections use HTTPS by default. Plain HTTP is refused unless your account owner accepts the risk for that address. Voice AI setup is handled with the Klariqo team.
   </Step>
   <Step title="Stores recordings encrypted">
     Recordings are kept in encrypted storage.
   </Step>
-  <Step title="Applies a trusted timestamp">
-    Klariqo obtains an RFC 3161 trusted timestamp from DigiCert over the record's fingerprint, proving the record existed at a point in time. DigiCert does not receive the transcript, audio, phone numbers, or QA content.
+  <Step title="Requests a trusted timestamp">
+    After signing, Klariqo requests an RFC 3161 trusted timestamp from DigiCert over the signed record's fingerprint, showing the exact signed file existed no later than the stamped time. Timestamping can be pending or fail, and call records created before August 2026 do not carry one. DigiCert does not receive the transcript, audio, phone numbers, or QA content.
   </Step>
 </Steps>
 

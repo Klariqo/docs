@@ -10,16 +10,16 @@ The public verifier at [verify.klariqo.com](https://verify.klariqo.com/?tab=vcon
 ## What this means
 
 - When you paste or upload a record, it is verified locally in your browser. The record is not sent to Klariqo or to any server.
-- The verifier works on any vCon, not only Klariqo's, and you do not need a Klariqo account to use it.
+- The verifier checks signed vCons in the format it supports (a JWS with a `payload` and `signatures`), not only Klariqo's, and you do not need a Klariqo account to use it. A signature without an embedded certificate, or in a format it does not support, cannot be checked there.
 - Because the check is local, you can verify a record that contains sensitive call content without exposing that content to anyone.
 
 ## Why it is built this way
 
-Verification is only trustworthy if you do not have to trust the verifier. Running it in your browser means you can confirm a record's integrity yourself, independently, without handing the record to a third party.
+Running the check in your browser keeps the record private: you can check a record's signature without handing the record to Klariqo or any other third party. That is a privacy benefit. If you do not want to rely on the verifier's result, you can repeat the same JWS signature check with standard tools.
 
 <CardGroup cols={2}>
   <Card title="Verify a vCon" icon="circle-check" href="/compliance-records/verify-a-vcon">
-    Check a record's integrity, step by step.
+    Check a record's signature, step by step.
   </Card>
   <Card title="Signed vCons" icon="signature" href="/compliance-records/signed-vcons">
     What the signature proves.

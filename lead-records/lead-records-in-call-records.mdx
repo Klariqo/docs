@@ -5,7 +5,7 @@ description: "Use automatic keeping to attach a reference to a kept lead record 
 "twitter:image": "https://docs.klariqo.com/images/og/lead-records-lead-records-in-call-records.png?v=f34bb100"
 ---
 
-A lead record captures the wording registered for a form and the checkbox states reported at submission. When Klariqo processes a recording from a supported dialer connection, it can add a reference to the lead record in your signed compliance record. Automatic keeping is off by default.
+A lead record captures the wording registered for a form and the checkbox states reported at submission. When Klariqo processes a recording from a supported dialer connection, it can add a reference to the lead record in your signed compliance record. Automatic keeping is off by default. This works with VICIdial today. The attachment's `statement_sha256` is the lowercase hexadecimal SHA-256 digest of the exact `statement.jws` bytes. A call record joins the chain only when its signed attachment matches the kept lead record and its timestamp evidence is eligible. There's no separate chain fee: you pay for the lead record keep and the call record as usual.
 
 ## How it works
 
@@ -55,9 +55,8 @@ The dialer supplies the pairing. The reference alone cannot establish who submit
 In **Lead records** → **Kept**, select **Download with calls** on a kept lead record. You get one ZIP file:
 
 - `START-HERE-TIMELINE.pdf`: one plain page, from the form to the signed calls, with DigiCert's times and each record's ID. It's a readable summary of the signed files, ready to hand to a lawyer.
-
 - `lead-record/`: the lead record's own evidence, the same as its regular download. Start with `START-HERE.pdf`.
-- `call-records/`: each compliance record that carries this lead record's reference, as the exact signed file Klariqo published, with its DigiCert timestamp token.
+- `call-records/`: the eligible linked call records included in this chain snapshot, with their exact signed files and DigiCert timestamp tokens.
 - `chain-manifest.jws`: a list of those records in the order Klariqo added them, signed with the same published key as the lead record. Each entry includes its position and the fingerprint of the previous entry.
 - `VERIFY-THE-CHAIN.txt`: step-by-step checks for your technical expert, all done offline.
 

@@ -1,39 +1,39 @@
 ---
 title: "Signed vCons"
-description: "How a JWS RS256 signature over a Klariqo vCon makes the record tamper-evident, what integrity and self-asserted origin prove, and what they do not prove."
+description: "How a JWS RS256 signature over a Klariqo vCon makes the signed payload tamper-evident, what integrity and attribution to Klariqo's published certificate prove, and what they do not prove."
 "og:image": "https://docs.klariqo.com/images/og/compliance-records-signed-vcons.png?v=5a4cdb2b"
 "twitter:image": "https://docs.klariqo.com/images/og/compliance-records-signed-vcons.png?v=5a4cdb2b"
 ---
 
-Every Klariqo compliance record is signed so that any change to it is detectable. This page explains what the signature is, and what it does and does not prove.
+Klariqo signs the compliance record for each in-scope call it successfully processes, so that any change to the signed payload is detectable. Some call records from June 2026 are not signed vCons. This page explains what the signature is, and what it does and does not prove.
 
 ## How the signature works
 
 <Steps>
   <Step title="The recording is fingerprinted">
-    A SHA-512 content hash is computed over the recording and stored in the record. It ties the record to that exact audio.
+    A SHA-512 content hash is computed over the recording and stored in the record. To check a recording against it: Hash the bytes of the recording referenced by the signed dialog using SHA-512. Encode the digest as unpadded base64url and prefix it with `sha512-`. Compare the resulting string with the recording dialog's `content_hash` in the verified payload. A normal hex SHA-512 output looks different even for the right file. The public verifier does not make this comparison for you.
   </Step>
   <Step title="The record is signed">
-    A JWS signature (RS256) is computed over the whole record. The signature carries Klariqo's signing certificate, so a verifier has what it needs to check it.
+    A JWS signature (RS256) is computed over the record's content, the signed payload. The signature carries Klariqo's signing certificate in its `x5c` header, so a verifier has what it needs to check it.
   </Step>
   <Step title="Tampering becomes visible">
-    Any later change to the record, even a single character, makes the signature fail verification. There is no silent edit.
+    Any later change to the signed payload, even a single character, makes the signature fail verification. The signature covers the payload, not the exact bytes of a downloaded file: a record still verifies after its outer JSON is reformatted. Where a record carries a [trusted timestamp](/compliance-records/verify-the-timestamp), that timestamp covers the exact file bytes.
   </Step>
 </Steps>
 
 ## What the signature proves
 
-- **Integrity.** The record is exactly what was signed, unchanged. This is the strong, independent guarantee.
-- **Origin, self-asserted.** It was signed by Klariqo's published key. Self-asserted means we publish our key and you can check a record was signed by it. Klariqo is not a certificate authority, and the signature does not chain to a government or third-party root.
+- **Integrity of the signed payload.** A valid JWS signature shows the signed payload has not changed since it was signed. This check needs nothing from Klariqo.
+- **Attribution to Klariqo, self-asserted.** When the signature is valid and the SHA-256 fingerprint of the certificate in that same signature (`x5c[0]`) matches Klariqo's [published production certificate](/compliance-records/klariqo-signing-certificate), the payload was signed with Klariqo's production key. The link between that key and Klariqo comes from Klariqo's own publication. Klariqo is not a certificate authority, and the certificate does not chain to a government or third-party root. A certificate that does not match leaves attribution unresolved. It does not show that someone else signed.
 
 ## What it does not prove
 
 <Warning>
-  A valid signature proves the record's integrity and origin. It is not a legal judgment. It does not by itself make a call lawful, prove consent, or make you compliant. See [the evidence boundary](/compliance-records/evidence-boundary).
+  A valid signature with a matching certificate shows the signed payload is unchanged and was signed with Klariqo's published production key. It is not a legal judgment. It does not by itself make a call lawful, prove consent, or make you compliant. See [the evidence boundary](/compliance-records/evidence-boundary).
 </Warning>
 
 ## Verify it yourself
 
 <Card title="Verify a vCon" icon="circle-check" href="/compliance-records/verify-a-vcon">
-  Paste or upload any record and check the signature in your browser.
+  Paste or upload a signed record and check the signature in your browser.
 </Card>

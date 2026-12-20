@@ -1,6 +1,6 @@
 ---
 title: "Verify a lead record"
-description: "What is in a kept lead record's download, and how to check it yourself with standard tools, without trusting Klariqo."
+description: "What is in a kept lead record's download, how to check it yourself with standard tools, and what those checks prove."
 "og:image": "https://docs.klariqo.com/images/og/lead-records-verify-a-lead-record.png?v=a4862645"
 "twitter:image": "https://docs.klariqo.com/images/og/lead-records-verify-a-lead-record.png?v=a4862645"
 ---
@@ -14,7 +14,7 @@ When you keep a lead record, you can download its evidence as a ZIP bundle. Star
 | `START-HERE.pdf` | A readable summary of the record. It isn't part of the signed evidence |
 | `FOR-YOUR-TECHNICAL-EXPERT.txt` | The step-by-step commands for this record |
 | `statement.jws` | The signed lead record, exactly as issued |
-| `disclosure.txt` | The exact consent wording the visitor saw |
+| `disclosure.txt` | The exact consent wording registered for the form |
 | `proof.json` | A Merkle proof (RFC 9162) that the record is in the timestamped batch |
 | `batch.tsr` | The DigiCert RFC 3161 timestamp over that batch |
 | `keys-<version>.json` and `.tsr` | Klariqo's signing-key history, with its own DigiCert timestamp |
@@ -24,17 +24,17 @@ When you keep a lead record, you can download its evidence as a ZIP bundle. Star
 ## The checks
 
 <Steps>
-  <Step title="Trust nothing from the bundle">
-    Fetch Klariqo's published key list from the address in `FOR-YOUR-TECHNICAL-EXPERT.txt` and confirm it matches the bundle's copy byte for byte. Take the timestamp authority's root certificate from your own trust store, not from the bundle.
+  <Step title="Take the keys and root from outside the bundle">
+    Fetch Klariqo's published key list from the address in `FOR-YOUR-TECHNICAL-EXPERT.txt` and confirm it matches the bundle's copy byte for byte. Take the timestamp authority's root certificate from your own trust store, not from the bundle. The key list is Klariqo's own publication of its signing-key history, with its own DigiCert timestamp, and the signature check relies on it.
   </Step>
   <Step title="The signature and the wording">
-    Check the record's signature with the key it names, and that the key was valid when the record was received. Then check that the fingerprint of `disclosure.txt` matches the one in the record. A match means this is exactly the wording the visitor saw.
+    Check the record's signature with the key it names, and that the key was valid when the record was received. Then check that the fingerprint of `disclosure.txt` matches the one in the record. A match means `disclosure.txt` is exactly the wording registered for the form and bound into the signed record. It does not show what the visitor's screen displayed.
   </Step>
   <Step title="Inclusion">
     Use `proof.json` to recompute the batch's Merkle root from the record. It must match. This proves the record was part of the batch that was timestamped.
   </Step>
   <Step title="The timestamps">
-    Verify both DigiCert timestamps with OpenSSL, as of their own time. This proves the batch, and Klariqo's key list, existed at that moment. It still works after the authority's certificates expire.
+    Verify both DigiCert timestamps with OpenSSL, each as of its own `genTime`. Each one proves its own bytes (the batch, and Klariqo's key list) existed no later than its own `genTime`. It still works after the authority's certificates expire.
   </Step>
   <Step title="Certificate status">
     Check the captured status response: that it says the timestamp authority's certificate was good, who signed it, and that its times fit the rules in `FOR-YOUR-TECHNICAL-EXPERT.txt`. Any later revocation evidence is included and explained there too.
@@ -42,5 +42,5 @@ When you keep a lead record, you can download its evidence as a ZIP bundle. Star
 </Steps>
 
 <Note>
-These checks prove what was recorded on the form, and when. They don't prove who the visitor was, or that a lead was used lawfully. Klariqo provides the evidence; how you rely on it is your decision.
+The signed statement records the consent wording registered for the form, the checkbox states reported at submission, and the time Klariqo recorded receiving it, and these checks show the batch containing it was independently timestamped. They don't prove what the visitor saw, who the visitor was, that they gave consent, or that a lead was used lawfully. Klariqo provides the evidence; how you rely on it is your decision.
 </Note>

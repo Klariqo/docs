@@ -1,11 +1,11 @@
 ---
 title: "Verify a vCon"
-description: "Verify any Klariqo compliance record yourself in seconds: check the JWS signature, content hash, and trusted timestamp, right in your browser."
+description: "Check a signed Klariqo call record's JWS signature in your browser and compare its certificate with Klariqo's published production certificate."
 "og:image": "https://docs.klariqo.com/images/og/compliance-records-verify-a-vcon.png?v=f2166eb3"
 "twitter:image": "https://docs.klariqo.com/images/og/compliance-records-verify-a-vcon.png?v=f2166eb3"
 ---
 
-A compliance record is only as good as your ability to check it. You do not have to take Klariqo's word that a record is genuine. Any record can be verified independently in the public verifier, which runs entirely in your browser.
+A compliance record is only as good as your ability to check it. In the public verifier, which runs entirely in your browser, you can check a signed call record's JWS signature and compare its certificate with Klariqo's [published production certificate](/compliance-records/klariqo-signing-certificate). Some call records from June 2026 are not signed vCons, and call records created before August 2026 do not carry a DigiCert timestamp. The timestamp check is a separate step: see [verify the timestamp](/compliance-records/verify-the-timestamp).
 
 ## Verify a record
 
@@ -17,7 +17,7 @@ A compliance record is only as good as your ability to check it. You do not have
     Paste the record, or upload the `.vcon.json` file, or try the built-in sample to see a valid result first.
   </Step>
   <Step title="Read the result">
-    The verifier tells you whether the signature is valid, whether the record was altered, and whether it was signed by Klariqo's key.
+    The verifier summarizes signature validity across the record's signatures and separately reports whether a signing certificate matches Klariqo's published certificate. If all signatures are valid and a certificate matches, there is a valid matching signature. If only some signatures are valid, check the matching signature separately against the unchanged payload. If verification fails, a "Signer key matches" label gives no attribution.
   </Step>
 </Steps>
 
@@ -25,19 +25,25 @@ A compliance record is only as good as your ability to check it. You do not have
 
 | Result | What it means |
 | --- | --- |
-| Signature valid, signed by Klariqo's key | The record has not been altered since signing, and it was signed by Klariqo's published key. |
-| Signature valid, not Klariqo's key | The signature is valid, but the signer is not Klariqo. Klariqo makes no claim about that record. |
-| Invalid signature | The record was altered after signing, or its signature does not match the certificate. A genuine, unaltered record passes this check. |
+| Signature valid, matching Klariqo's published production certificate | The signed content has not changed since signing, and the signature was made with the key in Klariqo's [published production certificate](/compliance-records/klariqo-signing-certificate). You need both, for the same signature. If the record carries more than one signature and the results are mixed, check the matching signature separately against the unchanged payload (for example, with a standard JWS library) before relying on it. |
+| Signature valid, certificate does not match the published production pin | The signature verifies with its own embedded certificate. This result does not establish a match to Klariqo's published production certificate, so it does not attribute the record to Klariqo. Attribution stays unresolved: it does not show that someone else signed it. |
+| Invalid signature | Verification failed. An unsupported algorithm or unusable certificate can also produce this result. The verifier cannot tell from this result alone whether someone altered the record. Do not rely on the record's content as signed. |
+| Partially valid signatures | Some signatures are valid and some are not. Check the matching signature individually before relying on attribution. |
+| Signed, but cannot be verified here | The record has a signature the verifier cannot check in your browser, for example because the signature has no embedded certificate, its header cannot be read, or it uses a signature format the verifier does not support. This is neither a pass nor a failure. |
 | No signature present | The record carries no signature to verify. |
 | Not a vCon | The file is not a vCon record. |
 | Encrypted | The record is encrypted and cannot be read or verified without the decryption key. |
 
-## What "signed by Klariqo's key" means
+## Check the audio
 
-Klariqo publishes its signing key, and the verifier confirms a record was signed by that key. This is self-asserted: we vouch for our own key, we are not a certificate authority. The strong, independent guarantee is the tamper check. A valid signature proves the record's contents are exactly what was signed, byte for byte, including the SHA-512 fingerprint of the recording. For an independent attestation that the record existed at a point in time, checked against DigiCert (a global trust authority Klariqo does not control), see [verify the timestamp](/compliance-records/verify-the-timestamp).
+The verifier checks the signature, not the audio. To check a recording against the record: hash the bytes of the recording referenced by the signed dialog using SHA-512. Encode the digest as unpadded base64url and prefix it with `sha512-`. Compare the resulting string with the recording dialog's `content_hash` in the verified payload. A normal hex SHA-512 output looks different even for the right file.
+
+## What matching Klariqo's published certificate means
+
+Klariqo publishes its [production signing certificate](/compliance-records/klariqo-signing-certificate), and the verifier compares the certificate in a valid signature against it. This is self-asserted: we vouch for our own key, we are not a certificate authority. A valid signature authenticates the signed content (the signed payload), including the recording's fingerprint where the record contains one. The verifier does not compare that fingerprint with any audio file. To check a recording, hash the actual file with SHA-512 and compare the result with the value inside the verified payload. The signature does not cover the exact bytes of the downloaded file: a record can still verify after its outer JSON is reformatted. Where a record carries a DigiCert timestamp, you can independently confirm the exact signed file existed by the stamped time, checked against DigiCert (a global trust authority Klariqo does not control): see [verify the timestamp](/compliance-records/verify-the-timestamp). Call records created before August 2026 do not carry one.
 
 <Warning>
-  Verifying a record confirms its integrity. It is not a legal judgment. A valid record proves what the record contains and that it was not altered. It does not by itself make a call lawful or make you compliant. See [the evidence boundary](/compliance-records/evidence-boundary).
+  A valid signature confirms the signed payload was not changed after signing. It is not a legal judgment, and it does not show that what the record says is true. It does not by itself make a call lawful or make you compliant. See [the evidence boundary](/compliance-records/evidence-boundary).
 </Warning>
 
 <CardGroup cols={2}>

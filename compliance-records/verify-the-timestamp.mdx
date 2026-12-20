@@ -1,24 +1,24 @@
 ---
 title: "Verify a record's trusted timestamp"
-description: "Confirm a Klariqo compliance record existed at a point in time, checked against DigiCert, a global trust authority Klariqo does not control. No account, no login."
+description: "Confirm the exact bytes of a Klariqo compliance record existed no later than a stamped time, checked against DigiCert, a global trust authority Klariqo does not control. No account, no login."
 "og:image": "https://docs.klariqo.com/images/og/compliance-records-verify-the-timestamp.png?v=8c34183f"
 "twitter:image": "https://docs.klariqo.com/images/og/compliance-records-verify-the-timestamp.png?v=8c34183f"
 ---
 
-The [signature check](/compliance-records/verify-a-vcon) proves a record was not altered since Klariqo signed it. The trusted timestamp adds an independent, outside proof of time: it shows this exact record already existed at a specific moment, attested by DigiCert, a global certificate authority that Klariqo does not run. That makes later backdating or silent replacement detectable.
+The [signature check](/compliance-records/verify-a-vcon) shows a record's signed payload was not changed after it was signed. The trusted timestamp adds an independent, outside proof of time: it shows this exact file already existed no later than a specific moment, attested by DigiCert, a global certificate authority that Klariqo does not run. That makes later backdating or silent replacement of the timestamped file detectable.
 
-The timestamp uses RFC 3161, the same standard behind the timestamps on digitally signed PDFs and e-signatures. When a record is signed, Klariqo sends a SHA-256 fingerprint of it to DigiCert's timestamp authority, which returns a signed token that says "this exact fingerprint existed at this time." No transcript, phone number, name, or recording is sent to DigiCert, only the fingerprint.
+The timestamp uses RFC 3161, the same standard behind the timestamps on digitally signed PDFs and e-signatures. After a record is signed, Klariqo sends a SHA-256 fingerprint of the signed file to DigiCert's timestamp authority, which returns a signed token that says "this exact fingerprint existed no later than this time." No transcript, phone number, name, or recording is sent to DigiCert, only the fingerprint.
 
 ## What you need
 
-A timestamped record can be downloaded as an evidence bundle (a `.zip`) that contains everything needed to check it, with nothing from Klariqo required at verification time. Timestamping runs just after signing, so a record may not have one yet, and if it never gets one the record is still signed and verifiable by its signature. The bundle contains:
+A timestamped record can be downloaded as an evidence bundle (a `.zip`) that contains everything needed to check it, with nothing from Klariqo required at verification time. Timestamping runs just after signing, so a record may not have one yet, and timestamping can fail. A successfully signed record remains signed if timestamping is pending or fails, and stays verifiable by its signature. Downloading the bundle needs access to your account; checking it offline needs no account. The bundle contains no audio. Call records created before August 2026 do not carry a DigiCert timestamp. The bundle contains:
 
-- `<record>.vcon.json` the signed record itself
+- `<record>.vcon.json` the signed record: the signed transcript, recording reference and recording fingerprint (the audio recording itself is separate)
 - `<record>.tsr` the DigiCert timestamp token
-- `digicert-root.pem` DigiCert's public root certificate, so the check runs offline
-- `VERIFY-THIS-RECORD.txt` these instructions
+- `digicert-root.pem` a copy of DigiCert's public root certificate, for convenience
+- `VERIFY-THIS-RECORD.txt` accompanying instructions
 
-The trust comes from DigiCert. You can use the copy of its root in the bundle, or confirm it matches DigiCert's published Trusted Root G4.
+The trust comes from DigiCert's root certificate, DigiCert Trusted Root G4, so use a copy you trust independently: from your operating system or browser trust store, or downloaded from DigiCert's website. Use the copy in the bundle only after you have confirmed it matches that independent copy, for example by comparing the SHA-256 fingerprints that `openssl x509 -in digicert-root.pem -noout -fingerprint -sha256` prints for each.
 
 ## Verify it yourself
 
@@ -28,23 +28,23 @@ You need OpenSSL, which is free and standard. It is already on Mac and Linux. On
   <Step title="Open a terminal in the bundle folder">
     Unzip the bundle, then open a terminal in that folder. On Windows, use Git Bash (not PowerShell), where OpenSSL is already available.
   </Step>
-  <Step title="Run the verification">
-    Run one line (substitute the record's actual filenames):
-    ```bash
-    openssl ts -verify -token_in -data record.vcon.json -in record.tsr -CAfile digicert-root.pem
-    ```
-    A genuine record prints exactly:
-    ```text
-    Verification: OK
-    ```
-    That confirms DigiCert, not Klariqo, attests this exact record existed at the stamped time and has not been altered. Change one byte of the record and the check fails.
-  </Step>
   <Step title="Read the stamped time">
-    To see the exact moment DigiCert sealed the record:
+    Read the token's stamped time (`genTime`) first:
     ```bash
     openssl ts -reply -token_in -in record.tsr -text
     ```
-    Look for the `Time stamp:` line.
+    Look for the `Time stamp:` line, and convert that UTC time to Unix seconds (for example, `date -u -d "2026-12-20 10:15:00" +%s`).
+  </Step>
+  <Step title="Run the verification at that time">
+    Run one line (substitute the record's actual filenames, point `-CAfile` at your independently trusted copy of DigiCert Trusted Root G4, and set `-attime` to the Unix seconds from the previous step, so the check still works after DigiCert's certificates expire):
+    ```bash
+    openssl ts -verify -token_in -data record.vcon.json -in record.tsr -CAfile /path/to/trusted-g4.pem -attime <genTime-unix-seconds>
+    ```
+    If the check passes, OpenSSL prints:
+    ```text
+    Verification: OK
+    ```
+    That shows a DigiCert timestamp, checked against the root you trust, covers these exact file bytes: they existed no later than the stamped time. Change one byte of the file and the check fails.
   </Step>
 </Steps>
 
@@ -52,14 +52,14 @@ You need OpenSSL, which is free and standard. It is already on Mac and Linux. On
 
 | Check | What it tells you |
 | --- | --- |
-| `Verification: OK` | This exact record, unchanged, was timestamped by DigiCert. |
-| The stamped time | The record existed no later than that moment, per DigiCert's clock. |
-| Checked against DigiCert, not Klariqo | The proof does not depend on trusting Klariqo. |
+| `Verification: OK` | These exact file bytes match a DigiCert timestamp, checked against the root certificate you trust. |
+| The stamped time | The matching file bytes existed no later than that moment (`genTime`), per DigiCert's clock. |
+| Checked against DigiCert, not Klariqo | The proof of time does not depend on trusting Klariqo. It does not show who made the file. |
 
-A record is timestamped once it is signed, which follows the recording reaching Klariqo. A matching timestamp shows the record existed by that time and has not changed since, so it could not have been created or edited later. The time is when the record was sealed, which can be later than the call.
+Klariqo requests the timestamp after the record is signed, which follows the recording reaching Klariqo. A verified timestamp shows the matching file bytes existed no later than the stamped time. It does not show when the call took place (the stamped time can be well after the call), and it does not authenticate the caller or Klariqo. Who signed the record is a separate check: see [verify a vCon](/compliance-records/verify-a-vcon).
 
 <Warning>
-  A trusted timestamp proves integrity and timing: that this exact record existed at that moment and was not altered. It does not prove a conversation took place, does not prove consent, and does not make a call lawful or make you compliant. The record itself (recording and transcript) is the evidence of content, and final legal admissibility is your counsel's determination. See [the evidence boundary](/compliance-records/evidence-boundary).
+  A verified trusted timestamp shows that the matching file bytes existed no later than the stamped time. It does not authenticate the caller or Klariqo, does not show when the call happened, does not prove a conversation took place, does not prove consent, and does not make a call lawful or make you compliant. The signed transcript, recording reference and fingerprint, together with the separate audio recording, are the evidence of content, and final legal admissibility is your counsel's determination. See [the evidence boundary](/compliance-records/evidence-boundary).
 </Warning>
 
 <CardGroup cols={2}>
@@ -67,6 +67,6 @@ A record is timestamped once it is signed, which follows the recording reaching 
     Check the signature and tamper-evidence of a record.
   </Card>
   <Card title="The evidence chain" icon="link" href="/compliance-records/evidence-chain">
-    See how a call becomes a signed, timestamped record end to end.
+    How a call becomes a signed record and receives an independent timestamp when timestamping succeeds.
   </Card>
 </CardGroup>

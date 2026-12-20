@@ -16,7 +16,7 @@ It runs the same way for an AI call and for a human-agent call, on the dialer yo
     The recording and transcript of the call are captured, whether the call was handled by a Klariqo AI agent or by a human agent on your dialer.
   </Step>
   <Step title="The recording is fingerprinted">
-    A SHA-512 content hash is computed over the recording. It is a fingerprint: change a single byte of the audio and the hash changes completely. To check the audio later, hash the actual recording file with SHA-512 and compare the result with the value inside the verified record. A match shows that file is the audio that was fingerprinted. The public verifier does not make this comparison for you.
+    A SHA-512 content hash is computed over the recording. It is a fingerprint: change a single byte of the audio and the hash changes completely. To check the audio later: Hash the bytes of the recording referenced by the signed dialog using SHA-512. Encode the digest as unpadded base64url and prefix it with `sha512-`. Compare the resulting string with the recording dialog's `content_hash` in the verified payload. A normal hex SHA-512 output looks different even for the right file. A match shows that file is the audio that was fingerprinted. The public verifier does not make this comparison for you.
   </Step>
   <Step title="A vCon is built">
     The call is assembled into a vCon, the IETF-track standard container for a conversation record (the parties, the dialog, and analysis). See [what is a vCon](/compliance-records/what-is-a-vcon).
@@ -27,20 +27,20 @@ It runs the same way for an AI call and for a human-agent call, on the dialer yo
   <Step title="The record is signed">
     The vCon is signed with a JWS signature (RS256), carrying Klariqo's signing certificate. The signature covers the record's content (the signed payload) and is tamper-evident: any later edit to the signed payload breaks it. See [signed vCons](/compliance-records/signed-vcons).
   </Step>
-  <Step title="The record is timestamped">
-    After signing, Klariqo requests a trusted timestamp (RFC 3161) from DigiCert, a global certificate authority Klariqo does not control. Timestamping can be pending or fail, and a record without one is still signed. It stamps the signed file's fingerprint with the time, so anyone can later confirm the exact timestamped file existed no later than the DigiCert time. DigiCert receives only the fingerprint, never the transcript, audio, phone numbers, or QA content. See [verify the timestamp](/compliance-records/verify-the-timestamp).
+  <Step title="A trusted timestamp is requested">
+    After signing, Klariqo requests a trusted timestamp (RFC 3161) from DigiCert, a global certificate authority Klariqo does not control. Timestamping can be pending or fail, and a successfully signed record remains signed if timestamping is pending or fails. It stamps the signed file's fingerprint with the time, so anyone can later confirm the exact timestamped file existed no later than the DigiCert time. DigiCert receives only the fingerprint, never the transcript, audio, phone numbers, or QA content. See [verify the timestamp](/compliance-records/verify-the-timestamp).
   </Step>
   <Step title="Anyone can verify it">
     A signed record can be checked in the public verifier, which checks its JWS signature and compares that signature's certificate with Klariqo's [published production certificate](/compliance-records/klariqo-signing-certificate). A certificate that does not match leaves attribution to Klariqo unresolved. The link between that certificate and Klariqo comes from Klariqo's own publication. See [verify a vCon](/compliance-records/verify-a-vcon).
   </Step>
   <Step title="The record is delivered to you">
-    When the record is final, a signed webhook pushes a pointer to your system, and you fetch the signed vCon from a short-lived link. See [compliance export webhooks](/compliance-export-webhooks/overview).
+    When the record is final and you have an enabled, verified endpoint, a signed webhook pushes a pointer to your system, and you fetch the signed vCon from a short-lived link. See [compliance export webhooks](/compliance-export-webhooks/overview).
   </Step>
 </Steps>
 
 ## What this gives you
 
-For each in-scope call Klariqo successfully processes, an audit-ready, tamper-evident, independently verifiable record, produced automatically and sitting on top of the dialer you already run. When an auditor, a carrier, or a client asks "what happened on this call," you hand them a record whose signed payload anyone can check for changes. Since August 2026, production call records Klariqo processed are signed and timestamped, though timestamping can be pending or fail after signing. Some call records from June 2026 are not signed vCons, and call records created before August 2026 do not carry a DigiCert timestamp.
+For each in-scope call Klariqo successfully processes, an audit-ready, tamper-evident, independently verifiable record, produced automatically and sitting on top of the dialer you already run. When an auditor, a carrier, or a client asks "what happened on this call," you hand them a record whose signed payload anyone can check for changes. Some call records from June 2026 are not signed vCons, and call records created before August 2026 do not carry a DigiCert timestamp.
 
 <Warning>
   This is evidence and provenance, not a legal judgment. A valid signature shows the signed payload was not changed after signing, and a verified timestamp shows the exact file existed no later than the stamped time. It does not by itself prove that what the record says is true, it does not prove that a call legally occurred, and it does not make you compliant. You remain responsible for your scripts, your consent practices, your retention policy, and review by your own counsel. See [the evidence boundary](/compliance-records/evidence-boundary).

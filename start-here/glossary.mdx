@@ -11,7 +11,7 @@ A vCon is an IETF-track conversation-record format for parties, dialog, and anal
 
 ## Compliance record / evidence record
 
-A compliance record, also called an evidence record or a Klariqo call record, is the signed vCon Klariqo issues for a call. It carries the call record and signature together, plus a QA result and sentiment if QA is on. Its ID starts with `KCR-`. A call record that also carries a reference to the lead record behind the call is a Klariqo chain record; see [lead records inside compliance records](/lead-records/lead-records-in-call-records).
+A compliance record, also called an evidence record or a Klariqo call record, is the signed vCon Klariqo issues for a call. It carries the call record and signature together. With QA on, the QA result and sentiment are available alongside it in your account. Its ID starts with `KCR-`. A call record that also carries a reference to the lead record behind the call is a Klariqo chain record; see [lead records inside compliance records](/lead-records/lead-records-in-call-records).
 
 ## Content hash
 
@@ -19,19 +19,19 @@ A content hash is a SHA-512 fingerprint of the recording. It helps tie the recor
 
 ## JWS signature
 
-A JWS signature is the signature Klariqo applies to a vCon using RS256. It carries Klariqo's signing certificate and makes later changes detectable.
+A JWS signature is the signature Klariqo applies to a vCon using RS256. It carries Klariqo's signing certificate and makes later changes to the signed content detectable.
 
 ## Self-asserted
 
-Self-asserted means Klariqo publishes its own signing key. Klariqo is not a certificate authority, so the signature proves the record was signed by Klariqo's key and was not altered after signing.
+Self-asserted means Klariqo publishes its own [production signing certificate](/compliance-records/klariqo-signing-certificate). Klariqo is not a certificate authority. When a signature is valid and the SHA-256 fingerprint of the certificate in that same signature (`x5c[0]`) matches the published one, the signed payload was signed with Klariqo's production key and not changed afterward. The link between that key and Klariqo comes from Klariqo's own publication.
 
 ## Public verifier
 
-The public verifier is the in-browser tool at [verify.klariqo.com](https://verify.klariqo.com/?tab=vcon) that checks a vCon. It reports whether the signature is valid, whether the record was altered, and whether it was signed by Klariqo's published key.
+The public verifier is the in-browser tool at [verify.klariqo.com](https://verify.klariqo.com/?tab=vcon) that checks a vCon. It reports signature validity and certificate matches separately. See [verify a vCon](/compliance-records/verify-a-vcon) for how to read the result.
 
 ## Trusted timestamp
 
-A trusted timestamp is an RFC 3161 timestamp token that Klariqo obtains from DigiCert, a global certificate authority Klariqo does not control. It stamps the record's fingerprint with the time, so anyone can independently confirm the record existed at that moment and was not backdated. DigiCert receives only the fingerprint, never the transcript, audio, phone numbers, or QA content.
+A trusted timestamp is an RFC 3161 timestamp token that Klariqo obtains from DigiCert, a global certificate authority Klariqo does not control. It stamps the record's fingerprint with the time, so anyone can independently confirm the exact timestamped file existed no later than the DigiCert time. DigiCert receives only the fingerprint, never the transcript, audio, phone numbers, or QA content.
 
 ## Scorecard
 

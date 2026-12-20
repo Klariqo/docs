@@ -1,11 +1,11 @@
 ---
 title: "Lead records"
-description: "A Klariqo lead record is a signed, timestamped record of a consent submission on your web form: the registered wording and the checkbox states reported. How publishers capture them, and how buyers keep them."
+description: "A Klariqo lead record is a signed record of a consent submission on your web form, submitted for independent batch timestamping: the registered wording and the checkbox states reported. How publishers capture them, and how buyers keep them."
 "og:image": "https://docs.klariqo.com/images/og/lead-records-overview.png?v=9c45c050"
 "twitter:image": "https://docs.klariqo.com/images/og/lead-records-overview.png?v=9c45c050"
 ---
 
-A lead record is a signed, timestamped record of one consent submission on a web form. When your form is submitted with the permission box ticked, Klariqo records the consent wording registered for that form and the checkbox states reported at submission, signs it, and seals it into a batch with an independent timestamp. The record gets one link, and that link travels with the lead to whoever receives it.
+A lead record is a signed record of one consent submission on a web form. When your form is submitted with the permission box ticked, Klariqo records the consent wording registered for that form and the checkbox states reported at submission, signs it, and submits it in a batch for an independent timestamp. The timestamp proof can still be pending or fail. The record gets one link, and that link travels with the lead to whoever receives it.
 
 There are two sides to a lead record:
 
@@ -13,7 +13,7 @@ There are two sides to a lead record:
 - **Buyers** receive the lead. A buyer can keep the record, so the evidence stays available to them for five years.
 
 <Note>
-A lead record is evidence of what happened on the form. It doesn't make anyone compliant, and it isn't legal advice. What it gives you is a record you can check yourself with standard tools. Those checks rely on the history of signing keys that Klariqo publishes, with its own DigiCert timestamp.
+A lead record preserves the consent wording registered for the form, the checkbox states reported at submission, and Klariqo's recorded receipt time. It doesn't make anyone compliant, and it isn't legal advice. What it gives you is a record you can check yourself with standard tools. Those checks rely on the history of signing keys that Klariqo publishes, with its own DigiCert timestamp.
 </Note>
 
 ## What a record contains
@@ -25,11 +25,11 @@ A lead record is evidence of what happened on the form. It doesn't make anyone c
   <Step title="The consent wording">
     The exact consent wording registered for the form, byte for byte. The record carries its fingerprint, and the download includes the text itself. It shows what was registered, not what the visitor's screen displayed.
   </Step>
-  <Step title="What was ticked">
+  <Step title="Reported checkbox states">
     The checkbox states reported when the form was submitted: that the permission checkbox was ticked, and which contact choices were ticked (for example, phone or email), if your form has them.
   </Step>
   <Step title="Where the submission came from">
-    At the moment of submission, Klariqo also notes the network address the submission came from, who owns that network, the country, the browser, and how long the page had been open. The record seals a fingerprint of these details, not the details themselves. Only an account that keeps the record can open them, and anyone can then check them against the fingerprint. The network details are what Klariqo's server saw. The time on page is reported by the visitor's browser.
+    For new records, Klariqo also notes at submission the network address the submission came from, who owns that network, the country, the browser, and, when the visitor's browser reports it, how long the page had been open. If the form's setup includes a phone field, the phone number is sealed as a keyed fingerprint too; checking it means supplying the matching number, and Klariqo never reveals the stored number. The record seals keyed fingerprints of these details, not the details themselves, and the material needed to check them is kept separately and protected. An account the buyer rules allow, with an existing keep that is still active or its own active legal hold, and whose record evidence is available, can open the submission details, and anyone can then check them against the fingerprint. The network details are what Klariqo's server saw. The time on page is reported by the visitor's browser.
   </Step>
   <Step title="When">
     The time Klariqo recorded receiving the submission.
@@ -45,7 +45,7 @@ Nothing is read until the visitor submits the form with the permission box ticke
 
 ## How long submission details are kept
 
-Klariqo keeps the submission details while the record can still be looked up, while any account keeps it, and while a legal hold is on it. After that they're deleted, and the record keeps only the fingerprint. Deleted details can remain in Klariqo's encrypted database backups until those backups expire. A hold placed after deletion can't bring them back.
+Klariqo keeps the visit details (network, browser, time on page) while the record can still be looked up, while any account keeps it or a keep is still being completed, and while a legal hold is on it. After that they're deleted, and the record keeps only the fingerprint. The phone fingerprint check follows the record itself. Deleted details can remain in Klariqo's encrypted database backups until those backups expire. A hold placed after deletion can't bring them back.
 
 ## Set up your form (publishers)
 

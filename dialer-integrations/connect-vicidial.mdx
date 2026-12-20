@@ -5,7 +5,7 @@ description: "Connect Klariqo to your VICIdial for compliance review and call QA
 "twitter:image": "https://docs.klariqo.com/images/og/dialer-integrations-connect-vicidial.png?v=8d6dc905"
 ---
 
-Most customers connect VICIdial for **compliance and QA**: Klariqo reviews your calls from their recordings, after the call, and turns each one into a signed, independently verifiable compliance record. This is the default way to connect, and the lightest. Klariqo reads your recordings after the call. It does not register as a SIP agent, place calls, or transfer calls.
+Most customers connect VICIdial for **compliance and QA**: Klariqo reviews your calls from their recordings, after the call, and turns each one it successfully processes into a signed, independently verifiable compliance record. This is the default way to connect, and the lightest. Klariqo reads your recordings after the call. It does not register as a SIP agent, place calls, or transfer calls.
 
 <Note>
   Want Klariqo's **AI voice agent** to handle calls on your dialer, as well or instead? That is a separate, heavier setup. See [Connect VICIdial for voice AI](/dialer-integrations/connect-vicidial-voice).
@@ -72,7 +72,7 @@ A record says which of these applied, so nobody reads an inference as a confirme
     How Klariqo reviews human-agent calls against your scorecard.
   </Card>
   <Card title="Compliance records" icon="shield-check" href="/compliance-records/overview">
-    How each reviewed call becomes a signed, timestamped record.
+    How each reviewed call becomes a signed record, with a trusted timestamp requested after signing.
   </Card>
   <Card title="Add your dialer's fields" icon="table-columns" href="/dialer-integrations/field-enrichment">
     Bind the lead fields you choose, such as a consent reference or disposition, into each signed record.
