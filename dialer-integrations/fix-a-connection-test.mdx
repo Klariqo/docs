@@ -39,9 +39,7 @@ description: "What each Test connection result means for your VICIdial complianc
 | --- | --- |
 | No recent agents or recordings | The connection may be fine, but there's nothing to read yet. Test again once your agents have taken recorded calls. |
 
-## The test passes, but no records appear
-
-Check that your API user has **Modify Leads** set to 1. The test doesn't check this setting, and without it Klariqo can't read the lead behind a call, so no record is made.
+The test can only check that Klariqo can read a lead when it finds a recent recording linked to one. If it had nothing to check, make sure your API user has **Modify Leads** set to 1, then test again after a recorded call.
 
 ## If a connection keeps failing
 
