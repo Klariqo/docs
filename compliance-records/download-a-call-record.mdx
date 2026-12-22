@@ -1,0 +1,47 @@
+---
+title: "Download a call record"
+description: "Save a call's signed record and its DigiCert timestamp as one file you keep, and share a link so anyone can check it without a login."
+"og:image": "https://docs.klariqo.com/images/og/compliance-records-download-a-call-record.png?v=29bc47d9"
+"twitter:image": "https://docs.klariqo.com/images/og/compliance-records-download-a-call-record.png?v=29bc47d9"
+---
+
+Every call record is yours to keep as a file. Once you've downloaded it, you can check it without Klariqo.
+
+<Steps>
+  <Step title="Open the call">
+    Go to **Reviews** and pick the call. The **All** filter shows every reviewed call.
+  </Step>
+  <Step title="Download it">
+    Under **Klariqo call record**, click **Download your record**. On a phone, it's the **Download** bar at the bottom of the screen.
+
+    <Frame caption="An example from a demo account.">
+      <img src="/images/app/download-call-record.png" alt="The Download your record button on a call, with the note that the ZIP holds the signed record, its timestamp and how to check it, and that the recording isn't included. Below it is the Verify this record link." />
+    </Frame>
+  </Step>
+  <Step title="Store it somewhere safe">
+    Keep the ZIP as it is. Changing even one character in the record file makes the timestamp check fail.
+  </Step>
+</Steps>
+
+## What's in the ZIP
+
+The ZIP is named after the call record ID.
+
+| File | What it is |
+| --- | --- |
+| `<ID>.vcon.json` | The signed call record |
+| `<ID>.tsr` | DigiCert's timestamp over that exact file |
+| `digicert-root.pem` | A copy of DigiCert's public root certificate. Check it against DigiCert's own copy before you rely on it |
+| `VERIFY-THIS-RECORD.txt` | How to check the record, step by step |
+
+The recording isn't in the ZIP. The record holds its fingerprint, so a copy of the recording can be checked against it.
+
+If the record has no timestamp yet, the same button saves one file, the signed record.
+
+## Let someone else check it
+
+Click **Verify this record** to open its public page, then send that link. Anyone with the link can check the record, with no login. If you see **Open the verifier** instead, send them the record file, and they can drop it in there. See [verify a record](/compliance-records/verify-a-vcon) and [verify the timestamp](/compliance-records/verify-the-timestamp).
+
+## Several calls at once
+
+If a buyer sends you a list of phone numbers or lead IDs, use [Find calls from a list](/compliance-records/find-calls-from-a-list).

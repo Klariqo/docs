@@ -57,6 +57,7 @@
           "compliance-records/verify-the-timestamp",
           "compliance-records/klariqo-signing-certificate",
           "compliance-records/evidence-boundary",
+          "compliance-records/download-a-call-record",
           "compliance-records/find-calls-from-a-list"
         ]
       },
@@ -64,6 +65,7 @@
         "group": "Lead records",
         "pages": [
           "lead-records/overview",
+          "lead-records/keep-a-lead-record",
           "lead-records/verify-a-lead-record",
           "lead-records/lead-records-in-call-records",
           "lead-records/keep-by-api"
