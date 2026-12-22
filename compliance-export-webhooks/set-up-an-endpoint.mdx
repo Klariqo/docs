@@ -11,13 +11,13 @@ An endpoint is the HTTPS URL where Klariqo delivers signed records. You add it i
 
 <Steps>
   <Step title="Add your URL">
-    Go to **Settings**, then **Evidence export**, and add an HTTPS URL. Klariqo generates a signing secret for that endpoint. Copy the secret now; it is shown only once.
+    Go to **Settings**, then **Evidence export**, and add an HTTPS URL. Under **Send**, choose which records it gets. Klariqo generates a signing secret for that endpoint. Copy the secret now; it is shown only once.
   </Step>
   <Step title="Verify the endpoint">
     Click **Verify endpoint**. Klariqo sends a verification request carrying a challenge. Your endpoint must echo the challenge back, either in the response body or in a response header. This proves you control the URL.
   </Step>
   <Step title="Turn on delivery">
-    Once the endpoint is verified, click **Turn on delivery**. From that point, newly finalized records that match your filter are delivered to it. The **Send** menu on each endpoint sets that filter.
+    Once the endpoint is verified, click **Turn on delivery**. From that point, newly finalized records that match your filter are delivered to it.
   </Step>
 </Steps>
 
