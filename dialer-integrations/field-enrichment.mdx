@@ -13,7 +13,7 @@ You pick the fields once. Reviewed calls after that carry them inside the signat
 
 <Steps>
   <Step title="A compliance and QA connection">
-    Set up [Connect VICIdial](/dialer-integrations/connect-vicidial) first. Field enrichment builds on that same read-only connection, so there is nothing new to install.
+    Set up [Connect VICIdial](/dialer-integrations/connect-vicidial) first. Field enrichment builds on that same connection, so there is nothing new to install.
   </Step>
   <Step title="Modify Leads on your API user">
     Klariqo reads your lead row through VICIdial's lead information API. VICIdial only allows that when the API user has **Modify Leads** set to 1, **View Reports** set to 1 and a **User Level** of 7 or higher. You set these on the user in your VICIdial admin. Klariqo only reads leads and doesn't change them.
