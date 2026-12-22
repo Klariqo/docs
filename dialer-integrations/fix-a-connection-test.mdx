@@ -31,13 +31,17 @@ description: "What each Test connection result means for your VICIdial complianc
 | What you see | What to do |
 | --- | --- |
 | The user or password was rejected | Check them in your VICIdial admin. |
-| The user can't read what's needed | In your VICIdial admin, give the user "GET LEAD INFO" and permission to view reports. |
+| The user can't read what's needed | In your VICIdial admin, set the user's **User Level** to 7 or higher, and **View Reports**, **Agent API Access** and **Modify Leads** to 1. VICIdial's own message for a missing **Modify Leads** says "GET LEAD INFO". |
 
 ## Nothing to test yet
 
 | What you see | What to do |
 | --- | --- |
 | No recent agents or recordings | The connection may be fine, but there's nothing to read yet. Test again once your agents have taken recorded calls. |
+
+## The test passes, but no records appear
+
+Check that your API user has **Modify Leads** set to 1. The test doesn't check this setting, and without it Klariqo can't read the lead behind a call, so no record is made.
 
 ## If a connection keeps failing
 

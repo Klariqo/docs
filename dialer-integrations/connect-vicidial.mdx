@@ -32,12 +32,19 @@ Klariqo reads your call recordings through VICIdial's built-in non-agent API. To
     Use HTTPS if you can. If your dialer only has plain HTTP, your account owner has to accept the risk before it can connect: your dialer login and call audio can be read on the network path between your dialer and Klariqo. That acceptance covers that exact address, and changing the address needs a new one. A plain HTTP connection is shown as unencrypted. If you use one, a read-only API user and allowing only the Klariqo IP limit the risk, but they don't remove it.
   </Step>
   <Step title="An API user for recordings">
-    A VICIdial user with API access and permission to view reports and lead information. Klariqo uses this account to list recordings, retrieve them, and read each call's caller number and direction for the record.
+    In your VICIdial admin, open **Users**, then **Add a new user**. Use `klariqo_qa` as the user ID, set a password, then set:
 
-    Klariqo uses read functions only, and no write access is needed:
+    - **User Level**: 7 or higher
+    - **View Reports**: 1
+    - **Agent API Access**: 1
+    - **Modify Leads**: 1
+
+    VICIdial only lets an API user read a lead when **Modify Leads** is on, and Klariqo reads the lead behind each call to get the caller's number. Without it, the connection test can pass but your calls won't become records. The setting also allows changes to leads. Klariqo doesn't make any.
+
+    Klariqo uses these read functions only:
 
     - `agent_stats_export` and `recording_lookup` to find and fetch recordings.
-    - `lead_field_info` and `lead_all_info` to read caller and lead fields. These need the user's "GET LEAD INFO" permission.
+    - `lead_field_info` and `lead_all_info` to read caller and lead fields. These need **Modify Leads**.
     - `phone_number_log` to read each call's direction and dial status.
     - `version` to read your dialer's clock, so call times are placed correctly.
   </Step>
@@ -53,6 +60,30 @@ Klariqo reads your call recordings through VICIdial's built-in non-agent API. To
 </Steps>
 
 Before any review starts, use the **Test connection** button in your Klariqo dashboard. It checks that the API authenticates, that the read functions work, and that a recording actually downloads, and it shows exactly which step failed if anything is blocked. See [fix a failed connection test](/dialer-integrations/fix-a-connection-test).
+
+## Connect it in Klariqo
+
+<Steps>
+  <Step title="Open the dialer setup">
+    In your setup checklist, click **Connect your dialer**. If you already have a connection, go to **Settings**, then **Connections**, and click **Edit connection**.
+  </Step>
+  <Step title="Choose VICIdial">
+    Click **Connect** next to VICIdial.
+  </Step>
+  <Step title="Enter your details">
+    Fill in **VICIdial web address**, **API user** and **API password**, then tick the box to confirm you have the right to have these recordings reviewed.
+
+    <Frame>
+      <img src="/images/app/connect-vicidial.png" alt="The Connect VICIdial form in Klariqo, with fields for the VICIdial web address, API user and API password, a confirmation checkbox, and the Save and test button." />
+    </Frame>
+  </Step>
+  <Step title="Save and test">
+    Click **Save and test**. If a step fails, Klariqo shows which one.
+  </Step>
+  <Step title="Choose your fields (optional)">
+    Pick the lead fields you want inside each signed record. See [add your dialer's fields](/dialer-integrations/field-enrichment).
+  </Step>
+</Steps>
 
 ## What each record captures
 

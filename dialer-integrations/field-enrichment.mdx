@@ -15,8 +15,8 @@ You pick the fields once. Reviewed calls after that carry them inside the signat
   <Step title="A compliance and QA connection">
     Set up [Connect VICIdial](/dialer-integrations/connect-vicidial) first. Field enrichment builds on that same read-only connection, so there is nothing new to install.
   </Step>
-  <Step title="GET LEAD INFO on your API user">
-    Klariqo reads your lead row through VICIdial's lead information API. Your API user needs the "GET LEAD INFO" permission. This is a checkbox in your VICIdial admin, not a code change.
+  <Step title="Modify Leads on your API user">
+    Klariqo reads your lead row through VICIdial's lead information API. VICIdial only allows that when the API user has **Modify Leads** set to 1, **View Reports** set to 1 and a **User Level** of 7 or higher. You set these on the user in your VICIdial admin. Klariqo only reads leads and doesn't change them.
   </Step>
   <Step title="Recent call activity">
     Field discovery needs recent call activity for the agents or campaign you want Klariqo to review. If the connector is brand new or idle, place or import a test call first, then run **Test connection** again.
@@ -69,7 +69,7 @@ A field you selected that had no value on the call is recorded as not found, rat
 
 - **Run Test connection first.** The picker fills in from that check.
 - **Check recent activity.** If the agents or campaign you selected have no recent reviewed calls, there is nothing for Klariqo to read yet. Place or import a call, then test again.
-- **Check the API user.** Without "GET LEAD INFO", Klariqo cannot read your lead row.
+- **Check the API user.** Without **Modify Leads** set to 1, Klariqo cannot read your lead row.
 - **Lists with no custom fields** show your standard lead columns only. The record records that it was a standard-column read, so you can tell the difference.
 
 ## What you get
