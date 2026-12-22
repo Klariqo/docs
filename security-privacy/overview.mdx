@@ -1,8 +1,8 @@
 ---
 title: "Security overview"
 description: "How Klariqo protects compliance records with signing, encryption, and trusted timestamps, and what remains your responsibility around the dialer you already run."
-"og:image": "https://docs.klariqo.com/images/og/security-privacy-overview.png?v=c41d4ffb"
-"twitter:image": "https://docs.klariqo.com/images/og/security-privacy-overview.png?v=c41d4ffb"
+"og:image": "https://docs.klariqo.com/images/og/security-privacy-overview.png?v=568fb8a9"
+"twitter:image": "https://docs.klariqo.com/images/og/security-privacy-overview.png?v=568fb8a9"
 ---
 
 Security is shared. Klariqo protects the compliance record system and the evidence chain. You control the dialer environment, call scripts, access decisions, consent practices, and retention policy around your own operations.
@@ -13,7 +13,7 @@ This page explains that split.
 
 <Steps>
   <Step title="Signs compliance records">
-    Klariqo signs a record for each in-scope recorded call it successfully processes. Some call records from June 2026 are not signed vCons. The record is signed with a JWS signature using RS256, and the signature carries Klariqo's signing certificate.
+    Klariqo signs a record for each in-scope recorded call it successfully processes. The record is signed with a JWS signature using RS256, and the signature carries Klariqo's signing certificate.
   </Step>
   <Step title="Makes changes detectable">
     A signed record is tamper-evident. If the signed payload is changed after signing, signature verification fails.
@@ -28,7 +28,7 @@ This page explains that split.
     Recordings are kept in encrypted storage.
   </Step>
   <Step title="Requests a trusted timestamp">
-    After signing, Klariqo requests an RFC 3161 trusted timestamp from DigiCert over the signed record's fingerprint, showing the exact signed file existed no later than the stamped time. Timestamping can be pending or fail, and call records created before August 2026 do not carry one. DigiCert does not receive the transcript, audio, phone numbers, or QA content.
+    After signing, Klariqo requests an RFC 3161 trusted timestamp from DigiCert over the signed record's fingerprint, showing the exact signed file existed no later than the stamped time. The timestamp is added after signing, so check it has arrived when you download the record. DigiCert does not receive the transcript, audio, phone numbers, or QA content.
   </Step>
 </Steps>
 
@@ -52,17 +52,11 @@ You are responsible for the systems and decisions you control.
 
 <CardGroup cols={2}>
   <Card title="Klariqo evidence layer" icon="shield-check" href="/compliance-records/evidence-chain">
-    Signed records, content hashes, QA results, trusted timestamps, and verification.
+    Signed records, content hashes, trusted timestamps, and verification.
   </Card>
   <Card title="Your operating layer" icon="users" href="/compliance-records/evidence-boundary">
     Scripts, consent, dialer administration, access control, retention, and legal review.
   </Card>
 </CardGroup>
 
-## What security does not mean
-
-Security controls help protect the record and its provenance. They do not decide whether a call was legally placed, whether a script is approved, or whether your retention policy is correct.
-
-<Warning>
-  Klariqo provides evidence, provenance, and audit-readiness. Klariqo does not make you compliant, prove consent by itself, win a lawsuit, or replace your scripts, retention policy, access decisions, dialer security, or counsel review.
-</Warning>
+See [what a record proves](/compliance-records/evidence-boundary).

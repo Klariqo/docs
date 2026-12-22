@@ -1,11 +1,11 @@
 ---
 title: "Verify a vCon"
 description: "Check a signed Klariqo call record's JWS signature in your browser and compare its certificate with Klariqo's published production certificate."
-"og:image": "https://docs.klariqo.com/images/og/compliance-records-verify-a-vcon.png?v=f2166eb3"
-"twitter:image": "https://docs.klariqo.com/images/og/compliance-records-verify-a-vcon.png?v=f2166eb3"
+"og:image": "https://docs.klariqo.com/images/og/compliance-records-verify-a-vcon.png?v=6ff84782"
+"twitter:image": "https://docs.klariqo.com/images/og/compliance-records-verify-a-vcon.png?v=6ff84782"
 ---
 
-A compliance record is only as good as your ability to check it. In the public verifier, which runs entirely in your browser, you can check a signed call record's JWS signature and compare its certificate with Klariqo's [published production certificate](/compliance-records/klariqo-signing-certificate). Some call records from June 2026 are not signed vCons, and call records created before August 2026 do not carry a DigiCert timestamp. The timestamp check is a separate step: see [verify the timestamp](/compliance-records/verify-the-timestamp).
+You can check a Klariqo record yourself. In the public verifier, which runs entirely in your browser, you can check a signed call record's JWS signature and compare its certificate with Klariqo's [published production certificate](/compliance-records/klariqo-signing-certificate). For older records, check which verification files are available: some from June 2026 predate signing, and records created before August 2026 predate DigiCert timestamping. The timestamp check is a separate step: see [verify the timestamp](/compliance-records/verify-the-timestamp).
 
 ## Verify a record
 
@@ -40,11 +40,9 @@ The verifier checks the signature, not the audio. To check a recording against t
 
 ## What matching Klariqo's published certificate means
 
-Klariqo publishes its [production signing certificate](/compliance-records/klariqo-signing-certificate), and the verifier compares the certificate in a valid signature against it. This is self-asserted: we vouch for our own key, we are not a certificate authority. A valid signature authenticates the signed content (the signed payload), including the recording's fingerprint where the record contains one. The verifier does not compare that fingerprint with any audio file. To check a recording, hash the actual file with SHA-512 and compare the result with the value inside the verified payload. The signature does not cover the exact bytes of the downloaded file: a record can still verify after its outer JSON is reformatted. Where a record carries a DigiCert timestamp, you can independently confirm the exact signed file existed by the stamped time, checked against DigiCert (a global trust authority Klariqo does not control): see [verify the timestamp](/compliance-records/verify-the-timestamp). Call records created before August 2026 do not carry one.
+Klariqo publishes its [production signing certificate](/compliance-records/klariqo-signing-certificate), and the verifier compares the certificate in a valid signature against it. A valid signature authenticates the signed content (the signed payload), including the recording's fingerprint where the record contains one. The verifier does not compare that fingerprint with any audio file. To check a recording, follow [Check the audio](#check-the-audio) above. The signature does not cover the exact bytes of the downloaded file: a record can still verify after its outer JSON is reformatted. Where a record carries a DigiCert timestamp, you can independently confirm the exact signed file existed by the stamped time, checked against DigiCert (a global trust authority Klariqo does not control): see [verify the timestamp](/compliance-records/verify-the-timestamp).
 
-<Warning>
-  A valid signature confirms the signed payload was not changed after signing. It is not a legal judgment, and it does not show that what the record says is true. It does not by itself make a call lawful or make you compliant. See [the evidence boundary](/compliance-records/evidence-boundary).
-</Warning>
+See [what a record proves](/compliance-records/evidence-boundary).
 
 <CardGroup cols={2}>
   <Card title="Signed vCons" icon="signature" href="/compliance-records/signed-vcons">

@@ -1,8 +1,8 @@
 ---
 title: "Connect VICIdial"
-description: "Connect Klariqo to your VICIdial for compliance review and call QA using recording access only, with no SIP setup, agent changes, or dialer downtime."
-"og:image": "https://docs.klariqo.com/images/og/dialer-integrations-connect-vicidial.png?v=8d6dc905"
-"twitter:image": "https://docs.klariqo.com/images/og/dialer-integrations-connect-vicidial.png?v=8d6dc905"
+description: "Connect Klariqo to your VICIdial for call records and QA through its API and your recordings, with no SIP setup, agent changes, or dialer downtime."
+"og:image": "https://docs.klariqo.com/images/og/dialer-integrations-connect-vicidial.png?v=746c1e9b"
+"twitter:image": "https://docs.klariqo.com/images/og/dialer-integrations-connect-vicidial.png?v=746c1e9b"
 ---
 
 Most customers connect VICIdial for **compliance and QA**: Klariqo reviews your calls from their recordings, after the call, and turns each one it successfully processes into a signed, independently verifiable compliance record. This is the default way to connect, and the lightest. Klariqo reads your recordings after the call. It does not register as a SIP agent, place calls, or transfer calls.
@@ -39,9 +39,9 @@ Klariqo reads your call recordings through VICIdial's built-in non-agent API. To
     - **Agent API Access**: 1
     - **Modify Leads**: 1
 
-    VICIdial only lets an API user read a lead when **Modify Leads** is on, and Klariqo reads the lead behind each call to get the caller's number. Without it, your calls won't become records. The setting also allows changes to leads. Klariqo doesn't make any.
+    VICIdial only lets an API user read a lead when **Modify Leads** is on, and Klariqo reads the lead behind each call to get the caller's number. Without it, your calls won't become records. The setting also allows changes to leads. For call records and QA, Klariqo only reads.
 
-    Klariqo uses these read functions only. If you limit which API functions this user can call, allow all of them:
+    For call records and QA, Klariqo uses only these read functions. If you limit which API functions this user can call, allow all of them:
 
     - `agent_stats_export` and `recording_lookup` to find and fetch recordings.
     - `lead_field_info` and `lead_all_info` to read caller and lead fields. These need **Modify Leads**.
@@ -87,14 +87,14 @@ Before any review starts, use the **Test connection** button in your Klariqo das
 
 ## What each record captures
 
-Every reviewed call becomes a record that carries the caller's phone number, the agent who handled it, the timestamp, the duration, and the call direction. Klariqo reads these values directly from your dialer's own call logs, and attaches them to the QA score and the signed record.
+Each recorded call Klariqo successfully processes becomes a signed record with the phone number from the lead, the agent, the timestamp, the duration and the call direction. Klariqo uses your dialer's recording and lead data for these, and works out the direction as described below.
 
-Direction is recorded honestly, per call, and not assumed:
+Direction is recorded for each call:
 
 - **Inbound** is confirmed when the call appears in your inbound call log.
 - **Otherwise** it comes from the direction set on your connection, and the record says it was inferred. If your connection is mixed, a call that can't be placed stays `unknown`.
 
-A record says which of these applied, so nobody reads an inference as a confirmed fact.
+The record says which of these applied.
 
 ## What you get
 
@@ -103,13 +103,13 @@ A record says which of these applied, so nobody reads an inference as a confirme
     How Klariqo reviews human-agent calls against your scorecard.
   </Card>
   <Card title="Compliance records" icon="shield-check" href="/compliance-records/overview">
-    How each reviewed call becomes a signed record, with a trusted timestamp requested after signing.
+    How each call becomes a signed record, with a trusted timestamp requested after signing.
   </Card>
   <Card title="Add your dialer's fields" icon="table-columns" href="/dialer-integrations/field-enrichment">
     Bind the lead fields you choose, such as a consent reference or disposition, into each signed record.
   </Card>
 </CardGroup>
 
-<Warning>
-  Klariqo reviews recordings you provide and warrant you have the right to review. QA and signed records support evidence, provenance, and audit-readiness. They do not make you compliant, do not prove consent by themselves, and do not replace review by your counsel.
-</Warning>
+<Note>
+  Only connect recordings you have the right to share and review.
+</Note>

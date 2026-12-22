@@ -1,11 +1,11 @@
 ---
 title: "Signed vCons"
-description: "How a JWS RS256 signature over a Klariqo vCon makes the signed payload tamper-evident, what integrity and attribution to Klariqo's published certificate prove, and what they do not prove."
-"og:image": "https://docs.klariqo.com/images/og/compliance-records-signed-vcons.png?v=5a4cdb2b"
-"twitter:image": "https://docs.klariqo.com/images/og/compliance-records-signed-vcons.png?v=5a4cdb2b"
+description: "How a JWS RS256 signature over a Klariqo vCon makes the signed payload tamper-evident, and how to check that Klariqo signed it."
+"og:image": "https://docs.klariqo.com/images/og/compliance-records-signed-vcons.png?v=283f9a27"
+"twitter:image": "https://docs.klariqo.com/images/og/compliance-records-signed-vcons.png?v=283f9a27"
 ---
 
-Klariqo signs the compliance record for each in-scope call it successfully processes, so that any change to the signed payload is detectable. Some call records from June 2026 are not signed vCons. This page explains what the signature is, and what it does and does not prove.
+Klariqo signs the compliance record for each in-scope call it successfully processes, so that any change to the signed payload is detectable. This page explains what the signature is and what it proves.
 
 ## How the signature works
 
@@ -24,13 +24,9 @@ Klariqo signs the compliance record for each in-scope call it successfully proce
 ## What the signature proves
 
 - **Integrity of the signed payload.** A valid JWS signature shows the signed payload has not changed since it was signed. This check needs nothing from Klariqo.
-- **Attribution to Klariqo, self-asserted.** When the signature is valid and the SHA-256 fingerprint of the certificate in that same signature (`x5c[0]`) matches Klariqo's [published production certificate](/compliance-records/klariqo-signing-certificate), the payload was signed with Klariqo's production key. The link between that key and Klariqo comes from Klariqo's own publication. Klariqo is not a certificate authority, and the certificate does not chain to a government or third-party root. A certificate that does not match leaves attribution unresolved. It does not show that someone else signed.
+- **Signed by Klariqo.** When the signature is valid and the SHA-256 fingerprint of the certificate in that same signature (`x5c[0]`) matches Klariqo's [published production certificate](/compliance-records/klariqo-signing-certificate), the payload was signed with Klariqo's production key. A certificate that does not match leaves attribution unresolved. It does not show that someone else signed.
 
-## What it does not prove
-
-<Warning>
-  A valid signature with a matching certificate shows the signed payload is unchanged and was signed with Klariqo's published production key. It is not a legal judgment. It does not by itself make a call lawful, prove consent, or make you compliant. See [the evidence boundary](/compliance-records/evidence-boundary).
-</Warning>
+See [what a record proves](/compliance-records/evidence-boundary).
 
 ## Verify it yourself
 

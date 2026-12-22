@@ -1,11 +1,11 @@
 ---
 title: "AI-call QA"
 description: "How Klariqo reviews each AI voice call against your active scorecard after the call ends, and shows the QA result in your account."
-"og:image": "https://docs.klariqo.com/images/og/call-qa-ai-call-qa.png?v=6c2c8b5f"
-"twitter:image": "https://docs.klariqo.com/images/og/call-qa-ai-call-qa.png?v=6c2c8b5f"
+"og:image": "https://docs.klariqo.com/images/og/call-qa-ai-call-qa.png?v=437067f1"
+"twitter:image": "https://docs.klariqo.com/images/og/call-qa-ai-call-qa.png?v=437067f1"
 ---
 
-AI-call QA reviews Klariqo AI calls after the call ends. For a client with an active scorecard, the QA result is shown in your account. They are shown in the app, and they are not part of the signed record you download or present.
+With QA on and an active scorecard, Klariqo reviews your AI calls after they end. The results are private to your account, and new signed records don't include them.
 
 The review uses your scorecard. It does not use the AI agent's call prompt as the review rules.
 
@@ -30,10 +30,10 @@ That separation matters. The prompt tells the AI agent how to handle the call. T
     If the client has an active scorecard, the call is reviewed against the enabled required elements and prohibited claims.
   </Step>
   <Step title="Classification flags are copied">
-    QA copies the call's honest classification flags, such as outcome and voicemail state, rather than re-deciding them during review.
+    QA copies the call's classification flags, such as outcome and voicemail state, rather than re-deciding them during review.
   </Step>
   <Step title="The result is saved to your account">
-    The QA result is saved next to the call in your account. It is not part of the signed record.
+    The QA result is saved next to the call in your account.
   </Step>
 </Steps>
 
@@ -51,7 +51,3 @@ A scored call has an `overall_score` from 0 to 100. An unscored call has `null`,
     Learn how to read status, score, and compliance status.
   </Card>
 </CardGroup>
-
-<Warning>
-  AI-call QA supports evidence, provenance, and audit-readiness. It shows how a call matched your configured scorecard. It does not make you compliant, prove consent by itself, approve your scripts, or replace counsel review.
-</Warning>

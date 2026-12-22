@@ -1,8 +1,8 @@
 ---
 title: "How charging works"
 description: "How Klariqo charges for recorded calls: per call, what counts as a call, what is free, and how long calls are priced. Current prices are on the pricing page."
-"og:image": "https://docs.klariqo.com/images/og/billing-how-charging-works.png?v=08d42531"
-"twitter:image": "https://docs.klariqo.com/images/og/billing-how-charging-works.png?v=08d42531"
+"og:image": "https://docs.klariqo.com/images/og/billing-how-charging-works.png?v=a2ecaa88"
+"twitter:image": "https://docs.klariqo.com/images/og/billing-how-charging-works.png?v=a2ecaa88"
 ---
 
 Recorded calls are charged per call, from a prepaid balance. Current prices are on [the pricing page](https://klariqo.com/pricing/). This page explains the rules.
@@ -18,7 +18,7 @@ Recorded calls are charged per call, from a prepaid balance. Current prices are 
 
 - **Only conversations are charged.** On VICIdial, a call counts when your dialer's status for it shows a conversation. On Genesys Cloud, it counts when Genesys shows your agent and the caller connected.
 - **Legs of one call are one call.** A transfer is grouped with the call it came from, when Klariqo can tell they belong together.
-- **Anything unclear isn't charged.** If Klariqo can't tell what happened on a call, the record is still made and the charge is $0.
+- **Anything unclear isn't charged.** If your dialer's data doesn't clearly show a conversation, you still get the record and the charge is $0.
 - **A VICIdial dial status Klariqo doesn't recognize isn't charged.** See below.
 
 ## Short and long calls
@@ -40,11 +40,11 @@ VICIdial lets you create your own dial statuses. A status is a label your agent 
 
 ## If a charge looks wrong
 
-Email [hello@klariqo.com](mailto:hello@klariqo.com) with the call and why it looks wrong. We check the call's evidence, and if it was charged wrongly we credit your balance. The original charge stays in your history next to the credit, so your records still add up. A credit doesn't give back a free record, because the call still happened. This isn't self-serve yet.
+Email [hello@klariqo.com](mailto:hello@klariqo.com) with the call and why it looks wrong. We check the call's evidence, and if it was charged wrongly we credit your balance. The original charge stays in your history next to the credit, so your records still add up. A credit doesn't give back a free record, because the call still happened.
 
 ## When charges appear
 
-A call is settled about an hour after it finishes, so all of its legs can arrive first. Your balance changes then, not at the moment of the call.
+A call is settled once its recordings are signed and at least an hour has passed since the last one arrived, so all of its legs can come in first. Your balance changes then, not at the moment of the call.
 
 A call counts in the period it was charged, so a call just before midnight on the last day of the month can appear in the next month's usage statement. Your **Billing** page has the statement, which you can download.
 

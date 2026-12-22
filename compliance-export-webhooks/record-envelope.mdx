@@ -1,8 +1,8 @@
 ---
 title: "Compliance record envelope"
 description: "The shape of the compliance_record.ready event Klariqo sends when a signed record is ready: call metadata, event id, and the expiring signed vCon URL."
-"og:image": "https://docs.klariqo.com/images/og/compliance-export-webhooks-record-envelope.png?v=fe002e3b"
-"twitter:image": "https://docs.klariqo.com/images/og/compliance-export-webhooks-record-envelope.png?v=fe002e3b"
+"og:image": "https://docs.klariqo.com/images/og/compliance-export-webhooks-record-envelope.png?v=44e4774c"
+"twitter:image": "https://docs.klariqo.com/images/og/compliance-export-webhooks-record-envelope.png?v=44e4774c"
 ---
 
 A compliance export webhook sends a pointer to a signed compliance record. It does not send the full signed vCon inline.
@@ -53,11 +53,11 @@ The `download_url` is short-lived. Fetch the signed vCon after you verify the we
 
 ## Delivery behavior
 
-Compliance record exports are forward-only from endpoint enablement. Klariqo does not promise historical backfill for records created before the endpoint was enabled.
+Exports start when you enable the endpoint. Earlier records aren't sent.
 
 Deliveries are at least once. Your endpoint may receive the same delivery more than once, so dedupe by the delivery id.
 
-Klariqo does not guarantee ordering between deliveries.
+Deliveries can arrive in any order.
 
 ## How to handle an event
 
@@ -87,7 +87,3 @@ Klariqo does not guarantee ordering between deliveries.
     Retrieve the signed record from the pointer.
   </Card>
 </CardGroup>
-
-<Warning>
-  Exported records support evidence, provenance, and audit-readiness. They do not make you compliant, prove consent by themselves, or replace your retention policy and counsel review.
-</Warning>

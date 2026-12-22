@@ -1,11 +1,11 @@
 ---
 title: "QA results"
 description: "How to read a Klariqo QA result: call status, overall score from 0 to 100, compliance status, and what unscored calls like voicemail mean for reporting."
-"og:image": "https://docs.klariqo.com/images/og/call-qa-qa-results.png?v=eceb7218"
-"twitter:image": "https://docs.klariqo.com/images/og/call-qa-qa-results.png?v=eceb7218"
+"og:image": "https://docs.klariqo.com/images/og/call-qa-qa-results.png?v=233da5cf"
+"twitter:image": "https://docs.klariqo.com/images/og/call-qa-qa-results.png?v=233da5cf"
 ---
 
-A QA result is the review outcome for a call, on an account with [QA on](/call-qa/turn-on-qa) and an active scorecard. It tells you the call status, the overall score when the call can be scored, and the compliance status. QA results stay in your account and are not part of the signed record.
+A QA result is the review outcome for a call, on an account with [QA on](/call-qa/turn-on-qa) and an active scorecard. It tells you the call status, the overall score when the call can be scored, and the compliance status. QA results are private to your account, and new signed records don't include them.
 
 ## Result status
 
@@ -25,10 +25,6 @@ A QA result can use these status values:
 
 `null` means unscored. It is not a zero. Unscored results are excluded from averages.
 
-<Warning>
-  Do not treat a null score as a failed score or a perfect score. It means the call did not receive a numeric score.
-</Warning>
-
 ## Compliance status
 
 The compliance status is separate from the result status. It can be:
@@ -45,7 +41,7 @@ The compliance status is separate from the result status. It can be:
 
 <Steps>
   <Step title="Not applicable">
-    `not_applicable` means the call could not be graded. This happens for voicemail, or when there is no engagement, defined as fewer than two caller turns. The judge is not called at all.
+    `not_applicable` means there was nothing to score. Examples are a voicemail, an AI call where the caller spoke fewer than two times, or a dialer call where the customer never spoke.
   </Step>
   <Step title="Error">
     `error` means a transient judge failure occurred. The review is auto-retried.
@@ -54,9 +50,7 @@ The compliance status is separate from the result status. It can be:
 
 ## What 100% QA means
 
-"100% QA" means every in-scope call is reviewed. It does not mean every call receives a numeric score.
-
-Some calls are reviewed and then marked `not_applicable`. Some may temporarily show `error` while the review is retried. Those cases are not the same as a scored call with a zero.
+"100% QA" means every in-scope call is reviewed. Calls with nothing to score are marked `not_applicable`, and a call can show `error` for a while as its review is retried.
 
 <CardGroup cols={2}>
   <Card title="Scorecards" icon="list-check" href="/call-qa/scorecards">
@@ -66,7 +60,3 @@ Some calls are reviewed and then marked `not_applicable`. Some may temporarily s
     Check the signed record for the call.
   </Card>
 </CardGroup>
-
-<Warning>
-  QA results are evidence and provenance, not a legal judgment. They show how a call matched your configured scorecard. They do not make you compliant, prove consent, or replace review by your own counsel.
-</Warning>

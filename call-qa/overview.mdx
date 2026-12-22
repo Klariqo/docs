@@ -1,11 +1,11 @@
 ---
 title: "Call QA"
 description: "How Klariqo reviews every in-scope call for quality and compliance against your own scorecard, on AI voice calls and human-agent calls alike."
-"og:image": "https://docs.klariqo.com/images/og/call-qa-overview.png?v=a741497a"
-"twitter:image": "https://docs.klariqo.com/images/og/call-qa-overview.png?v=a741497a"
+"og:image": "https://docs.klariqo.com/images/og/call-qa-overview.png?v=715a31de"
+"twitter:image": "https://docs.klariqo.com/images/og/call-qa-overview.png?v=715a31de"
 ---
 
-Klariqo reviews your calls for quality and compliance against rules you configure. It runs on Klariqo AI calls and on human-agent calls on your dialer. The review is attached to the signed compliance record, so the result travels with the evidence.
+Klariqo reviews your calls for quality and compliance against rules you configure. It runs on Klariqo AI calls and on human-agent calls on your dialer. The result is saved next to the call in your account.
 
 <Note>
   Every account gets signed records. To score calls against your scorecard, your account owner turns on QA from **Billing**. It needs a balance and a scorecard, and it applies to calls received after it's turned on.
@@ -13,7 +13,7 @@ Klariqo reviews your calls for quality and compliance against rules you configur
 
 ## What gets reviewed
 
-With QA on, every call received after you turned it on is reviewed, not a sample. "Reviewed" means each call is checked against your scorecard. It does not mean every call gets a numeric score: some calls are not applicable, for example a voicemail or a call with no real engagement.
+With QA on and an active scorecard, every in-scope call received after you turned it on is reviewed, not a sample. Calls with nothing to score, such as a voicemail, are marked `not_applicable`.
 
 ## How it works
 
@@ -25,7 +25,7 @@ With QA on, every call received after you turned it on is reviewed, not a sample
     After the call, it is reviewed against your scorecard. AI calls and human-agent calls are both covered.
   </Step>
   <Step title="The result is saved to your account">
-    The status, score, a one-line summary, and the supporting evidence are saved next to the call in your account. They are not part of the signed record. See [QA results](/call-qa/qa-results).
+    The status, score, a one-line summary, and the supporting evidence are saved next to the call in your account. New signed records don't include them. See [QA results](/call-qa/qa-results).
   </Step>
 </Steps>
 
@@ -40,6 +40,4 @@ With QA on, every call received after you turned it on is reviewed, not a sample
   </Card>
 </CardGroup>
 
-<Warning>
-  A scorecard is your operating rule set, not a Klariqo legal template. QA tells you whether a call matched your rules. It is not a legal compliance judgment, and a passing score does not make a call lawful. See [the evidence boundary](/compliance-records/evidence-boundary).
-</Warning>
+A `pass` means the review found nothing under your scorecard that failed the call or needs a second look.

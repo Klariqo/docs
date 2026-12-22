@@ -1,16 +1,16 @@
 ---
 title: "Human-agent QA"
 description: "How Klariqo reviews human-agent calls from the recording against the same scorecard, and shows the QA results in your account."
-"og:image": "https://docs.klariqo.com/images/og/call-qa-human-agent-qa.png?v=73c6ee0c"
-"twitter:image": "https://docs.klariqo.com/images/og/call-qa-human-agent-qa.png?v=73c6ee0c"
+"og:image": "https://docs.klariqo.com/images/og/call-qa-human-agent-qa.png?v=d36b4767"
+"twitter:image": "https://docs.klariqo.com/images/og/call-qa-human-agent-qa.png?v=d36b4767"
 ---
 
 Human-agent QA reviews calls handled by your human agents on VICIdial or Genesys Cloud. Klariqo reviews those calls from the call recordings.
 
-The same scorecard QA and sentiment analysis apply. This lets you use one operating ruleset across AI calls and human-agent calls.
+They're scored on the same scorecard as your AI calls, with the same sentiment analysis.
 
 <Note>
-  Setting this up? See [Connect VICIdial](/dialer-integrations/connect-vicidial) or [Connect Genesys Cloud](/dialer-integrations/connect-genesys), then [turn on QA](/call-qa/turn-on-qa). It needs only recording access, not the SIP voice setup.
+  Setting this up? See [Connect VICIdial](/dialer-integrations/connect-vicidial) or [Connect Genesys Cloud](/dialer-integrations/connect-genesys), then [turn on QA](/call-qa/turn-on-qa). It needs access to your dialer's API and recordings, not the SIP voice setup.
 </Note>
 
 ## How human-agent QA works
@@ -29,25 +29,19 @@ The same scorecard QA and sentiment analysis apply. This lets you use one operat
     Sentiment analysis is saved alongside the QA result.
   </Step>
   <Step title="The result is saved to your account">
-    Your QA results and sentiment stay private in your Klariqo account. They are shown in the app, and they are not part of the signed record you download or present.
+    Your QA results and sentiment are private to your Klariqo account, and new signed records don't include them.
   </Step>
 </Steps>
 
-## Role attribution caveat
+## Who said what
 
-Role attribution is inferred from the audio. It identifies which speaker is the agent and which speaker is the customer, but it is not perfect.
+Klariqo works out from the recording which speaker is the agent and which is the customer. Recording each side on its own channel gives the clearest result.
 
-Attribution is less certain on a single-channel, mono recording than on a dual-channel recording. When a turn cannot be confidently attributed, the record flags it as `role_unattributed`.
-
-<Warning>
-  Do not treat role attribution as perfect. Review flagged turns when attribution confidence matters for your workflow.
-</Warning>
+When Klariqo can't confirm who is who, a scored call is marked `needs_review`, so you can listen and decide.
 
 ## Same rules across AI and human calls
 
 Human-agent QA uses the same scorecard structure as AI-call QA. Required elements, prohibited claims, critical checks, and enabled checks work the same way.
-
-That gives you one review language for your operating rules, whether the call was handled by Klariqo AI or by a human agent on your dialer.
 
 <CardGroup cols={2}>
   <Card title="Scorecards" icon="list-check" href="/call-qa/scorecards">
@@ -57,7 +51,3 @@ That gives you one review language for your operating rules, whether the call wa
     Learn how to read status, score, and compliance status.
   </Card>
 </CardGroup>
-
-<Warning>
-  Human-agent QA supports evidence, provenance, and audit-readiness. It shows how a call matched your configured scorecard. It does not make you compliant, prove consent by itself, approve your scripts, or replace counsel review.
-</Warning>

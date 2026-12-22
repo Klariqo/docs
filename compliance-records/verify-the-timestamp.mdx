@@ -1,8 +1,8 @@
 ---
 title: "Verify a record's trusted timestamp"
 description: "Confirm the exact bytes of a Klariqo compliance record existed no later than a stamped time, checked against DigiCert, a global trust authority Klariqo does not control. No account, no login."
-"og:image": "https://docs.klariqo.com/images/og/compliance-records-verify-the-timestamp.png?v=8c34183f"
-"twitter:image": "https://docs.klariqo.com/images/og/compliance-records-verify-the-timestamp.png?v=8c34183f"
+"og:image": "https://docs.klariqo.com/images/og/compliance-records-verify-the-timestamp.png?v=598ef153"
+"twitter:image": "https://docs.klariqo.com/images/og/compliance-records-verify-the-timestamp.png?v=598ef153"
 ---
 
 The [signature check](/compliance-records/verify-a-vcon) shows a record's signed payload was not changed after it was signed. The trusted timestamp adds an independent, outside proof of time: it shows this exact file already existed no later than a specific moment, attested by DigiCert, a global certificate authority that Klariqo does not run. That makes later backdating or silent replacement of the timestamped file detectable.
@@ -11,7 +11,7 @@ The timestamp uses RFC 3161, the same standard behind the timestamps on digitall
 
 ## What you need
 
-A timestamped record can be downloaded as an evidence bundle (a `.zip`) that contains everything needed to check it, with nothing from Klariqo required at verification time. Timestamping runs just after signing, so a record may not have one yet, and timestamping can fail. A successfully signed record remains signed if timestamping is pending or fails, and stays verifiable by its signature. Downloading the bundle needs access to your account; checking it offline needs no account. The bundle contains no audio. Call records created before August 2026 do not carry a DigiCert timestamp. The bundle contains:
+A timestamped record can be downloaded as an evidence bundle (a `.zip`). To check it offline, you also need OpenSSL and a copy of DigiCert Trusted Root G4 that you trust independently. Timestamping runs just after signing, so a record may not have one yet, and a request can fail. The signature can be checked either way. Downloading the bundle needs access to your account; checking it needs no account. The audio is separate. The bundle contains:
 
 - `<record>.vcon.json` the signed record: the signed transcript, recording reference and recording fingerprint (the audio recording itself is separate)
 - `<record>.tsr` the DigiCert timestamp token
@@ -54,13 +54,11 @@ You need OpenSSL, which is free and standard. It is already on Mac and Linux. On
 | --- | --- |
 | `Verification: OK` | These exact file bytes match a DigiCert timestamp, checked against the root certificate you trust. |
 | The stamped time | The matching file bytes existed no later than that moment (`genTime`), per DigiCert's clock. |
-| Checked against DigiCert, not Klariqo | The proof of time does not depend on trusting Klariqo. It does not show who made the file. |
+| Checked against DigiCert, not Klariqo | The proof of time does not depend on trusting Klariqo. |
 
-Klariqo requests the timestamp after the record is signed, which follows the recording reaching Klariqo. A verified timestamp shows the matching file bytes existed no later than the stamped time. It does not show when the call took place (the stamped time can be well after the call), and it does not authenticate the caller or Klariqo. Who signed the record is a separate check: see [verify a vCon](/compliance-records/verify-a-vcon).
+Klariqo requests the timestamp after the record is signed, which follows the recording reaching Klariqo. So the stamped time is when the signed file existed, not the time of the call. Who signed the record is a separate check: see [verify a vCon](/compliance-records/verify-a-vcon).
 
-<Warning>
-  A verified trusted timestamp shows that the matching file bytes existed no later than the stamped time. It does not authenticate the caller or Klariqo, does not show when the call happened, does not prove a conversation took place, does not prove consent, and does not make a call lawful or make you compliant. The signed transcript, recording reference and fingerprint, together with the separate audio recording, are the evidence of content, and final legal admissibility is your counsel's determination. See [the evidence boundary](/compliance-records/evidence-boundary).
-</Warning>
+See [what a record proves](/compliance-records/evidence-boundary).
 
 <CardGroup cols={2}>
   <Card title="Verify a vCon" icon="signature" href="/compliance-records/verify-a-vcon">

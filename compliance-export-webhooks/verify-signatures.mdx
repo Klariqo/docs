@@ -1,8 +1,8 @@
 ---
 title: "Verify webhook signatures"
 description: "How to verify a Klariqo compliance export webhook using the Standard Webhooks scheme and your endpoint secret before you trust or store the delivery."
-"og:image": "https://docs.klariqo.com/images/og/compliance-export-webhooks-verify-signatures.png?v=82e93af5"
-"twitter:image": "https://docs.klariqo.com/images/og/compliance-export-webhooks-verify-signatures.png?v=82e93af5"
+"og:image": "https://docs.klariqo.com/images/og/compliance-export-webhooks-verify-signatures.png?v=b1ff09c2"
+"twitter:image": "https://docs.klariqo.com/images/og/compliance-export-webhooks-verify-signatures.png?v=b1ff09c2"
 ---
 
 Every compliance export webhook is signed. Verify the signature before you process the event, fetch the signed vCon, or store anything from the delivery.
@@ -84,6 +84,4 @@ After the signature passes, process the event as a pointer to the compliance rec
   </Card>
 </CardGroup>
 
-<Warning>
-  Signature verification proves delivery integrity for the webhook request. It is not a legal judgment. Exported records support evidence, provenance, and audit-readiness, but you remain responsible for scripts, consent, retention, storage, and counsel review.
-</Warning>
+The webhook signature and the record signature are separate. Verify the webhook first, then [verify the record](/compliance-records/verify-a-vcon) you downloaded.

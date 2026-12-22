@@ -1,11 +1,11 @@
 ---
 title: "Compliance records"
 description: "What a Klariqo compliance record is, what it contains, and what its signature and trusted timestamp let you check for yourself."
-"og:image": "https://docs.klariqo.com/images/og/compliance-records-overview.png?v=afe16135"
-"twitter:image": "https://docs.klariqo.com/images/og/compliance-records-overview.png?v=afe16135"
+"og:image": "https://docs.klariqo.com/images/og/compliance-records-overview.png?v=fbcbc7e0"
+"twitter:image": "https://docs.klariqo.com/images/og/compliance-records-overview.png?v=fbcbc7e0"
 ---
 
-For each in-scope recorded call it successfully processes, Klariqo produces a compliance record: a signed, independently verifiable account of the call that sits on top of the dialer you already run. Some call records from June 2026 are not signed vCons, and call records created before August 2026 do not carry a DigiCert timestamp. This section explains what is in that record and what you can check yourself.
+For each in-scope recorded call it successfully processes, Klariqo produces a compliance record: a signed, independently verifiable account of the call that sits on top of the dialer you already run. This section explains what is in that record and what you can check yourself.
 
 If you read one page, read [the evidence chain](/compliance-records/evidence-chain). It walks a call from audio to verified record in one place.
 
@@ -43,6 +43,4 @@ You can also bind selected fields from your dialer into the signed record, such 
 
 Klariqo records are vCons, the IETF-track standard for a conversation record. Klariqo issues a signed call record; it does not own the standard. See [what is a vCon](/compliance-records/what-is-a-vcon).
 
-<Warning>
-  A compliance record is evidence and provenance, not a legal judgment. A valid signature shows the signed payload was not changed after signing. It does not make you compliant, and you remain responsible for your scripts, consent, retention, and counsel review. See [the evidence boundary](/compliance-records/evidence-boundary).
-</Warning>
+See [what a record proves](/compliance-records/evidence-boundary).

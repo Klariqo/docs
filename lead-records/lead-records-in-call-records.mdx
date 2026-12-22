@@ -1,8 +1,8 @@
 ---
 title: "Lead records inside compliance records"
 description: "Use automatic keeping to attach a reference to a kept lead record when Klariqo processes a recording from your dialer."
-"og:image": "https://docs.klariqo.com/images/og/lead-records-lead-records-in-call-records.png?v=f34bb100"
-"twitter:image": "https://docs.klariqo.com/images/og/lead-records-lead-records-in-call-records.png?v=f34bb100"
+"og:image": "https://docs.klariqo.com/images/og/lead-records-lead-records-in-call-records.png?v=b3eae409"
+"twitter:image": "https://docs.klariqo.com/images/og/lead-records-lead-records-in-call-records.png?v=b3eae409"
 ---
 
 A lead record captures the wording registered for a form and the checkbox states reported at submission. When Klariqo processes a recording from a supported dialer connection, it can add a reference to the lead record in your signed compliance record. Automatic keeping is off by default. This works with VICIdial today. The attachment's `statement_sha256` is the lowercase hexadecimal SHA-256 digest of the exact `statement.jws` bytes. A call record joins the chain only when its signed attachment matches the kept lead record and its timestamp evidence is eligible. There's no separate chain fee: you pay for the lead record keep and the call record as usual.
@@ -48,7 +48,7 @@ The lead record's contents are in its own download. The signed field capture omi
 
 The attachment records which lead record Klariqo found through the field you configured and that your account had an active keep when Klariqo added the reference. The signature binds that reference to the compliance record. A verified timestamp establishes that the matching file or batch existed by the stamped time.
 
-The dialer supplies the pairing. The reference alone cannot establish who submitted the form, who answered the call, or whether the recorded choices authorize the call.
+The pairing comes from your dialer, so make sure `klr_url` sits on the right lead. Whether the recorded choices cover a particular call is for you to decide.
 
 ## Download a lead record with its calls
 
@@ -66,7 +66,7 @@ You get one ZIP file:
 - `chain-manifest.jws`: a list of those records in the order Klariqo added them, signed with the same published key as the lead record. Each entry includes its position and the fingerprint of the previous entry.
 - `VERIFY-THE-CHAIN.txt`: step-by-step checks for your technical expert, all done offline.
 
-The list shows the compliance records that Klariqo linked to this lead record in your account. It is in the order Klariqo added them, which can differ from the order the calls were dialed. Removing, replacing or reordering an entry breaks the fingerprint links. The file does not show calls that never reached Klariqo, and a later download can include records added since.
+The signed list shows the eligible call records linked to this lead record in your account when you download it. Entries are in the order Klariqo added them, which can differ from the order the calls were dialed. Removing, replacing or reordering an entry makes the check fail. A later download can include newer records.
 
 The download is available to the account owner, as with other call record downloads.
 

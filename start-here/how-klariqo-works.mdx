@@ -1,8 +1,8 @@
 ---
 title: "How Klariqo works"
 description: "How Klariqo sits on top of your existing dialer to review calls for quality and compliance and turn each in-scope call it successfully processes into a signed, independently verifiable record."
-"og:image": "https://docs.klariqo.com/images/og/start-here-how-klariqo-works.png?v=8060db8b"
-"twitter:image": "https://docs.klariqo.com/images/og/start-here-how-klariqo-works.png?v=8060db8b"
+"og:image": "https://docs.klariqo.com/images/og/start-here-how-klariqo-works.png?v=fd7e3282"
+"twitter:image": "https://docs.klariqo.com/images/og/start-here-how-klariqo-works.png?v=fd7e3282"
 ---
 
 Klariqo is a layer on top of your existing dialer. It does not replace your dialer, your campaigns, or your agents. It handles or reviews the calls that run through your system, checks them against your rules, and produces a signed record of each in-scope call it successfully processes.
@@ -20,7 +20,7 @@ flowchart LR
 ## What happens on a call
 
 - For a Klariqo AI call, the voice agent handles the conversation and can transfer a qualified lead to your human closer.
-- For each in-scope recorded call it successfully processes, AI or human-agent, Klariqo produces a compliance record, which is a signed vCon. Some call records from June 2026 are not signed vCons.
+- For each in-scope recorded call it successfully processes, AI or human-agent, Klariqo produces a compliance record, which is a signed vCon.
 - The record carries the transcript and a recording reference, signed so that any change to the signed payload is detectable.
 - If you [turn on QA](/call-qa/turn-on-qa), each call is also reviewed against your scorecard, and the QA result and sentiment are available alongside the record in your account.
 - You can verify a signed record yourself, and you can have records pushed into your own systems by webhook, through an enabled, verified endpoint.
@@ -42,6 +42,4 @@ flowchart LR
   </Card>
 </CardGroup>
 
-<Warning>
-  Klariqo produces evidence and provenance, not legal compliance. A valid signature shows a record's signed payload was not changed after signing. It does not by itself make you compliant. See [what a Klariqo record proves](/start-here/trust-and-honesty).
-</Warning>
+See [what a record proves](/compliance-records/evidence-boundary).

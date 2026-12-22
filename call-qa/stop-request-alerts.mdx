@@ -5,7 +5,7 @@ description: "Get a private alert when a caller may have asked not to be called 
 "twitter:image": "https://docs.klariqo.com/images/og/call-qa-stop-request-alerts.png?v=b5b08576"
 ---
 
-Klariqo can look through your call transcripts for phrases like "stop calling" or "take me off your list", and show you the line it found. It's a prompt to check the call, and what you do next is up to you.
+Klariqo can look through your call transcripts for phrases like "stop calling" or "take me off your list", and show you the line it found. It's a prompt to check the call and, if they did ask, update your do-not-call list.
 
 You don't need paid QA for this. It works on VICIdial and Genesys Cloud calls whose recordings we receive.
 
@@ -39,6 +39,6 @@ It checks calls processed after you turn it on. Turning it off stops new alerts,
 
 ## What to expect
 
-- It matches common English phrases in a machine-made transcript, so it can miss a request or flag a line that isn't one. Keep your own process for stop requests.
+- It looks for common English phrases in the transcript. Use it as a second check, and keep your own process for catching and honoring every stop request.
 - Each call gets one alert at most, showing the first matching line.
 - Alerts are private to your account. They aren't added to the call record or its download. The record still includes the call's transcript.

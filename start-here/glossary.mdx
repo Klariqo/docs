@@ -1,8 +1,8 @@
 ---
 title: "Glossary"
 description: "Key Klariqo terms defined in one place: vCon, compliance record, content hash, JWS signature, verifier, trusted timestamp, scorecard, QA result, and more."
-"og:image": "https://docs.klariqo.com/images/og/start-here-glossary.png?v=52ccd25f"
-"twitter:image": "https://docs.klariqo.com/images/og/start-here-glossary.png?v=52ccd25f"
+"og:image": "https://docs.klariqo.com/images/og/start-here-glossary.png?v=bf53f78e"
+"twitter:image": "https://docs.klariqo.com/images/og/start-here-glossary.png?v=bf53f78e"
 ---
 
 ## vCon
@@ -21,9 +21,9 @@ A content hash is a SHA-512 fingerprint of the recording. It helps tie the recor
 
 A JWS signature is the signature Klariqo applies to a vCon using RS256. It carries Klariqo's signing certificate and makes later changes to the signed content detectable.
 
-## Self-asserted
+## Production signing certificate
 
-Self-asserted means Klariqo publishes its own [production signing certificate](/compliance-records/klariqo-signing-certificate). Klariqo is not a certificate authority. When a signature is valid and the SHA-256 fingerprint of the certificate in that same signature (`x5c[0]`) matches the published one, the signed payload was signed with Klariqo's production key and not changed afterward. The link between that key and Klariqo comes from Klariqo's own publication.
+The certificate Klariqo uses to sign records. Klariqo [publishes it](/compliance-records/klariqo-signing-certificate) so you can check who signed. When a signature is valid and the SHA-256 fingerprint of the certificate in that same signature (`x5c[0]`) matches the published one, the signed payload was signed with Klariqo's production key and hasn't changed since.
 
 ## Public verifier
 
@@ -48,7 +48,3 @@ Standard Webhooks is the signing scheme Klariqo uses for compliance export deliv
 ## VICIdial
 
 VICIdial is one of the dialers Klariqo connects to, along with Genesys Cloud. Klariqo sits on top of the dialer you already run; it does not replace it.
-
-## Honesty boundary
-
-These terms describe evidence, provenance, and audit-readiness. They do not mean Klariqo makes you compliant, proves consent by itself, wins a lawsuit, or replaces your scripts, retention policy, or counsel review.

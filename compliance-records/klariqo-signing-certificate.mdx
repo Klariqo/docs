@@ -1,8 +1,8 @@
 ---
 title: "Klariqo's signing certificate"
 description: "Klariqo's published production certificate for signed call records, its fingerprint, and a DigiCert timestamp over the statement that names it."
-"og:image": "https://docs.klariqo.com/images/og/compliance-records-klariqo-signing-certificate.png?v=bc23e153"
-"twitter:image": "https://docs.klariqo.com/images/og/compliance-records-klariqo-signing-certificate.png?v=bc23e153"
+"og:image": "https://docs.klariqo.com/images/og/compliance-records-klariqo-signing-certificate.png?v=c8189c80"
+"twitter:image": "https://docs.klariqo.com/images/og/compliance-records-klariqo-signing-certificate.png?v=c8189c80"
 ---
 
 Verify the record's signature, then check that the certificate for that same signature matches Klariqo's published production certificate. Klariqo publishes this self-signed certificate as its own. No outside certificate authority issued it, which is why this page exists: it is the reference you compare against.
@@ -50,12 +50,11 @@ Keep both files with your evidence.
     The stamped time is 5 December 2026, 03:27:48 UTC (Unix time `1796441268`). `Verification: OK` means these exact statement bytes existed no later than that time.
   </Step>
   <Step title="Check the record's own timestamp, if it has one">
-    For a record with a DigiCert timestamp, use the [timestamp guide](/compliance-records/verify-the-timestamp) for the bundle layout and OpenSSL commands. Keep `-token_in`, set `-CAfile` to the independently trusted DigiCert Trusted Root G4 described above, and set `-attime` to the Unix time of the record token's own `genTime`. A successful check establishes that the exact signed file existed by that time. Call records created before August 2026 do not carry one, and some from June 2026 are not signed vCons.
+    For a record with a DigiCert timestamp, use the [timestamp guide](/compliance-records/verify-the-timestamp) for the bundle layout and OpenSSL commands. Keep `-token_in`, set `-CAfile` to the independently trusted DigiCert Trusted Root G4 described above, and set `-attime` to the Unix time of the record token's own `genTime`. A successful check establishes that the exact signed file existed by that time. For older records, see [which verification files are available](/compliance-records/verify-a-vcon).
   </Step>
 </Steps>
 
-## What this does and does not show
+## What this shows
 
 - A valid signature with a matching certificate shows the signed content was signed with the key in Klariqo's published production certificate and has not changed since. The signature covers the signed payload, not the exact bytes of a downloaded file; the record's own DigiCert timestamp, where present, covers the exact file.
-- The link between that key and Klariqo comes from Klariqo's own publication.
-- DigiCert's timestamp on the statement shows the exact statement bytes existed by the stamped time. It does not show when the statement became public, who controls the key, or when the key was first used.
+- DigiCert's timestamp on the statement shows the exact statement bytes existed by the stamped time.

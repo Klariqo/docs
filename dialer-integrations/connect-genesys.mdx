@@ -1,8 +1,8 @@
 ---
 title: "Connect Genesys Cloud"
-description: "Connect Klariqo to Genesys Cloud with a read-only login, so your completed calls become signed, independently timestamped call records."
-"og:image": "https://docs.klariqo.com/images/og/dialer-integrations-connect-genesys.png?v=936948c6"
-"twitter:image": "https://docs.klariqo.com/images/og/dialer-integrations-connect-genesys.png?v=936948c6"
+description: "Connect Klariqo to Genesys Cloud with a read-only login, so your recorded calls become signed call records with an independent timestamp requested for each one."
+"og:image": "https://docs.klariqo.com/images/og/dialer-integrations-connect-genesys.png?v=9328dfca"
+"twitter:image": "https://docs.klariqo.com/images/og/dialer-integrations-connect-genesys.png?v=9328dfca"
 ---
 
 Klariqo reads your completed calls and their recordings from Genesys Cloud, and turns each one it successfully processes into a signed call record. The login is read-only. Klariqo never places calls and never changes your Genesys setup.
@@ -81,6 +81,6 @@ Still stuck? Email [hello@klariqo.com](mailto:hello@klariqo.com) with the result
 - **One Genesys org per Klariqo account.** Once calls have been found, the region and Client ID can't be changed from the dashboard. You can still replace the secret. To move to a different org, contact us.
 - **Your own dialer fields** can't be added to Genesys call records. [Field enrichment](/dialer-integrations/field-enrichment) works with VICIdial.
 
-<Warning>
-  Klariqo processes recordings you provide and warrant you have the right to review. Signed records support evidence, provenance, and audit-readiness. They do not make you compliant, do not prove consent by themselves, and do not replace review by your counsel.
-</Warning>
+<Note>
+  Only connect recordings you have the right to share and review.
+</Note>
