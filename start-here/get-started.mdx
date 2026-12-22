@@ -7,18 +7,31 @@ description: "Sign up, connect your VICIdial or Genesys Cloud, and get signed re
 
 You can do all of this yourself. You need VICIdial or Genesys Cloud with call recording on, and a login Klariqo can read it with: an API user on VICIdial, or an OAuth client on Genesys Cloud.
 
+After you sign in, **Overview** shows these steps as a checklist until your first call record arrives.
+
+## Have these ready
+
+| Dialer | What you need |
+| --- | --- |
+| VICIdial | An admin login, to create an API user with User Level 7 or higher, View Reports, Agent API Access and Modify Leads. Your VICIdial web address. A firewall that allows `35.232.23.234`. |
+| Genesys Cloud | An admin, to create a read-only OAuth client. |
+
+Not the admin? On the checklist, click **Email VICIdial steps to IT**, or **Copy link** to send the steps yourself.
+
+## Set it up
+
 <Steps>
   <Step title="Create your account">
     Sign up at [app.klariqo.com](https://app.klariqo.com). No card is needed. Your first 10,000 eligible records are free, once, with no expiry date, shared with kept lead records.
   </Step>
   <Step title="Connect your dialer">
-    Pick your dialer, enter its login details, then test the connection.
+    On **Overview**, click **Connect your dialer**, pick yours and enter its login details. The connection test runs right after you save, and says what to fix if it fails.
 
     - **VICIdial:** see [Connect VICIdial](/dialer-integrations/connect-vicidial). If a step fails, [fix a failed connection test](/dialer-integrations/fix-a-connection-test) explains each result.
     - **Genesys Cloud:** see [Connect Genesys Cloud](/dialer-integrations/connect-genesys), which also explains each test result.
   </Step>
   <Step title="Get your first records">
-    Klariqo picks up new recordings from your dialer and turns each one it successfully processes into a signed record with a transcript, then requests an independent trusted timestamp for it. Timestamping can be pending for a while, or fail, after signing; the record stays signed either way. You can [verify a signed record](/compliance-records/verify-a-vcon) yourself.
+    Klariqo picks up new recordings from your dialer and turns each one it successfully processes into a signed record with a transcript, then requests an independent trusted timestamp for it. Timestamping can be pending for a while, or fail, after signing; the record stays signed either way. You can [download a record](/compliance-records/download-a-call-record) to keep, and [verify it](/compliance-records/verify-a-vcon) yourself.
   </Step>
   <Step title="Turn on QA when you want scores">
     QA is optional and paid. It reviews each call against your scorecard. See [turn on QA](/call-qa/turn-on-qa).
