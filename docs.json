@@ -67,6 +67,7 @@
           "lead-records/overview",
           "lead-records/keep-a-lead-record",
           "lead-records/verify-a-lead-record",
+          "lead-records/legal-hold",
           "lead-records/lead-records-in-call-records",
           "lead-records/keep-by-api"
         ]
