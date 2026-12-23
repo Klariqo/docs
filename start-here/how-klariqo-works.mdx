@@ -12,7 +12,7 @@ Klariqo is a layer on top of your existing dialer. It does not replace your dial
 ```mermaid
 flowchart LR
   A[Your dialer] --> B[Klariqo: AI calls and call QA]
-  B --> C[Signed compliance record]
+  B --> C[Signed call record]
   C --> D[Public verifier]
   C --> E[Export webhook to your systems]
 ```
@@ -20,7 +20,7 @@ flowchart LR
 ## What happens on a call
 
 - For a Klariqo AI call, the voice agent handles the conversation and can transfer a qualified lead to your human closer.
-- For each in-scope recorded call it successfully processes, AI or human-agent, Klariqo produces a compliance record, which is a signed vCon.
+- For each in-scope recorded call it successfully processes, AI or human-agent, Klariqo produces a call record, which is a signed vCon.
 - The record carries the transcript and a recording reference, signed so that any change to the signed payload is detectable.
 - If you [turn on QA](/call-qa/turn-on-qa), each call is also reviewed against your scorecard, and the QA result and sentiment are available alongside the record in your account.
 - You can verify a signed record yourself, and you can have records pushed into your own systems by webhook, through an enabled, verified endpoint.

@@ -1,8 +1,8 @@
 ---
 title: "Fetch the signed vCon"
-description: "Retrieve the signed compliance record from the short-lived link in a compliance export webhook, then verify its JWS signature before you store it."
-"og:image": "https://docs.klariqo.com/images/og/compliance-export-webhooks-fetch-the-signed-vcon.png?v=1263d501"
-"twitter:image": "https://docs.klariqo.com/images/og/compliance-export-webhooks-fetch-the-signed-vcon.png?v=1263d501"
+description: "Retrieve the signed call record from the short-lived link in a compliance export webhook, then verify its JWS signature before you store it."
+"og:image": "https://docs.klariqo.com/images/og/compliance-export-webhooks-fetch-the-signed-vcon.png?v=a5212190"
+"twitter:image": "https://docs.klariqo.com/images/og/compliance-export-webhooks-fetch-the-signed-vcon.png?v=a5212190"
 ---
 
 A webhook delivers a pointer, not the record itself. To get the record, fetch it from the download URL in the event. The URL is short-lived and tied to that one record.
@@ -14,7 +14,7 @@ A webhook delivers a pointer, not the record itself. To get the record, fetch it
     Take the download URL from the event envelope you received.
   </Step>
   <Step title="Fetch it before it expires">
-    Fetch the URL promptly. It returns the signed vCon, the full compliance record.
+    Fetch the URL promptly. It returns the signed vCon, the full call record.
   </Step>
   <Step title="Verify it">
     Check the signature, the same way the public verifier does. See [verify a vCon](/compliance-records/verify-a-vcon). To check the audio: Hash the bytes of the recording referenced by the signed dialog using SHA-512. Encode the digest as unpadded base64url and prefix it with `sha512-`. Compare the resulting string with the recording dialog's `content_hash` in the verified payload. A normal hex SHA-512 output looks different even for the right file. The public verifier does not make this comparison.

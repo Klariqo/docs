@@ -1,11 +1,11 @@
 ---
-title: "Data in a compliance record"
-description: "What data a Klariqo compliance record may contain (parties, transcript, recording hash, record timing), and what the trusted timestamp authority never sees or receives."
-"og:image": "https://docs.klariqo.com/images/og/security-privacy-data-in-a-compliance-record.png?v=96e5157f"
-"twitter:image": "https://docs.klariqo.com/images/og/security-privacy-data-in-a-compliance-record.png?v=96e5157f"
+title: "Data in a call record"
+description: "What data a Klariqo call record may contain (parties, transcript, recording hash, record timing), and what the trusted timestamp authority never sees or receives."
+"og:image": "https://docs.klariqo.com/images/og/security-privacy-data-in-a-compliance-record.png?v=22e5fbb9"
+"twitter:image": "https://docs.klariqo.com/images/og/security-privacy-data-in-a-compliance-record.png?v=22e5fbb9"
 ---
 
-A Klariqo compliance record is a signed vCon issued for a call. It brings the call record, fingerprint and signature into one verifiable container.
+A Klariqo call record is a signed vCon issued for a call. It brings the call details, fingerprint and signature into one verifiable container.
 
 This page describes the data shape at a high level. Examples are synthetic only.
 
@@ -25,7 +25,7 @@ This page describes the data shape at a high level. Examples are synthetic only.
     A SHA-512 content hash that fingerprints the recording.
   </Step>
   <Step title="Lead record reference">
-    With automatic keeping enabled, a signed compliance record may include the ID of a lead record kept by your account, the SHA-256 fingerprint of its exact signed statement, and the dialer field where Klariqo read the reference when it imported the recording. The signed field capture omits the original link and its fingerprint. See [lead records inside compliance records](/lead-records/lead-records-in-call-records).
+    With automatic keeping enabled, a signed call record may include the ID of a lead record kept by your account, the SHA-256 fingerprint of its exact signed statement, and the dialer field where Klariqo read the reference when it imported the recording. The signed field capture omits the original link and its fingerprint. See [lead records inside call records](/lead-records/lead-records-in-call-records).
   </Step>
   <Step title="Record timing">
     New call records also include Klariqo's recorded build time and, for imported recordings, the recording receipt time, or the call end time for Klariqo AI calls. These are Klariqo's recorded times. DigiCert's timestamp provides the independent proof of when the signed file existed.

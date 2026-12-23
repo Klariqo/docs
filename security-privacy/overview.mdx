@@ -1,18 +1,18 @@
 ---
 title: "Security overview"
-description: "How Klariqo protects compliance records with signing, encryption, and trusted timestamps, and what remains your responsibility around the dialer you already run."
-"og:image": "https://docs.klariqo.com/images/og/security-privacy-overview.png?v=568fb8a9"
-"twitter:image": "https://docs.klariqo.com/images/og/security-privacy-overview.png?v=568fb8a9"
+description: "How Klariqo protects call records with signing, encryption, and trusted timestamps, and what remains your responsibility around the dialer you already run."
+"og:image": "https://docs.klariqo.com/images/og/security-privacy-overview.png?v=f7dfe546"
+"twitter:image": "https://docs.klariqo.com/images/og/security-privacy-overview.png?v=f7dfe546"
 ---
 
-Security is shared. Klariqo protects the compliance record system and the evidence chain. You control the dialer environment, call scripts, access decisions, consent practices, and retention policy around your own operations.
+Security is shared. Klariqo protects the call record system and the evidence chain. You control the dialer environment, call scripts, access decisions, consent practices, and retention policy around your own operations.
 
 This page explains that split.
 
 ## What Klariqo does
 
 <Steps>
-  <Step title="Signs compliance records">
+  <Step title="Signs call records">
     Klariqo signs a record for each in-scope recorded call it successfully processes. The record is signed with a JWS signature using RS256, and the signature carries Klariqo's signing certificate.
   </Step>
   <Step title="Makes changes detectable">

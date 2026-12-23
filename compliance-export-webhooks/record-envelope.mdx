@@ -1,13 +1,13 @@
 ---
-title: "Compliance record envelope"
+title: "Call record envelope"
 description: "The shape of the compliance_record.ready event Klariqo sends when a signed record is ready: call metadata, event id, and the expiring signed vCon URL."
-"og:image": "https://docs.klariqo.com/images/og/compliance-export-webhooks-record-envelope.png?v=44e4774c"
-"twitter:image": "https://docs.klariqo.com/images/og/compliance-export-webhooks-record-envelope.png?v=44e4774c"
+"og:image": "https://docs.klariqo.com/images/og/compliance-export-webhooks-record-envelope.png?v=6bc6e213"
+"twitter:image": "https://docs.klariqo.com/images/og/compliance-export-webhooks-record-envelope.png?v=6bc6e213"
 ---
 
-A compliance export webhook sends a pointer to a signed compliance record. It does not send the full signed vCon inline.
+A compliance export webhook sends a pointer to a signed call record. It does not send the full signed vCon inline.
 
-The event type is `compliance_record.ready`. It means a finalized signed compliance record is ready to fetch.
+The event type is `compliance_record.ready`. It means a finalized signed call record is ready to fetch.
 
 ## What the envelope contains
 
@@ -48,7 +48,7 @@ This example is synthetic. It shows the public shape of a pointer export, not a 
 The `download_url` is short-lived. Fetch the signed vCon after you verify the webhook signature, then store the record according to your own retention policy.
 
 <Warning>
-  Do not treat the webhook body as the signed compliance record. The signed vCon is fetched from the record download URL.
+  Do not treat the webhook body as the signed call record. The signed vCon is fetched from the record download URL.
 </Warning>
 
 ## Delivery behavior
@@ -72,7 +72,7 @@ Deliveries can arrive in any order.
     Confirm the event type is `compliance_record.ready`.
   </Step>
   <Step title="Fetch the signed vCon">
-    Use the expiring download URL to fetch the signed compliance record.
+    Use the expiring download URL to fetch the signed call record.
   </Step>
   <Step title="Store your copy">
     Store the signed vCon in your own system according to your retention and access rules.

@@ -47,7 +47,7 @@
         ]
       },
       {
-        "group": "Compliance records",
+        "group": "Call records",
         "pages": [
           "compliance-records/overview",
           "compliance-records/evidence-chain",

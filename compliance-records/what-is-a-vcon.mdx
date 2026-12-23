@@ -1,13 +1,13 @@
 ---
 title: "What is a vCon"
-description: "How the IETF vCon conversation-record format turns a phone call into a structured, signed compliance record with parties, dialog, analysis, and attachments."
-"og:image": "https://docs.klariqo.com/images/og/compliance-records-what-is-a-vcon.png?v=2788810b"
-"twitter:image": "https://docs.klariqo.com/images/og/compliance-records-what-is-a-vcon.png?v=2788810b"
+description: "How the IETF vCon conversation-record format turns a phone call into a structured, signed call record with parties, dialog, analysis, and attachments."
+"og:image": "https://docs.klariqo.com/images/og/compliance-records-what-is-a-vcon.png?v=d9bad432"
+"twitter:image": "https://docs.klariqo.com/images/og/compliance-records-what-is-a-vcon.png?v=d9bad432"
 ---
 
 A vCon is a structured conversation record. It gives a call a standard shape: who participated, what happened in the dialog, and what analysis was attached afterward.
 
-Klariqo uses vCons as the container for compliance records. We issue a signed vCon for each in-scope recorded call we successfully process. We do not own the vCon standard.
+Klariqo uses vCons as the container for call records. We issue a signed vCon for each in-scope recorded call we successfully process. We do not own the vCon standard.
 
 ## Current IETF status
 
@@ -24,7 +24,7 @@ The vCon effort is associated with the IETF vCon working group, Jeff Pulver, and
     The participants in the conversation. In a call record, this is the structured place for the people or systems involved in the call.
   </Step>
   <Step title="Dialog">
-    The conversation itself. In a Klariqo compliance record, the dialog includes the transcript, a reference to the recording, and a SHA-512 content hash that fingerprints the recording.
+    The conversation itself. In a Klariqo call record, the dialog includes the transcript, a reference to the recording, and a SHA-512 content hash that fingerprints the recording.
   </Step>
   <Step title="Analysis">
     Structured review data attached to the conversation. Klariqo records include the transcript and, for Klariqo AI calls, call telemetry. QA results and sentiment stay in your account, not in the record.
@@ -38,7 +38,7 @@ The vCon effort is associated with the IETF vCon working group, Jeff Pulver, and
 
 Klariqo is the issuer of the signed call record. The record uses the vCon format underneath, then adds Klariqo's signature and analysis blocks.
 
-That distinction matters. vCon is the conversation-record format. Klariqo's compliance record is a signed vCon issued by Klariqo for an in-scope call.
+vCon is the conversation-record format. Klariqo's call record is a signed vCon issued by Klariqo for an in-scope call.
 
 <CardGroup cols={2}>
   <Card title="The evidence chain" icon="link" href="/compliance-records/evidence-chain">
