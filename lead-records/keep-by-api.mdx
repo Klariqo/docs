@@ -12,9 +12,17 @@ If you buy leads, your system can keep each lead record the moment the lead arri
 <Steps>
   <Step title="Create an API key">
     In the dashboard, go to **Lead records**, then **API keys**, and select **New key**. Name it and choose what it may do: **Keep**, **Download**, or both. Copy the key when it appears. It starts with `klq_` and is shown only once. Klariqo stores only a fingerprint of it. An account owner or admin can create and revoke keys.
+
+    <Frame caption="An example key.">
+      <img src="/images/app/api-key-new.png" alt="The New key form on the API keys tab, with a name, the Keep and Download checkboxes, and the Create key button, above a list with one example key." />
+    </Frame>
   </Step>
   <Step title="Turn on Keeping by API">
-    On the same page, the account owner sets a monthly limit for paid keeps and turns on **Keeping by API**. Keeps use your free records first; free keeps don't count toward the limit. Downloading works without this switch.
+    On the same page, the account owner types a monthly limit, then turns on **Keeping by API**. The switch stays unavailable until there's a limit. The limit covers paid keeps by API in a calendar month (UTC). Keeps use your free records first, and free keeps don't count toward the limit. Downloading works without this switch.
+
+    <Frame caption="An example account with a $25 monthly limit.">
+      <img src="/images/app/api-keeping-on.png" alt="The API keys tab with Keeping by API turned on, showing the price, the monthly limit, and how much of it has been used this month." />
+    </Frame>
   </Step>
 </Steps>
 
@@ -51,8 +59,8 @@ A successful keep returns `200`:
 | Status | Code | What to do |
 |---|---|---|
 | 409 | `timestamp_pending` | The record's timestamp proof isn't ready yet. Accept the lead, then retry later with the same `Idempotency-Key`, after the `Retry-After` seconds. |
-| 402 | `cap_reached`, `insufficient_funds`, `billing_hold` | Raise the monthly limit or add funds, then retry with the same key. |
-| 409 | `price_changed` | The price changed. The account owner approves the new price in the dashboard. |
+| 402 | `cap_reached`, `insufficient_funds`, `billing_hold` | Raise the monthly limit or add funds, then retry with the same `Idempotency-Key`. |
+| 409 | `price_changed` | The price changed, so keeping by API is paused, free keeps included. The account owner approves the new price on the **API keys** tab, then you retry with the same `Idempotency-Key`. |
 | 403 | `api_off` | Keeping by API is turned off for the account. |
 | 409 | `operation_conflict` | The `Idempotency-Key` was already used for a different record. Use a new UUID. |
 | 410 | `claim_window_closed`, `expired` | The record can no longer be kept. |
@@ -71,6 +79,8 @@ You get the same evidence file as the dashboard download, for records your accou
 
 A `410 evidence_removed` means the evidence can no longer be served. A `503` means it is temporarily unavailable, so retry after `Retry-After` seconds.
 
-## Revoke a key
+## Replace or revoke a key
 
-Revoke a key in the dashboard at any time. A keep that was in progress either finishes before the revoke or is refused. Every request after that is refused.
+To replace a key, create the new one, start using it in your system, then revoke the old one.
+
+Revoke a key in the dashboard at any time. Revoking can't be undone. A keep that was in progress either finishes before the revoke or is refused. Every request after that is refused.
