@@ -36,6 +36,23 @@ A call record can be signed without the attachment. For example, the field may b
 
 New keeps use any remaining allowance from your account's first 10,000 free records, shared with eligible call records. After that, a new lead record keep costs 1¢ from your prepaid balance. The limit applies to paid automatic keeps each calendar month in UTC. Set it to $0 to use only your remaining free allowance. If the paid price changes, new automatic keeps pause until the account owner approves the new price.
 
+## See it on the call page
+
+Open a call that has a lead record linked to it. **Lead record behind this call** shows these steps, in order of their recorded times:
+
+- **Form details received by Klariqo:** when they arrived, the site the form was on, the checkbox states reported at submission, and the consent wording registered for that form.
+- **Lead record timestamped:** the time on DigiCert's timestamp.
+- **Call:** the agent, the length of the call and the dialer, if Klariqo has those details.
+- **Call record signed:** when Klariqo signed the call record.
+
+<Frame caption="An example with made-up records.">
+  <img src="/images/app/call-lead-timeline.png" alt="The Lead record behind this call section, with the Download one-page summary and Open record buttons above a timeline of four steps: form details received, lead record timestamped, call, and call record signed." />
+</Frame>
+
+Times are shown in your own time zone. **Technical details** has the full lead record ID, its fingerprint, and, when available, the dialer field the link came from. **Open record** takes you to the lead record, where you can also [check a phone number against it](/lead-records/keep-a-lead-record#check-a-phone-number-against-the-record).
+
+**Download one-page summary** saves a PDF you can hand to a lawyer or a buyer. It shows the form and the call in UTC, DigiCert's timestamps, and the ID and SHA-256 fingerprint of both records. The button can appear once Klariqo has added the call to the lead record's chain, and only the account owner can download the summary.
+
 ## Check the reference
 
 1. Download the signed call record and [verify its signature](/compliance-records/verify-a-vcon). In the verified signed payload, find the attachment with `purpose` set to `klariqo_lead_record` and read its `statement_sha256` value.
@@ -70,4 +87,4 @@ The signed list shows the eligible call records linked to this lead record in yo
 
 The download is available to the account owner, as with other call record downloads.
 
-For one call, open the call: the **Lead record behind this call** card has **Download one-page summary**. It is the same page for that call alone, with the ID and SHA-256 fingerprint of both records.
+For a page about one call only, use [**Download one-page summary**](#see-it-on-the-call-page) on that call's page.
