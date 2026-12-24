@@ -1,0 +1,72 @@
+---
+title: "Score recordings you already have"
+description: "Upload call recordings your vendors sent you and see which checks each call failed, without connecting a dialer. Up to 50 free scores per account."
+"og:image": "https://docs.klariqo.com/images/og/call-qa-score-recordings.png?v=7d7f8d48"
+"twitter:image": "https://docs.klariqo.com/images/og/call-qa-score-recordings.png?v=7d7f8d48"
+---
+
+If outside call centers make your calls, you may already have recordings from them. Upload those files and Klariqo's AI checks each call against your scorecard: what the agent had to say, and what they must never say.
+
+You don't need to connect a dialer or turn on paid QA. Each account gets up to 50 free scores, once, within 75 attempts. They're separate from your free records. You get an AI score only: uploading a recording doesn't create a signed call record.
+
+## Before you start
+
+- **Who can do it:** the account's owner or an admin.
+- **Which files:** MP3 or WAV, mono, up to 10 minutes and 8 MB each.
+- **What you need:** a scorecard. If you don't have one, the page offers a basic one with seven common checks. Click **Use these checks** to add it, or write your own. You can [edit it](/call-qa/scorecards) at any time.
+- **Permission:** make sure you're allowed to share the recordings with us and with [the vendors that process them](/security-privacy/who-handles-your-call-data).
+
+## Score your recordings
+
+<Steps>
+  <Step title="Open the page">
+    Go to **Invoice check**, then the **Score recordings** tab. If **Invoice check** isn't in your menu, open [app.klariqo.com/invoice-check](https://app.klariqo.com/invoice-check).
+  </Step>
+  <Step title="Add your files">
+    Click **Choose recordings**, or drop the files on the page. They're scored one at a time. Keep the page open until it's done.
+
+    <Frame caption="An example with made-up calls and phone numbers.">
+      <img src="/images/app/score-recordings-list.png" alt="The Score recordings tab with five example files: two failed a check, one has an unclear check, one passed, and one wasn't scored." />
+    </Frame>
+
+    File names show only until you reload the page, because we don't save them. After that, each call shows when you added it.
+  </Step>
+  <Step title="Read the result">
+    Each call gets a score out of 100. Open it to see which checks failed, which are unclear, and short quotes where there's something to quote.
+
+    <Frame caption="One result, opened. The call and quote are made up.">
+      <img src="/images/app/score-recordings-result.png" alt="An example result showing two failed checks, one with a quote, and one unclear check." />
+    </Frame>
+  </Step>
+  <Step title="Listen before you act">
+    Go back to the recording and check the part that matters before you raise it with a vendor.
+  </Step>
+</Steps>
+
+## How to read a score
+
+Scores are AI estimates. The AI works out who is the agent and who is the customer from the audio, and it can get that wrong. Quotes come from an AI-made transcript, so on their own they don't settle what was said or who said it.
+
+- **Failed** means the AI didn't hear something the agent had to say, or heard something they must never say.
+- **Unclear** means the AI couldn't be sure. Unclear checks don't count toward the score.
+- The same call saved as a different file can score a little differently. Adding the exact same file again shows the score you already have and doesn't use another free one, unless you deleted that score. After a delete, it's scored again and counts again.
+
+A score isn't a [signed call record](/compliance-records/overview), and it doesn't show that a recording is complete or unedited.
+
+## When a recording can't be scored
+
+The page tells you why. It doesn't use one of your 50 free scores, but a file we started to process counts as one of your 75 attempts.
+
+| What you see | What to do |
+| --- | --- |
+| This is a stereo file | Save it as mono and add it again |
+| Longer than 10 minutes, or over 8 MB | Use a shorter or smaller file |
+| We heard only one voice | We couldn't pick up enough speech from two people to score it. Listen to this call yourself |
+| We couldn't tell the agent from the customer | Listen to this call yourself |
+| Something went wrong on our side | Add the file again. You can retry it once |
+
+## What we keep
+
+We send the audio to our transcription vendor and the transcript to our AI vendor to score the call. Klariqo doesn't keep the audio, the file name or the full transcript.
+
+We keep the score, short quotes from the call, the call's length and a fingerprint of the file, so the same file isn't scored twice. To delete a result, open it and click **Delete this score**. Its score and quotes are deleted for good. We keep the file's fingerprint and the count, so deleting a score doesn't give you the free one back.

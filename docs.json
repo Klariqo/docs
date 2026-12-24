@@ -82,6 +82,7 @@
           "call-qa/qa-results",
           "call-qa/ai-call-qa",
           "call-qa/human-agent-qa",
+          "call-qa/score-recordings",
           "call-qa/stop-request-alerts"
         ]
       },
