@@ -14,7 +14,7 @@ Klariqo signs the call record for each in-scope call it successfully processes, 
     A SHA-512 content hash is computed over the recording and stored in the record. To check a recording against it: Hash the bytes of the recording referenced by the signed dialog using SHA-512. Encode the digest as unpadded base64url and prefix it with `sha512-`. Compare the resulting string with the recording dialog's `content_hash` in the verified payload. A normal hex SHA-512 output looks different even for the right file. The public verifier does not make this comparison for you.
   </Step>
   <Step title="The record is signed">
-    A JWS signature (RS256) is computed over the record's content, the signed payload. The signature carries Klariqo's signing certificate in its `x5c` header, so a verifier has what it needs to check it.
+    A JWS signature (RS256) is computed over the record's content, the signed payload. The signature carries Klariqo's signing certificate (`x5c`), so a verifier has what it needs to check it. In newer records, the signed header also carries the certificate's SHA-256 fingerprint (`x5t#S256`), which ties that certificate to the signature.
   </Step>
   <Step title="Tampering becomes visible">
     Any later change to the signed payload, even a single character, makes the signature fail verification. The signature covers the payload, not the exact bytes of a downloaded file: a record still verifies after its outer JSON is reformatted. Where a record carries a [trusted timestamp](/compliance-records/verify-the-timestamp), that timestamp covers the exact file bytes.

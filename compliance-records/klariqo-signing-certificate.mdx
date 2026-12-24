@@ -34,7 +34,9 @@ Keep both files with your evidence.
     Check the record's JWS signature as described in [Verify a vCon](/compliance-records/verify-a-vcon).
   </Step>
   <Step title="Compare the certificate of that same signature">
-    Base64-decode the first entry of `x5c` in that signature's protected header. This gives the certificate in DER form. Compute its SHA-256 and compare it with `certificate_sha256` in the statement file. A record is attributable to Klariqo's production key only when the signature is valid and this certificate matches. A different certificate leaves attribution unresolved; it does not by itself prove someone else signed it.
+    Find `x5c` in that signature. In older records it's in the protected header. In newer records it's in the unprotected header (`header`), and the protected header carries the certificate's SHA-256 as `x5t#S256`. Base64-decode the first entry of `x5c`. This gives the certificate in DER form. For records with `x5c` in the unprotected header, `x5t#S256` must be present in the protected header and match the certificate's SHA-256, encoded as unpadded base64url. Compute its SHA-256 and compare it with `certificate_sha256` in the statement file. A record is attributable to Klariqo's production key only when the signature is valid and this certificate matches. A different certificate leaves attribution unresolved; it does not by itself prove someone else signed it.
+
+    Some JWS libraries limit the protected header to 512 bytes by default and may reject an older record even when its signature is valid.
   </Step>
   <Step title="Check the statement's DigiCert timestamp">
     Get DigiCert Trusted Root G4 from a source you trust independently (your operating system or browser trust store, or DigiCert's website), and save it as a PEM file. Its SHA-256 fingerprint is `55:2F:7B:DC:F1:A7:AF:9E:6C:E6:72:01:7F:4F:12:AB:F7:72:40:C7:8E:76:1A:C2:03:D1:D9:D2:0A:C8:99:88`.
