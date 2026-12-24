@@ -33,9 +33,13 @@ The compliance status is separate from the result status. It can be:
 | --- | --- |
 | `pass` | The compliance review passed. |
 | `fail` | The compliance review failed. |
-| `not_evaluated` | The call was unscored. |
+| `not_evaluated` | The call was unscored, or a critical check went unanswered and no critical check failed. |
 
-`not_evaluated` is used when a result is unscored.
+## Checks marked "Not checked"
+
+Sometimes the AI answers some of your checks but leaves others unanswered. Each unanswered check shows "Not checked". It isn't a pass or a fail and doesn't count towards the score.
+
+The call is marked `needs_review` unless a critical check failed. If a critical check went unanswered, the call can still have a score even though its compliance status is `not_evaluated`.
 
 ## Not applicable and error
 
