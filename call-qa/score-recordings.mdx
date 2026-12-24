@@ -12,7 +12,7 @@ You don't need to connect a dialer or turn on paid QA. Each account gets up to 5
 ## Before you start
 
 - **Who can do it:** the account's owner or an admin.
-- **Which files:** MP3 or WAV, mono, up to 10 minutes and 8 MB each.
+- **Which files:** MP3 or WAV, mono or stereo, up to 10 minutes and 8 MB each. For long calls MP3 is the better choice, because a WAV file reaches 8 MB much sooner.
 - **What you need:** a scorecard. If you don't have one, the page offers a basic one with seven common checks. Click **Use these checks** to add it, or write your own. You can [edit it](/call-qa/scorecards) at any time.
 - **Permission:** make sure you're allowed to share the recordings with us and with [the vendors that process them](/security-privacy/who-handles-your-call-data).
 
@@ -35,7 +35,7 @@ You don't need to connect a dialer or turn on paid QA. Each account gets up to 5
     Each call gets a score out of 100. Open it to see which checks failed, which are unclear, and short quotes or the AI's notes.
 
     <Frame caption="One result, opened. The call and quote are made up.">
-      <img src="/images/app/score-recordings-result.png" alt="An example result showing two failed checks, one with a quote, and one unclear check." />
+      <img src="/images/app/score-recordings-result.png" alt="An example result showing two failed checks, one with a quote and one with an AI note, and one unclear check." />
     </Frame>
   </Step>
   <Step title="Listen before you act">
@@ -45,7 +45,7 @@ You don't need to connect a dialer or turn on paid QA. Each account gets up to 5
 
 ## How to read a score
 
-Scores are AI estimates. The AI works out who is the agent and who is the customer from the audio, and it can get that wrong. Quotes come from an AI-made transcript, so on their own they don't settle what was said or who said it. When a check failed because something was missing, there's nothing to quote, so you may see a short note the AI wrote. A note is the AI's own words, not something said on the call.
+Scores are AI estimates. The AI works out who is the agent and who is the customer from what they say, and it can get that wrong. In a stereo file it doesn't assume which side is the agent. Quotes come from an AI-made transcript, so on their own they don't settle what was said or who said it. When a check failed because something was missing, there's nothing to quote, so you may see a short note the AI wrote. A note is the AI's own words, not something said on the call.
 
 - **Failed** means the AI didn't hear something the agent had to say, or heard something they must never say.
 - **Unclear** means the AI couldn't be sure. Unclear checks don't count toward the score.
@@ -59,10 +59,10 @@ The page tells you why. It doesn't use one of your 50 free scores, but a file we
 
 | What you see | What to do |
 | --- | --- |
-| This is a stereo file | Save it as mono and add it again |
+| This file switches between mono and stereo | Save it as mono and add it again |
 | Longer than 10 minutes, or over 8 MB | Use a shorter or smaller file |
 | We heard only one voice | We couldn't pick up enough speech from two people to score it. Listen to this call yourself |
-| We couldn't tell the agent from the customer | Listen to this call yourself |
+| We couldn't tell the agent from the customer | Listen to this call yourself. In a stereo file, this can happen when both people are heard on the same side |
 | Something went wrong on our side | Add the file again. You can retry it once |
 
 ## What we keep
