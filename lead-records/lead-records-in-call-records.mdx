@@ -5,7 +5,7 @@ description: "Use automatic keeping to attach a reference to a kept lead record 
 "twitter:image": "https://docs.klariqo.com/images/og/lead-records-lead-records-in-call-records.png?v=98b85203"
 ---
 
-A lead record captures the wording registered for a form and the checkbox states reported at submission. When Klariqo processes a recording from a supported dialer connection, it can add a reference to the lead record in your signed call record. Automatic keeping is off by default. This works with VICIdial today. The attachment's `statement_sha256` is the lowercase hexadecimal SHA-256 digest of the exact `statement.jws` bytes. A call record joins the chain only when its signed attachment matches the kept lead record and its timestamp evidence is eligible. There's no separate chain fee: you pay for the lead record keep and the call record as usual.
+A lead record captures the wording registered for a form and the checkbox states reported at submission, or, for a form with no permission checkbox, that a submission was attempted. When Klariqo processes a recording from a supported dialer connection, it can add a reference to the lead record in your signed call record. Automatic keeping is off by default. This works with VICIdial today. The attachment's `statement_sha256` is the lowercase hexadecimal SHA-256 digest of the exact `statement.jws` bytes. A call record joins the chain only when its signed attachment matches the kept lead record and its timestamp evidence is eligible. There's no separate chain fee: you pay for the lead record keep and the call record as usual.
 
 ## How it works
 
@@ -40,7 +40,7 @@ New keeps use any remaining allowance from your account's first 10,000 free reco
 
 Open a call that has a lead record linked to it. **Lead record behind this call** shows these steps, in order of their recorded times:
 
-- **Form details received by Klariqo:** when they arrived, the site the form was on, the checkbox states reported at submission, and the consent wording registered for that form.
+- **Form details received by Klariqo:** when they arrived, the site the form was on, the checkbox states reported at submission (or that a submission was attempted, if the form has no permission checkbox), and the consent wording registered for that form.
 - **Lead record timestamped:** the time on DigiCert's timestamp.
 - **Call:** the agent, the length of the call and the dialer, if Klariqo has those details.
 - **Call record signed:** when Klariqo signed the call record.
