@@ -49,20 +49,35 @@ Klariqo keeps the visit details (network, browser, time on page) while the recor
 
 ## Set up your form (publishers)
 
+Open **Lead records**, then **Websites & forms**, and enter the website your form is on. One line of code does two jobs: it proves the site is yours, and it adds Klariqo to your form.
+
 <Steps>
-  <Step title="Verify your site">
-    In your dashboard, open **Records**, then **Lead records**, then **Websites & forms**. Under **Your websites**, add your site, then add the DNS TXT record it shows you. This proves you control the domain. Records can only be captured on verified sites.
+  <Step title="Paste one line on your site">
+    Copy your line and put it in the `<head>` of your homepage and of the page with your form. If your site uses one shared header, adding it there covers both. Publish the change, then click **I've added it, check now**. The check usually takes under three minutes, and you can leave the page and come back.
   </Step>
-  <Step title="Describe your form">
-    Under **Your form**, tell Klariqo which form to use, where your consent wording is, and which checkbox gives permission. Add your contact choices and phone field too, if your form has them.
+  <Step title="Show us your form">
+    Enter the page your form is on and click **Set up my form**. Your page opens in a new tab with Klariqo on it. Click your form, the consent wording, and the permission checkbox, and add your phone field if the form has one.
   </Step>
-  <Step title="Paste the snippet">
-    Under **Snippet**, copy the one-line script and add it to the page with your form.
+  <Step title="Check and approve">
+    Read the consent wording Klariqo picked up, then click **Approve**. Every new record from this form carries that exact wording.
   </Step>
-  <Step title="Send a test record">
-    Under **Test it**, send a test record. It goes through the same signing and timestamping path, and it's marked **Test**. Test records can never be kept by a buyer.
+  <Step title="Send yourself one lead">
+    Fill in your form once, like a customer would. The record then shows up under **Records**.
   </Step>
 </Steps>
+
+### If your site isn't confirmed
+
+| What you see | What to do |
+|---|---|
+| We can't see the line yet | Check that the line is in the `<head>` of your homepage and that the change is published. A line added with a tag manager won't be found, so paste it into the page itself. |
+| The line is a different one | Copy the line again and replace the old one. |
+| Your site sends visitors to a different address | Use the address your site ends up on, for example the one with `www`. |
+| We couldn't open your site | Check that the site is online. If it blocks automatic visits, use a DNS record instead. |
+
+Prefer not to put the line on your homepage? Choose **Other ways to prove it** and add a DNS TXT record. You still paste the line on the page with your form.
+
+Keep the line in place. Klariqo checks it again about once a day, and stops making records for the site if the line is gone. A site already confirmed with a DNS record stays confirmed, with nothing to change.
 
 ## How the link reaches the buyer
 

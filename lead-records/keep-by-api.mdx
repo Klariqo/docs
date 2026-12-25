@@ -1,6 +1,6 @@
 ---
 title: "Keep lead records from your own system"
-description: "Use an account API key to keep a lead record when a lead arrives, then download its evidence file."
+description: "Use an account API key to check a lead's phone number, keep its lead record when it arrives, and download the evidence file."
 "og:image": "https://docs.klariqo.com/images/og/lead-records-keep-by-api.png?v=66fc68fb"
 "twitter:image": "https://docs.klariqo.com/images/og/lead-records-keep-by-api.png?v=66fc68fb"
 ---
@@ -28,15 +28,44 @@ If you buy leads, your system can keep each lead record the moment the lead arri
 
 Send the key in the `Authorization` header as `Bearer klq_...`. Call the API from your server, never from a browser.
 
+Every request names one lead record. Use its ID, or the full lead record link that arrived with the lead. If you use the link, URL-encode it before you put it in the request path.
+
+## Check the phone number first
+
+Before you keep a lead record, you can check that the phone number on the lead is the one the form received. It's free, and you can do it before or after keeping.
+
+```bash
+curl -X POST "https://klr-api.klariqo.com/v1/klr/<lead record ID or encoded link>/match" \
+  -H "Authorization: Bearer $KLARIQO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"phone": "+12025550143"}'
+```
+
+The key needs the **Keep** permission. **Keeping by API** doesn't have to be on. Klariqo doesn't store the number you send.
+
+```json
+{ "phone_match": true }
+```
+
+| `phone_match` | What it means |
+|---|---|
+| `true` | The number is the one sealed in this lead record. |
+| `false` | A different number is sealed in this lead record. |
+| `null` | This lead record has no phone number sealed, so there's nothing to compare. |
+
+Send one US number in any common format, or a number from another country starting with `+` and its country code. Leave out extensions. A number that isn't valid returns `400 invalid_request`.
+
+Your account can check the same lead record up to five times a day (UTC) before keeping it, and another five times after keeping it. Daily limits also apply to numbers that don't match. Past a limit you get `429 rate_limited` with a `Retry-After` header. These limits never stop you from keeping the record.
+
 ## Keep a lead record
 
 ```bash
-curl -X POST "https://klr-api.klariqo.com/v1/klr/<lead record ID or link>/retain" \
+curl -X POST "https://klr-api.klariqo.com/v1/klr/<lead record ID or encoded link>/retain" \
   -H "Authorization: Bearer $KLARIQO_API_KEY" \
   -H "Idempotency-Key: <a new UUID for this keep>"
 ```
 
-You can use the lead record ID or the full lead record link that arrived with the lead. Generate one `Idempotency-Key` per keep and reuse it on every retry of that keep, so a retry never charges twice.
+Generate one `Idempotency-Key` per keep and reuse it on every retry of that keep, so a retry never charges twice.
 
 A successful keep returns `200`:
 
@@ -71,7 +100,7 @@ A successful keep returns `200`:
 ## Download the evidence file
 
 ```bash
-curl -o lead-record.zip "https://klr-api.klariqo.com/v1/klr/<lead record ID or link>/export" \
+curl -o lead-record.zip "https://klr-api.klariqo.com/v1/klr/<lead record ID or encoded link>/export" \
   -H "Authorization: Bearer $KLARIQO_API_KEY"
 ```
 
