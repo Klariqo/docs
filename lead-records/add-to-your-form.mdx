@@ -96,11 +96,20 @@ In React, use the same two reads inside `onSubmit`. Don't send the lead from a b
 | `klr_status` is `form_configuration_invalid` | The form no longer matches what you approved. The wording changed, the checkbox starts ticked, or a field was renamed or moved. Set the form up again. |
 | `klr_status` is `capture_permission_missing` | The visitor didn't tick the consent box. |
 | `klr_url` and `klr_status` are both empty or absent | The script may not have loaded, or the form may not match what you approved. Check that the line is on the form's page, the wording is approved, and the fields are inside a `<form>`. If your site sends a Content-Security-Policy, allow `https://klr-api.klariqo.com` in `script-src` and `connect-src`. |
+| That site is already set up on another Klariqo account | A site can be on one account at a time. If the other account is yours, [remove the site there](#remove-a-website) first. |
 | Your form is in an iframe from another company | The line has to go on the page inside the iframe. Ask that company, or use a form on your own page. |
 
 ## Keep the line in place
 
 Klariqo checks the line again about once a day, and stops making records for the site if it's gone. A site you proved with a DNS record stays confirmed.
+
+## Remove a website
+
+Do this when you stop using a site, or want to move it to another Klariqo account. You need to be the account owner or an admin.
+
+Go to **Lead records**, then **Websites & forms**. Click **Remove** next to the site, then **Remove website**. New leads from that site won't get records. Your form still works, and records you already have stay.
+
+To use the site again, add it back and prove it's yours with the new line or DNS record. Then click **Connect to** next to your form.
 
 ## If your form has no consent checkbox
 
