@@ -100,7 +100,7 @@ When a visitor submits, the snippet adds two hidden fields to your form, so they
 | `klr_url` | The lead record's link |
 | `klr_status` | `issued` when the record is confirmed, `unconfirmed` when the link is there but we couldn't confirm the record in time, or a short reason code when there's no link |
 
-Your form is never blocked. The snippet waits up to three seconds for the record to be confirmed. If that doesn't happen, the lead still goes out as normal, usually with its link and `klr_status` set to `unconfirmed`. Open the link to check the record. If `klr_url` is empty, `klr_status` says why.
+The snippet waits up to three seconds for the record to be confirmed, then lets your form go. If the record wasn't confirmed by then, the lead goes out with its link and `klr_status` set to `unconfirmed`, or without a link. Open an unconfirmed link to check the record. If `klr_url` is empty, `klr_status` says why.
 
 The same link works for every recipient. There's no setup per buyer or per network.
 

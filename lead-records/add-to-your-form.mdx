@@ -33,7 +33,7 @@ You paste one line, show Klariqo your form, and pass one link along with each le
     Read the consent wording Klariqo picked up, then click **Approve**. Records start from here.
   </Step>
   <Step title="Pass the link to your buyer">
-    Each lead now carries two extra fields, `klr_url` and `klr_status`. Make sure both reach your buyer. See [where the link goes](#where-the-link-goes).
+    Each lead now carries two extra fields, `klr_url` and `klr_status`. Ask your buyer to accept both, then send them. See [where the link goes](#where-the-link-goes).
   </Step>
   <Step title="Send yourself one lead">
     Fill in your form once, like a customer would. The record shows up under **Records**. Then check that `klr_url` arrived wherever your leads go.
@@ -49,13 +49,15 @@ When a visitor submits, Klariqo adds two hidden fields to your form.
 | `klr_url` | The lead record's link |
 | `klr_status` | `issued` when the record is confirmed, `unconfirmed` when the link is there but the record couldn't be confirmed in time, or a short reason code when there's no link |
 
-If your form posts normally, both fields are already in it. If your own code picks fields by name, add them. Check every step between the form and the buyer: your server, your database, your CRM, and the request that sends the lead out. Ask your buyer to accept the two extra fields.
+If your form posts normally, both fields are already in it. If your own code picks fields by name, add them. Check every step between the form and the buyer: your server, your database, your CRM, and the request that sends the lead out.
 
-Your form is never blocked. If there's no link, the lead still goes out.
+Before you send the two fields to a buyer, confirm that the buyer accepts them. Some systems refuse a whole lead over a field they don't know. Never reject a lead because either field is missing or empty.
+
+Klariqo waits up to three seconds for the record to be confirmed, then lets your form go. The lead leaves with an `unconfirmed` link if there is one, or without a link.
 
 ### If your code builds the lead itself
 
-Read the two fields in the form's submit handler, before any `await`:
+Read the two fields in your form's submit handler, before any `await`. This example shows the idea. Add the two fields to the handler you already have, and don't add a second one that sends the lead.
 
 ```js
 form.addEventListener('submit', async (event) => {
@@ -75,19 +77,19 @@ form.addEventListener('submit', async (event) => {
 });
 ```
 
-In React, use the same two reads inside `onSubmit`.
+In React, use the same two reads inside `onSubmit`. Don't send the lead from a button's click handler.
 
 ## If something doesn't work
 
 | What you see | What to do |
 |---|---|
 | We can't see the line yet | View the source of your homepage. The line must be inside `<head>`, unchanged. Leave it out of any tool that delays or combines scripts. |
-| Your homepage sends visitors to another address | Set up the address they end up on, for example the one with `www`. |
+| Your homepage sends visitors to another address | The check doesn't follow redirects. Set up the address your form is on, for example the one with `www`. If its homepage redirects too, choose **Other ways to prove it** and add a DNS record. |
 | Your landing page is on a subdomain with no homepage | Choose **Other ways to prove it** and add a DNS record. Still paste the line on the page with your form. |
-| `klr_url` is missing from the lead | A step between the form and the buyer drops fields it doesn't know. Add both fields there. |
+| `klr_url` is missing from the lead | Look at `klr_status` first. If the link was in the form when it was sent, a later step dropped it. Add both fields to that step. |
 | `klr_status` is `form_configuration_invalid` | The form no longer matches what you approved. The wording changed, the checkbox starts ticked, or a field was renamed or moved. Set the form up again. |
 | `klr_status` is `capture_permission_missing` | The visitor didn't tick the consent box. |
-| `klr_url` and `klr_status` are both empty or absent | Klariqo didn't run. Check that the line is on the form's page, the wording is approved, and the fields are inside a `<form>`. If your site sends a Content-Security-Policy, allow `https://klr-api.klariqo.com` in `script-src` and `connect-src`. |
+| `klr_url` and `klr_status` are both empty or absent | The script may not have loaded, or the form may not match what you approved. Check that the line is on the form's page, the wording is approved, and the fields are inside a `<form>`. If your site sends a Content-Security-Policy, allow `https://klr-api.klariqo.com` in `script-src` and `connect-src`. |
 | Your form is in an iframe from another company | The line has to go on the page inside the iframe. Ask that company, or use a form on your own page. |
 
 ## Already using another certificate script?
@@ -100,7 +102,7 @@ Copy this into your AI coding agent, or send it to your developer. Replace `YOUR
 
 ```text
 Add Klariqo lead records to this website. These steps work for a developer or any AI coding agent.
-Klariqo makes a signed record of each form submission. The record's link must travel with the lead to the buyer.
+Klariqo creates a signed record when a visitor submits the approved form. The record's link travels with the lead to the buyer. A lead can still go out without a record, and that must keep working.
 
 THE LINE (copy it exactly, change nothing in it):
 YOUR_LINE
@@ -108,20 +110,24 @@ YOUR_LINE
 1. PASTE THE LINE
 - Put it inside <head> on the homepage AND on every page with the form. One shared layout or header covers both.
 - It must be in the HTML the server sends. A tag manager, or a script that adds it later, won't work.
-- Keep it as a plain script tag. Don't rename, bundle, self-host, delay or lazy-load it, and don't put it behind a consent tool. Leave it out of script optimizers (for example WP Rocket or Rocket Loader).
+- Keep it as a plain script tag. Don't rename, bundle, self-host, delay or lazy-load it. Leave it out of script optimizers (for example WP Rocket or Rocket Loader).
+- If the site's cookie or consent settings stop the line from being a normal script tag in the page, don't work around them. Tell the owner, who can prove the website with a DNS record instead.
 - In a framework, use the root HTML file or root layout, not a component that renders later in the browser.
 - If the site sends a Content-Security-Policy, allow https://klr-api.klariqo.com in script-src and connect-src.
 
 2. PASS TWO FIELDS ALONG WITH THE LEAD
-On submit, Klariqo adds two hidden inputs to the form: klr_url (the record's link) and klr_status. It fills them before the site's own submit handler runs, so script order doesn't matter.
+On submit, Klariqo adds two hidden inputs to the form: klr_url (the record's link) and klr_status. Read both in the form's submit handler, before any await.
+- Don't send the lead from a button's click handler or from an earlier capture listener. If the site already does that, stop and tell the owner.
+- Change the handler that's already there. Don't add a second one that sends the lead.
 - Form posts normally, or the code sends new FormData(form): both are already included.
 - The code builds its own payload (JSON, React state, a fixed list of fields): add both. In the form's submit handler, before any await, read:
     const fields = new FormData(event.currentTarget);
     const klr_url = fields.get('klr_url') || '';
     const klr_status = fields.get('klr_status') || '';
 - Follow the lead all the way: server handler, validation schema, database, CRM, and every request that sends the lead to a buyer. Each step that lists fields by name needs both. This is the step people miss.
+- Before you add the fields to a buyer's request, the owner must confirm that the buyer accepts them. A strict buyer can refuse the whole lead over an unknown field. If you can't confirm it, save both fields with the lead on the site's side, leave that buyer's request as it is, and tell the owner.
 - Keep the names klr_url and klr_status everywhere, unless a buyer asks for other names.
-- Never block or delay a lead because klr_url is empty.
+- Never block, delay or reject a lead because either field is missing or empty.
 
 3. CHECK THE FORM
 - The fields must be inside a real <form>. The submit handler must run on the form's submit event.
@@ -136,6 +142,6 @@ DON'T
 
 WHEN YOU'RE DONE
 - Fetch the homepage and the form page without running JavaScript (for example with curl). The line must be inside <head> on both, unchanged.
-- Tell the owner which files you changed, where klr_url now goes, and anything you couldn't reach (for example a CRM or a buyer's setup). Ask them to confirm that each buyer accepts the two extra fields.
+- Tell the owner which files you changed, where klr_url now goes, and anything you couldn't reach (for example a CRM or a buyer's setup). List every buyer that still has to confirm it accepts the two fields.
 - Then the owner finishes in Klariqo (app.klariqo.com, Lead records, Websites & forms): publish the site, click "I've added it, check now", click their form and consent wording, approve the wording, and send one test lead. klr_url stays empty until the wording is approved.
 ```

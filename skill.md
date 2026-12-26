@@ -35,10 +35,9 @@ Do not use this skill for voice AI build-outs beyond what the docs cover. VICIdi
 | Task | Where / how |
 |---|---|
 | Connect VICIdial (records/QA) | Create API user `klariqo_qa`: User Level 7+, View Reports, Agent API Access, Modify Leads = 1. Use HTTPS URL. Run Test connection. |
-| Allowlist IP | 35.232.23.234 if dialer restricts API or recording access by IP |
 | Webhook endpoint | Settings > Evidence export > add HTTPS URL > copy secret (shown once) > Verify endpoint > Turn on delivery |
 | Webhook headers | `webhook-id`, `webhook-timestamp`, `webhook-signature` (`v1,<base64>`); secret `whsec_...` |
-| Add lead records to a form | Paste the account's line in `<head>` on the homepage and the form page, then pass `klr_url` and `klr_status` with every lead. Follow https://docs.klariqo.com/lead-records/add-to-your-form.md |
+| Add lead records to a form | Paste the account's line in `<head>` on the homepage and the form page, then pass `klr_url` and `klr_status` along with the lead. Confirm that each buyer accepts the two fields before adding them to its request. Follow https://docs.klariqo.com/lead-records/add-to-your-form.md |
 | Lead record API key | Lead records > API keys > New key (starts `klq_`, shown once). Header: `Authorization: Bearer klq_...` |
 | Phone match (free) | `POST /v1/klr/<id-or-encoded-link>/match` body `{"phone": "+1..."}` |
 | Keep lead record | `POST /v1/klr/<id>/retain` with a UUID `Idempotency-Key` per keep |
@@ -51,7 +50,7 @@ Do not use this skill for voice AI build-outs beyond what the docs cover. VICIdi
 
 | When | Choose |
 |---|---|
-| Only want compliance records and/or QA, no AI on calls | VICIdial API + recordings path (default, no SIP). Connect VICIdial. |
+| Only want call records and/or QA, no AI on calls | VICIdial API + recordings path (default, no SIP). Connect VICIdial. |
 | Genesys Cloud shop | Connect Genesys Cloud with a read-only OAuth client created by an admin |
 | Want AI voice agent on VICIdial | Voice AI setup via Klariqo team (not self-serve), `connect-vicidial-voice` |
 | Want records pushed to your system | Compliance export webhook (pointer + short-lived download link) |
@@ -76,8 +75,8 @@ Do not use this skill for voice AI build-outs beyond what the docs cover. VICIdi
 - **"Signature valid" + "certificate does not match"** does not attribute the record to Klariqo. Report it as unresolved, not as forged.
 - **Modify Leads is required** for VICIdial API users. Without it, calls don't become records. The permission also allows lead changes, which should be disclosed.
 - **Plain HTTP dialer URLs** require explicit owner acceptance and expose credentials and audio. Recommend HTTPS.
-- **`klr_url` missing at the buyer** usually means a server, schema or CRM step dropped fields it didn't know. Add both fields to every step. A tag manager can't install the line.
-- **Lead keep retries** must reuse the same `Idempotency-Key`; a new key for the same keep can double-charge. A `409 operation_conflict` means the key was used for a different record.
+- **`klr_url` missing at the buyer** usually means a server, schema or CRM step dropped fields it didn't know. Check `klr_status` first, then add both fields to the step that drops them. A tag manager can't install the line.
+- **Lead keep retries** must reuse the same `Idempotency-Key`. Generate one UUID per keep and reuse it on every retry. A `409 operation_conflict` means the key was used for a different record.
 - **`price_changed` pauses all keeps**, including free ones, until the owner approves on the API keys tab.
 - **Calls are charged only when they are conversations.** Unknown VICIdial dial statuses are recorded but not charged. Charges settle about an hour after the last leg arrives, so balances lag calls.
 - **Under 10 seconds is free** and does not consume free calls.
