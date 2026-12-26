@@ -65,6 +65,7 @@
         "group": "Lead records",
         "pages": [
           "lead-records/overview",
+          "lead-records/add-to-your-form",
           "lead-records/keep-a-lead-record",
           "lead-records/keep-many-lead-records",
           "lead-records/verify-a-lead-record",

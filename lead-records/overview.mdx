@@ -49,6 +49,8 @@ Klariqo keeps the visit details (network, browser, time on page) while the recor
 
 ## Set up your form (publishers)
 
+Installing Klariqo, or giving the job to a developer or AI agent? Use [Add lead records to your form](/lead-records/add-to-your-form). It also covers passing the link to your buyer.
+
 Open **Lead records**, then **Websites & forms**, and enter the website your form is on. One line of code does two jobs: it proves the site is yours, and it adds Klariqo to your form.
 
 <Steps>
@@ -96,9 +98,9 @@ When a visitor submits, the snippet adds two hidden fields to your form, so they
 | Field | What it holds |
 |---|---|
 | `klr_url` | The lead record's link |
-| `klr_status` | `issued` when the link is there, or a short reason code when it isn't |
+| `klr_status` | `issued` when the record is confirmed, `unconfirmed` when the link is there but we couldn't confirm the record in time, or a short reason code when there's no link |
 
-Your form is never blocked. The snippet waits up to three seconds for the link. If it doesn't arrive in time, the lead goes out as normal with an empty `klr_url`, and `klr_status` says why.
+Your form is never blocked. The snippet waits up to three seconds for the record to be confirmed. If that doesn't happen, the lead still goes out as normal, usually with its link and `klr_status` set to `unconfirmed`. Open the link to check the record. If `klr_url` is empty, `klr_status` says why.
 
 The same link works for every recipient. There's no setup per buyer or per network.
 
