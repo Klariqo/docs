@@ -24,7 +24,7 @@ You paste one line, show Klariqo your form, and pass one link along with each le
   <Step title="Paste it in the head">
     Put the line inside `<head>` on your homepage and on every page with your form. One shared header or layout covers both. Publish the change, then click the check button in Klariqo. The check usually takes under three minutes, and you can leave the page and come back.
 
-    Don't want the line on your homepage? Choose **Other ways to prove it** and add the DNS TXT record Klariqo gives you. You still paste the line on every page with your form.
+    Don't want the line on your homepage? Choose **Prove it with a DNS record instead** and add the TXT record Klariqo gives you. You still paste the line on every page with your form.
 
     A tag manager won't work. The line has to be in the page your server sends.
   </Step>
@@ -89,9 +89,9 @@ In React, use the same two reads inside `onSubmit`. Don't send the lead from a b
 |---|---|
 | We can't see the line yet | View the source of your homepage. The line must be inside `<head>`, unchanged. Leave it out of any tool that delays or combines scripts. |
 | The line is a different one | Copy the line again and replace the old one. |
-| We couldn't open your site | Check that the site is online. If it blocks automatic visits, choose **Other ways to prove it** and add a DNS record. |
-| Your homepage sends visitors to another address | The check doesn't follow redirects. Set up the address your form is on, for example the one with `www`. If its homepage redirects too, choose **Other ways to prove it** and add a DNS record. |
-| Your landing page is on a subdomain with no homepage | Choose **Other ways to prove it** and add a DNS record. Still paste the line on the page with your form. |
+| We couldn't open your site | Check that the site is online. If it blocks automatic visits, choose **Prove it with a DNS record instead**. |
+| Your homepage sends visitors to another address | The check doesn't follow redirects. Set up the address your form is on, for example the one with `www`. If its homepage redirects too, choose **Prove it with a DNS record instead**. |
+| Your landing page is on a subdomain with no homepage | Choose **Prove it with a DNS record instead**. Still paste the line on the page with your form. |
 | `klr_url` is missing from the lead | Look at `klr_status` first. If the link was in the form when it was sent, a later step dropped it. Add both fields to that step. |
 | `klr_status` is `form_configuration_invalid` | The form no longer matches what you approved. The wording changed, the checkbox starts ticked, or a field was renamed or moved. Set the form up again. |
 | `klr_status` is `capture_permission_missing` | The visitor didn't tick the consent box. |
