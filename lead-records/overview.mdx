@@ -9,7 +9,7 @@ description: "A Klariqo lead record is a signed file showing the consent wording
 A Klariqo lead record is a signed file that documents one form submission. It shows the consent wording approved for the form, that the permission box was reported ticked if the form has one, and when Klariqo received the submission. Sellers make them for free. Buyers keep one for 1¢ and download the file. Each account's first 10,000 records are free, once, shared between lead records and call records.
 
 - **You buy leads:** ask your sellers for the record link with each lead, then [keep the record](#keep-a-record-buyers). See [lead records for buyers](https://klariqo.com/lead-buyers/).
-- **You sell leads:** [add one line to your form](/lead-records/add-to-your-form), and the link travels with your leads.
+- **You sell leads:** [set up your form](/lead-records/add-to-your-form) and pass the record link and status to your buyers.
 
 ## What a record contains
 
@@ -21,7 +21,7 @@ A Klariqo lead record is a signed file that documents one form submission. It sh
     The exact consent wording registered for the form, byte for byte. The record carries its fingerprint, and the download includes the text itself. It shows what was registered, not what the visitor's screen displayed.
   </Step>
   <Step title="What was reported at submission">
-    If your form has a permission checkbox: that it was reported ticked. If it doesn't: that a submission was attempted with the registered wording on the page. A record from a form with no checkbox never says one was ticked. If your form has contact choices (for example, phone or email), the record also carries which were ticked.
+    If your form has a permission checkbox: that it was reported ticked. If it doesn't: that a submission was attempted under the consent wording registered for the form. A record from a form with no checkbox never says one was ticked. If your form has contact choices (for example, phone or email), the record also carries which were ticked.
   </Step>
   <Step title="Where the submission came from">
     For new records, Klariqo also notes at submission the network address the submission came from, who owns that network, the country, the browser, and, when the visitor's browser reports it, how long the page had been open. If the form's setup includes a phone field, the phone number is sealed as a keyed fingerprint too; checking it means supplying the matching number. Klariqo doesn't store the number itself. The record seals keyed fingerprints of these details, not the details themselves, and the material needed to check them is kept separately and protected. An account that kept the record, with the keep still running or under its own legal hold, can open the submission details while the record's evidence is available, and anyone can then check them against the fingerprint. The network details are what Klariqo's server saw. The time on page is reported by the visitor's browser.
@@ -67,12 +67,12 @@ A kept record downloads as a bundle you can check yourself with standard tools. 
 ## Make records on your form (sellers)
 
 1. Paste one line on your site, then show Klariqo your form and approve its consent wording.
-2. When a visitor submits, two fields travel with the lead: `klr_url` holds the record's link, and `klr_status` says whether it's confirmed, or why there's no link.
+2. When a visitor submits, Klariqo adds two fields to the form. `klr_url` holds the link when there is one, and `klr_status` says whether it's confirmed, or why there's no link. Make sure your systems pass both fields to the buyer.
 3. The same link works for every buyer. There's no setup per buyer or per network.
 
 The full steps, and a version for a developer or AI agent, are in [Add lead records to your form](/lead-records/add-to-your-form).
 
-A form without a permission checkbox works too. Its records say that a submission was attempted with that wording on the page, and never that a box was ticked.
+A form without a permission checkbox works too. Its records document a submission attempt under the registered consent wording, and never claim that a box was ticked.
 
 ## The record link
 
