@@ -32,6 +32,10 @@
     {
       "source": "/compliance-records/third-party-witnessing",
       "destination": "/compliance-records/verify-the-timestamp"
+    },
+    {
+      "source": "/dialer-integrations/twilio",
+      "destination": "/dialer-integrations/overview"
     }
   ],
   "navigation": {
