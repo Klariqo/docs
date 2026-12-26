@@ -22,9 +22,16 @@ You paste one line, show Klariqo your form, and pass one link along with each le
     Open **Lead records**, then **Websites & forms**, and enter the website your form is on. Copy the line you see. It belongs to your account and this website.
   </Step>
   <Step title="Paste it in the head">
-    Put the line inside `<head>` on your homepage and on every page with your form. One shared header or layout covers both. Publish the change, then click the check button in Klariqo. The check usually takes under three minutes, and you can leave the page and come back.
+    Put the line inside `<head>` in two places:
 
-    Don't want the line on your homepage? Choose **Prove it with a DNS record instead** and add the TXT record Klariqo gives you. You still paste the line on every page with your form.
+    - **Your homepage**, to prove the site is yours.
+    - **Every page with your form**, to make the lead records.
+
+    If they share a header or layout, once is enough. Is someone else doing it? Click **Copy instructions** and send them the text.
+
+    Publish the change, then click **Check now**. Klariqo looks for the line on your homepage. You can leave the page and come back.
+
+    Don't want the line on your homepage? Choose **Use a DNS record instead** and add the TXT record Klariqo gives you. You still paste the line on every page with your form.
 
     A tag manager won't work. The line has to be in the page your server sends.
   </Step>
@@ -87,11 +94,11 @@ In React, use the same two reads inside `onSubmit`. Don't send the lead from a b
 
 | What you see | What to do |
 |---|---|
-| We can't see the line yet | View the source of your homepage. The line must be inside `<head>`, unchanged. Leave it out of any tool that delays or combines scripts. |
+| We couldn't find the line on your homepage | The line has to be on your homepage as well as your form page. Publish the site, then view the source of your homepage. The line must be inside `<head>`, unchanged. A line added with a tag manager won't be found, and neither will one that a tool delays or combines. If you don't want it on your homepage, choose **Use a DNS record instead**. |
 | The line is a different one | Copy the line again and replace the old one. |
-| We couldn't open your site | Check that the site is online. If it blocks automatic visits, choose **Prove it with a DNS record instead**. |
-| Your homepage sends visitors to another address | The check doesn't follow redirects. Set up the address your form is on, for example the one with `www`. If its homepage redirects too, choose **Prove it with a DNS record instead**. |
-| Your landing page is on a subdomain with no homepage | Choose **Prove it with a DNS record instead**. Still paste the line on the page with your form. |
+| We couldn't open your site | Check that the site is online. If it blocks automatic visits, choose **Use a DNS record instead**. |
+| Your homepage sends visitors to another address | The check doesn't follow redirects. Set up the address your form is on, for example the one with `www`. If its homepage redirects too, choose **Use a DNS record instead**. |
+| Your landing page is on a subdomain with no homepage | Choose **Use a DNS record instead**. Still paste the line on the page with your form. |
 | `klr_url` is missing from the lead | Look at `klr_status` first. If the link was in the form when it was sent, a later step dropped it. Add both fields to that step. |
 | `klr_status` is `form_configuration_invalid` | The form no longer matches what you approved. The wording changed, the checkbox starts ticked, or a field was renamed or moved. Set the form up again. |
 | `klr_status` is `capture_permission_missing` | The visitor didn't tick the consent box. |
@@ -127,10 +134,12 @@ Leave it in place. Klariqo adds its own fields and doesn't change the others.
 
 ## Instructions for a developer or AI agent
 
-Copy this into your AI coding agent, or send it to your developer. Replace `YOUR_LINE` with the line from your account.
+Copy this into your AI coding agent, or send it to your developer. Replace `YOUR_LINE` with the line from your account. **Copy instructions** in Klariqo gives you this text with your line already in it.
 
 ```text
 Add Klariqo lead records to this website. For a developer or any AI coding agent.
+
+Klariqo makes a signed record of our form's consent wording when a visitor submits the form. We need one line on the site, and the record's link sent along with each lead.
 
 THE JOB
 1. Paste one line in <head>.
@@ -146,7 +155,7 @@ Some buyers' systems refuse a whole lead over a field they don't know. So the ow
 - Does the form post straight to a buyer, or does the site forward every form field? Then the buyer gets the fields as soon as the line is on the page. If it isn't confirmed, stop here and tell the owner.
 
 1. PASTE THE LINE
-Put it inside <head> on the homepage and on every page with the form. A shared header or layout covers both. It must be in the HTML the server sends, so a tag manager won't work.
+Put it inside <head> in two places: the homepage, to prove the site is ours, and every page with the form, to make the records. If they share a header or layout, once is enough. It must be in the HTML the server sends, so a tag manager won't work.
 
 2. SEND THE TWO FIELDS
 When a visitor submits, Klariqo adds two hidden inputs to the form: klr_url (the record's link) and klr_status.
