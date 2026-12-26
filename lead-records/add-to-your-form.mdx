@@ -24,10 +24,12 @@ You paste one line, show Klariqo your form, and pass one link along with each le
   <Step title="Paste it in the head">
     Put the line inside `<head>` on your homepage and on every page with your form. One shared header or layout covers both. Publish the change, then click the check button in Klariqo. The check usually takes under three minutes, and you can leave the page and come back.
 
+    Don't want the line on your homepage? Choose **Other ways to prove it** and add the DNS TXT record Klariqo gives you. You still paste the line on every page with your form.
+
     A tag manager won't work. The line has to be in the page your server sends.
   </Step>
   <Step title="Show us your form">
-    Enter the page your form is on and click **Set up my form**. Your page opens in a new tab. Click your form, the consent wording, the permission checkbox if there is one, and your phone field.
+    Enter the page your form is on and click **Set up my form**. Your page opens in a new tab. Click your form, the consent wording, and the permission checkbox if there is one. Then click your phone field, or **Skip** if the form has none.
   </Step>
   <Step title="Approve the wording">
     Read the consent wording Klariqo picked up, then click **Approve**. Records start from here.
@@ -54,6 +56,8 @@ If your form posts normally, both fields are already in it. If your own code pic
 Before you send the two fields to a buyer, confirm that the buyer accepts them. Some systems refuse a whole lead over a field they don't know. If your form posts straight to a buyer, or your site forwards every form field, confirm this before you paste the line. Never reject a lead because either field is missing or empty.
 
 Klariqo waits up to three seconds for the record to be confirmed, then tries to resume the submission. If the record wasn't confirmed by then, the form carries an `unconfirmed` link when there is one, or no link. The form must still be valid, and the original form and its submit button must still be on the page.
+
+If `klr_status` is `unconfirmed`, open the link to see whether the record was made. If `klr_url` is empty, `klr_status` says why.
 
 ### If your code builds the lead itself
 

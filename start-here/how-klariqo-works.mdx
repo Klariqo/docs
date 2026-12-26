@@ -17,9 +17,9 @@ flowchart LR
 ```
 
 1. The lead seller adds one line to the page with their form. Making records is free.
-2. When a visitor submits the form, Klariqo makes a signed lead record: the consent wording approved for that form, that the permission box was ticked if the form has one, and when Klariqo received it.
-3. The record's link travels with the lead, in a field called `klr_url`.
-4. The buyer checks the record in Klariqo, keeps it for 1¢ and downloads the file. A record can be kept for 90 days after it was captured, and the evidence is then held for five years.
+2. When a visitor submits the form, Klariqo makes a signed lead record: the consent wording approved for that form, that the permission box was reported ticked if the form has one, and when Klariqo received the submission. If the box isn't ticked, no record is made.
+3. The record's link travels with the lead in a field called `klr_url`. A second field, `klr_status`, says whether the record is confirmed, or why there's no link.
+4. The buyer checks the record in Klariqo and keeps it for 1¢. They have 90 days from capture to do that. The evidence is then held for five years, and they can download the file during that time.
 
 Start with [what a lead record is](/lead-records/overview), or [add lead records to your form](/lead-records/add-to-your-form).
 
@@ -33,10 +33,10 @@ flowchart LR
   C --> E[Webhook to your systems]
 ```
 
-1. You connect your dialer. Klariqo picks up new call recordings from it. It doesn't replace your dialer, your campaigns or your agents.
-2. Each recorded call Klariqo processes becomes a signed call record, whether a person or a Klariqo AI agent was on the phone. It carries the transcript and a reference to the recording, and any later change to the signed content can be detected.
-3. If you [turn on QA](/call-qa/turn-on-qa), each call is also scored against your scorecard. Scores stay private in your account.
-4. You can download a record, verify it yourself, or have records sent to your own systems by webhook.
+1. You connect your dialer, and Klariqo picks up new call recordings from it. It doesn't replace your dialer, your campaigns or your agents. If you use a Klariqo AI agent, it can transfer a qualified caller to a person on your team.
+2. Each recorded call Klariqo processes becomes a signed call record (a signed [vCon](/compliance-records/what-is-a-vcon)), whether a person or a Klariqo AI agent was on the phone. It carries the transcript and a reference to the recording, and any later change to the signed content can be detected.
+3. If you [turn on QA](/call-qa/turn-on-qa) and have a scorecard, calls that can be scored also get a score and a sentiment reading. Those stay private in your account and aren't part of new signed records.
+4. You can download a record, verify it yourself, or have records sent to your own systems through a webhook endpoint you've enabled and verified.
 
 A call with no recording doesn't get a call record.
 
