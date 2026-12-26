@@ -22,7 +22,7 @@ You paste one line, show Klariqo your form, and pass one link along with each le
     Open **Lead records**, then **Websites & forms**, and enter the website your form is on. Copy the line you see. It belongs to your account and this website.
   </Step>
   <Step title="Paste it in the head">
-    Put the line inside `<head>` on your homepage and on every page with your form. One shared header or layout covers both. Publish the change, then click **I've added it, check now**.
+    Put the line inside `<head>` on your homepage and on every page with your form. One shared header or layout covers both. Publish the change, then click the check button in Klariqo.
 
     A tag manager won't work. The line has to be in the page your server sends.
   </Step>
@@ -130,9 +130,9 @@ When a visitor submits, Klariqo adds two hidden inputs to the form: klr_url (the
 - A lead must still go through when either field is missing or empty.
 
 3. CHECK IT
-- Fetch the homepage and the form page without running JavaScript (for example with curl). The line must be in <head> on both, unchanged.
+- Check the rendered HTML locally or on a preview, without running JavaScript (for example with curl). The line must be in <head> on the homepage and the form page, unchanged. Once the owner publishes, check the live homepage and form page too.
 - Tell the owner which files you changed, where the two fields go now, and which buyers still have to confirm.
-- The owner finishes in Klariqo (app.klariqo.com, Lead records, Websites & forms): publish the site, click "I've added it, check now", click the form and its consent wording, approve the wording, and send one test lead. klr_url stays empty until the wording is approved.
+- The owner finishes in Klariqo (app.klariqo.com, Lead records, Websites & forms): publish the site, then check the website in Klariqo, click the form and its consent wording, approve the wording, and send one test lead. klr_url stays empty until the wording is approved.
 
 ADJUST IF
 - The site sends a Content-Security-Policy: allow https://klr-api.klariqo.com in script-src and connect-src.
