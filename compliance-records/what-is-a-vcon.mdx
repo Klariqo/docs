@@ -8,11 +8,11 @@ description: "How the IETF vCon conversation-record format turns a phone call in
 
 A vCon is a structured conversation record. It gives a call a standard shape: who participated, what happened in the dialog, and what analysis was attached afterward.
 
-Klariqo uses vCons as the container for call records. We issue a signed vCon for each in-scope recorded call we successfully process. We do not own the vCon standard.
+Klariqo uses vCons as the container for call records. We issue a signed vCon for each recorded call we process. We do not own the vCon standard.
 
 ## Current IETF status
 
-vCon is an IETF-track conversation-record format under the IETF Virtualized Conversations working group. As of June 27, 2026, the core vCon document is an active working-group Internet-Draft, not a published RFC.
+vCon is an IETF-track conversation-record format under the IETF Virtualized Conversations working group. As of December 26, 2026, the core vCon document is an active working-group Internet-Draft (version 05, October 31, 2026), not a published RFC.
 
 That means vCon is work in progress in the IETF process. It should not be described as a ratified RFC standard yet.
 
@@ -39,10 +39,10 @@ The vCon effort is associated with the IETF vCon working group, Jeff Pulver, and
 
 Klariqo is the issuer of the signed call record. The record uses the vCon format underneath, then adds Klariqo's signature and analysis blocks.
 
-vCon is the conversation-record format. Klariqo's call record is a signed vCon issued by Klariqo for an in-scope call.
+vCon is the conversation-record format. Klariqo's call record is a signed vCon issued by Klariqo for a recorded call.
 
 <CardGroup cols={2}>
-  <Card title="The evidence chain" icon="link" href="/compliance-records/evidence-chain">
+  <Card title="How a call becomes a signed record" icon="link" href="/compliance-records/evidence-chain">
     How a call becomes a signed record and receives an independent timestamp when timestamping succeeds.
   </Card>
   <Card title="Signed vCons" icon="signature" href="/compliance-records/signed-vcons">

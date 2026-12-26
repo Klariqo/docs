@@ -101,4 +101,4 @@ Do not use this skill for voice AI build-outs beyond what the docs cover. VICIdi
 - Verify webhook signatures: https://docs.klariqo.com/compliance-export-webhooks/verify-signatures
 - Add lead records to your form: https://docs.klariqo.com/lead-records/add-to-your-form
 - Keep lead records by API: https://docs.klariqo.com/lead-records/keep-by-api
-- What a record proves: https://docs.klariqo.com/start-here/trust-and-honesty
+- What a record proves: https://docs.klariqo.com/compliance-records/evidence-boundary

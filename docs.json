@@ -36,6 +36,10 @@
     {
       "source": "/dialer-integrations/twilio",
       "destination": "/dialer-integrations/overview"
+    },
+    {
+      "source": "/start-here/trust-and-honesty",
+      "destination": "/compliance-records/evidence-boundary"
     }
   ],
   "navigation": {
@@ -46,7 +50,6 @@
           "index",
           "start-here/get-started",
           "start-here/how-klariqo-works",
-          "start-here/trust-and-honesty",
           "start-here/glossary"
         ]
       },

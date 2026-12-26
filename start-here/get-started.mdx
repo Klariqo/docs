@@ -1,11 +1,29 @@
 ---
 title: "Get started"
-description: "Sign up, connect your VICIdial or Genesys Cloud, and get signed records of your calls with no call with us, then turn on QA scoring when you want it."
-"og:image": "https://docs.klariqo.com/images/og/start-here-get-started.png?v=60d13d7e"
-"twitter:image": "https://docs.klariqo.com/images/og/start-here-get-started.png?v=60d13d7e"
+description: "Start with Klariqo on your own: keep records of leads you buy, add lead records to your form, or connect VICIdial or Genesys Cloud for call records."
+"og:image": "https://docs.klariqo.com/images/og/start-here-get-started.png?v=15ca3880"
+"twitter:image": "https://docs.klariqo.com/images/og/start-here-get-started.png?v=15ca3880"
 ---
 
-You can do all of this yourself. You need VICIdial or Genesys Cloud with call recording on, and a login Klariqo can read it with: an API user on VICIdial, or an OAuth client on Genesys Cloud.
+Pick what you do. You can set up any of these yourself, in one account.
+
+<CardGroup cols={3}>
+  <Card title="I buy leads" icon="file-signature" href="/lead-records/keep-a-lead-record">
+    Check, keep and download the record behind each lead.
+  </Card>
+  <Card title="I sell leads" icon="code" href="/lead-records/add-to-your-form">
+    Add one line to your form and send proof with every lead.
+  </Card>
+  <Card title="I run calls" icon="phone" href="#connect-your-dialer">
+    Connect your dialer and get a signed record of each recorded call.
+  </Card>
+</CardGroup>
+
+[Sign up](https://app.klariqo.com) first if you don't have an account. No card is needed, and your first 10,000 eligible records are free, once, shared between lead records and call records.
+
+## Connect your dialer
+
+You need VICIdial or Genesys Cloud with call recording on, and a login Klariqo can read it with: an API user on VICIdial, or an OAuth client on Genesys Cloud.
 
 After you sign in, **Overview** shows these steps as a checklist until your first call record arrives.
 
@@ -13,7 +31,7 @@ After you sign in, **Overview** shows these steps as a checklist until your firs
   <img src="/images/app/setup-checklist.png" alt="The setup checklist: create your account is ticked, then connect your dialer, pass the connection test, and get your first call record." />
 </Frame>
 
-## Have these ready
+### Have these ready
 
 | Dialer | What you need |
 | --- | --- |
@@ -22,7 +40,7 @@ After you sign in, **Overview** shows these steps as a checklist until your firs
 
 Not the admin? On the checklist, click **Email VICIdial steps to IT**, or **Copy link** to send the steps yourself.
 
-## Set it up
+### Set it up
 
 <Steps>
   <Step title="Create your account">
@@ -35,7 +53,7 @@ Not the admin? On the checklist, click **Email VICIdial steps to IT**, or **Copy
     - **Genesys Cloud:** see [Connect Genesys Cloud](/dialer-integrations/connect-genesys), which also explains each test result.
   </Step>
   <Step title="Get your first records">
-    Klariqo picks up new recordings from your dialer and turns each one it successfully processes into a signed record with a transcript, then requests an independent trusted timestamp for it. The timestamp is added after signing, so it can show up a little later than the record. You can [download a record](/compliance-records/download-a-call-record) to keep, and [verify it](/compliance-records/verify-a-vcon) yourself.
+    Klariqo picks up new recordings from your dialer and turns each one it processes into a signed record with a transcript, then requests an independent trusted timestamp for it. The timestamp is added after signing, so it can show up a little later than the record. You can [download a record](/compliance-records/download-a-call-record) to keep, and [verify it](/compliance-records/verify-a-vcon) yourself.
   </Step>
   <Step title="Turn on QA when you want scores">
     QA is optional and paid. It reviews each call against your scorecard. See [turn on QA](/call-qa/turn-on-qa).
@@ -48,7 +66,7 @@ Not the admin? On the checklist, click **Email VICIdial steps to IT**, or **Copy
   <Card title="How charging works" icon="receipt" href="/billing/how-charging-works">
     What counts as a charged call, and what doesn't.
   </Card>
-  <Card title="The evidence chain" icon="link" href="/compliance-records/evidence-chain">
+  <Card title="How a call becomes a signed record" icon="link" href="/compliance-records/evidence-chain">
     How a call becomes a verifiable record.
   </Card>
   <Card title="Find calls from a list" icon="magnifying-glass" href="/compliance-records/find-calls-from-a-list">

@@ -19,7 +19,7 @@ Scorecards apply to Klariqo AI calls and to human-agent calls on your dialer. Yo
     Prohibited claims are the things an agent must not say. Each prohibited claim has a key, a label, a critical flag, and an enabled flag.
   </Step>
   <Step title="Critical checks">
-    A critical check marks a serious failure if that check fails.
+    If a critical check fails, the whole call fails and its overall score is 0, however well the rest went.
   </Step>
   <Step title="Enabled checks">
     Disabled checks are turned off and excluded from results.
@@ -64,13 +64,17 @@ This example is synthetic. It is only here to show the field shape.
 
 Klariqo reviews enabled required elements and enabled prohibited claims. Each category carries a score, and those category scores roll up into the overall score for the call.
 
+There is one exception: if any critical check fails, the call fails and the overall score is 0. The category scores still show how the other checks went.
+
+This applies to calls from your dialer and Klariqo AI calls. For [recordings you upload](/call-qa/score-recordings), a failed critical check counts like any other failed check and doesn't set the score to 0.
+
 Disabled checks are excluded from results. They do not affect the category score or the overall score.
 
 <CardGroup cols={2}>
   <Card title="QA results" icon="clipboard-check" href="/call-qa/qa-results">
     Learn how to read a status, score, and compliance status.
   </Card>
-  <Card title="The evidence chain" icon="link" href="/compliance-records/evidence-chain">
+  <Card title="How a call becomes a signed record" icon="link" href="/compliance-records/evidence-chain">
     See how a call becomes a signed record you can check.
   </Card>
 </CardGroup>

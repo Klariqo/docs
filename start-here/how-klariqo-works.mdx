@@ -1,34 +1,52 @@
 ---
 title: "How Klariqo works"
-description: "How Klariqo sits on top of your existing dialer to review calls for quality and compliance and turn each in-scope call it successfully processes into a signed, independently verifiable record."
-"og:image": "https://docs.klariqo.com/images/og/start-here-how-klariqo-works.png?v=fd7e3282"
-"twitter:image": "https://docs.klariqo.com/images/og/start-here-how-klariqo-works.png?v=fd7e3282"
+description: "How Klariqo works for leads and calls: a form or a phone call becomes a signed record you can download, keep and check yourself."
+"og:image": "https://docs.klariqo.com/images/og/start-here-how-klariqo-works.png?v=f70f0b6d"
+"twitter:image": "https://docs.klariqo.com/images/og/start-here-how-klariqo-works.png?v=f70f0b6d"
 ---
 
-Klariqo is a layer on top of your existing dialer. It does not replace your dialer, your campaigns, or your agents. It handles or reviews the calls that run through your system, checks them against your rules, and produces a signed record of each in-scope call it successfully processes.
+Klariqo turns a form submission or a recorded phone call into a signed record you can download, keep and check yourself. It works with the forms and the dialer you already use.
 
-## The flow
+## Leads: from form to buyer
 
 ```mermaid
 flowchart LR
-  A[Your dialer] --> B[Klariqo: AI calls and call QA]
-  B --> C[Signed call record]
-  C --> D[Public verifier]
-  C --> E[Export webhook to your systems]
+  A[Your web form] --> B[Lead record]
+  B --> C[Link travels with the lead]
+  C --> D[Buyer keeps and downloads it]
 ```
 
-## What happens on a call
+1. The lead seller adds one line to the page with their form. Making records is free.
+2. When a visitor submits the form, Klariqo makes a signed lead record: the consent wording approved for that form, that the permission box was ticked if the form has one, and when Klariqo received it.
+3. The record's link travels with the lead, in a field called `klr_url`.
+4. The buyer opens the link, keeps the record and downloads the file. The buyer has 90 days to do that, and the evidence is then held for five years.
 
-- For a Klariqo AI call, the voice agent handles the conversation and can transfer a qualified lead to your human closer.
-- For each in-scope recorded call it successfully processes, AI or human-agent, Klariqo produces a call record, which is a signed vCon.
-- The record carries the transcript and a recording reference, signed so that any change to the signed payload is detectable.
-- If you [turn on QA](/call-qa/turn-on-qa), each call is also reviewed against your scorecard, and the QA result and sentiment are available alongside the record in your account.
-- You can verify a signed record yourself, and you can have records pushed into your own systems by webhook, through an enabled, verified endpoint.
+Start with [what a lead record is](/lead-records/overview), or [add lead records to your form](/lead-records/add-to-your-form).
+
+## Calls: from dialer to record
+
+```mermaid
+flowchart LR
+  A[Your dialer] --> B[Klariqo]
+  B --> C[Signed call record]
+  C --> D[Download and verify]
+  C --> E[Webhook to your systems]
+```
+
+1. You connect your dialer. Klariqo picks up new call recordings from it. It doesn't replace your dialer, your campaigns or your agents.
+2. Each recorded call Klariqo processes becomes a signed call record, whether a person or a Klariqo AI agent was on the phone. It carries the transcript and a reference to the recording, and any later change to the signed content can be detected.
+3. If you [turn on QA](/call-qa/turn-on-qa), each call is also scored against your scorecard. Scores stay private in your account.
+4. You can download a record, verify it yourself, or have records sent to your own systems by webhook.
+
+A call with no recording doesn't get a call record.
 
 ## Where to go next
 
 <CardGroup cols={2}>
-  <Card title="The evidence chain" icon="link" href="/compliance-records/evidence-chain">
+  <Card title="Keep a lead record" icon="file-signature" href="/lead-records/keep-a-lead-record">
+    Check, keep and download the record behind a lead you bought.
+  </Card>
+  <Card title="How a call becomes a signed record" icon="link" href="/compliance-records/evidence-chain">
     A call from audio to verified record, end to end.
   </Card>
   <Card title="Call QA" icon="list-check" href="/call-qa/overview">

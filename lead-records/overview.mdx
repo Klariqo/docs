@@ -1,21 +1,15 @@
 ---
 title: "What is a Klariqo lead record?"
 sidebarTitle: "Lead records"
-description: "A Klariqo lead record is a signed record of a consent submission on your web form, submitted for independent batch timestamping: the registered wording and, if the form has them, the checkbox states reported. How publishers capture them, and how buyers keep them."
-"og:image": "https://docs.klariqo.com/images/og/lead-records-overview.png?v=c927344d"
-"twitter:image": "https://docs.klariqo.com/images/og/lead-records-overview.png?v=c927344d"
+description: "A Klariqo lead record is a signed file showing the consent wording on a lead form, that the box was ticked if there is one, and when the form came in."
+"og:image": "https://docs.klariqo.com/images/og/lead-records-overview.png?v=7112e02f"
+"twitter:image": "https://docs.klariqo.com/images/og/lead-records-overview.png?v=7112e02f"
 ---
 
-A lead record is a signed record of one consent submission on a web form. When a visitor submits your form, Klariqo records the consent wording registered for that form and the checkbox states reported at submission. If your form has a permission checkbox, a record is made only when it's ticked. If it doesn't have one, the record says a submission was attempted with that wording on the page. Klariqo signs the record and submits it in a batch for an independent timestamp. The timestamp proof can still be pending or fail. The record gets one link, and that link travels with the lead to whoever receives it.
+A Klariqo lead record is a signed file that shows the consent wording approved for a web form, that the permission box was ticked if the form has one, and when Klariqo received the submission. Making one is free for the lead seller. The buyer keeps it for 1¢ and downloads it, and the buyer's first 10,000 records are free.
 
-There are two sides to a lead record:
-
-- **Publishers** own the form. Capturing records is free.
-- **Buyers** receive the lead. A buyer can keep the record, so the evidence stays available to them for five years.
-
-<Note>
-A lead record preserves the consent wording registered for the form, the checkbox states reported at submission (if the form has checkboxes), and Klariqo's recorded receipt time. It doesn't make anyone compliant, and it isn't legal advice. What it gives you is a record you can check yourself with standard tools. Those checks rely on the history of signing keys that Klariqo publishes, with its own DigiCert timestamp.
-</Note>
+- **You buy leads:** ask your sellers for the record link with each lead, then [keep the record](#keep-a-record-buyers). See [lead records for buyers](https://klariqo.com/lead-buyers/).
+- **You sell leads:** [add one line to your form](/lead-records/add-to-your-form), and the link travels with every lead.
 
 ## What a record contains
 
@@ -36,78 +30,9 @@ A lead record preserves the consent wording registered for the form, the checkbo
     The time Klariqo recorded receiving the submission.
   </Step>
   <Step title="The seal">
-    Klariqo's signature over the record. The record is then sealed into a batch that carries an RFC 3161 trusted timestamp from DigiCert, an independent authority.
+    Klariqo's signature over the record. The record then goes into a batch that is sent for an RFC 3161 trusted timestamp from DigiCert, an independent authority. The timestamp is added after signing, so it can still be pending, and it can fail. The record's page shows whether it's complete.
   </Step>
 </Steps>
-
-## What it doesn't capture
-
-Nothing on the page is read until the visitor submits the form, with the permission box ticked if the form has one. (Like any web script, loading Klariqo's script and its form settings sends the visitor's network address to Klariqo's servers; it's used briefly for security and rate limiting and isn't stored for that.) Then only the fields you set up are read, plus the submission details above. There's no session recording, no screen replay, no keystroke capture, and no browsing history. The visitor's phone number and network details aren't stored in the record itself, only fingerprints of them.
-
-## How long submission details are kept
-
-Klariqo keeps the visit details (network, browser, time on page) while the record can still be looked up, while any account keeps it or a keep is still being completed, and while a legal hold is on it. After that they're deleted, and the record keeps only the fingerprint. The phone fingerprint check follows the record itself. Deleted details can remain in Klariqo's encrypted database backups until those backups expire. A hold placed after deletion can't bring them back.
-
-## Set up your form (publishers)
-
-Installing Klariqo, or giving the job to a developer or AI agent? Use [Add lead records to your form](/lead-records/add-to-your-form). It also covers passing the link to your buyer.
-
-Open **Lead records**, then **Websites & forms**, and enter the website your form is on. One line of code does two jobs: it proves the site is yours, and it adds Klariqo to your form.
-
-<Steps>
-  <Step title="Paste one line on your site">
-    Copy your line and put it in the `<head>` of your homepage and of the page with your form. If your site uses one shared header, adding it there covers both. Publish the change, then click **I've added it, check now**. The check usually takes under three minutes, and you can leave the page and come back.
-  </Step>
-  <Step title="Show us your form">
-    Enter the page your form is on and click **Set up my form**. Your page opens in a new tab with Klariqo on it. Click your form, the consent wording, and the permission checkbox, and add your phone field if the form has one. No checkbox on your form? Click **This form has no consent checkbox** instead.
-  </Step>
-  <Step title="Check and approve">
-    Read the consent wording Klariqo picked up, then click **Approve**. Every new record from this form carries that exact wording.
-  </Step>
-  <Step title="Send yourself one lead">
-    Fill in your form once, like a customer would. The record then shows up under **Records**.
-  </Step>
-</Steps>
-
-### If your site isn't confirmed
-
-| What you see | What to do |
-|---|---|
-| We can't see the line yet | Check that the line is in the `<head>` of your homepage and that the change is published. A line added with a tag manager won't be found, so paste it into the page itself. |
-| The line is a different one | Copy the line again and replace the old one. |
-| Your site sends visitors to a different address | Use the address your site ends up on, for example the one with `www`. |
-| We couldn't open your site | Check that the site is online. If it blocks automatic visits, use a DNS record instead. |
-
-Prefer not to put the line on your homepage? Choose **Other ways to prove it** and add a DNS TXT record. You still paste the line on the page with your form.
-
-Keep the line in place. Klariqo checks it again about once a day, and stops making records for the site if the line is gone. A site already confirmed with a DNS record stays confirmed, with nothing to change.
-
-### If your form has no consent checkbox
-
-Some forms put the consent wording next to the button instead, for example "By clicking Get my price, you agree that...". You can set these up too. In the guided setup, click **This form has no consent checkbox**. If you enter the setup by hand, answer **No** to **Does your form have a consent checkbox?**
-
-The review then shows that your records will say the form was set up without one.
-
-If your form has a checkbox, select it. Klariqo makes a record only when it's ticked.
-
-Setting up by hand also has an optional **Send button** field. Fill it in only if your form is sent by something other than a normal submit button.
-
-## How the link reaches the buyer
-
-When a visitor submits, the snippet adds two hidden fields to your form, so they travel in whatever you already post:
-
-| Field | What it holds |
-|---|---|
-| `klr_url` | The lead record's link |
-| `klr_status` | `issued` when the record is confirmed, `unconfirmed` when the link is there but we couldn't confirm the record in time, or a short reason code when there's no link |
-
-The snippet waits up to three seconds for the record to be confirmed, then tries to resume the submission. If the record wasn't confirmed by then, the form carries an `unconfirmed` link when there is one, or no link. The form must still be valid, and the original form and its submit button must still be on the page. Open an unconfirmed link to check the record. If `klr_url` is empty, `klr_status` says why.
-
-The same link works for every recipient. There's no setup per buyer or per network.
-
-## The record link
-
-Anyone with the link can open the record's public page. It shows that the lead record exists, the date it was issued, whether its timestamp is complete, and whether it can still be kept. It shows no personal data.
 
 ## Keep a record (buyers)
 
@@ -138,3 +63,31 @@ The rules:
 ## Download and verify
 
 A kept record downloads as a bundle you can check yourself with standard tools. The signature check relies on Klariqo's published signing-key history, which carries its own DigiCert timestamp. See [verify a lead record](/lead-records/verify-a-lead-record).
+
+## Make records on your form (sellers)
+
+1. Paste one line on your site, then show Klariqo your form and approve its consent wording.
+2. When a visitor submits, two fields travel with the lead: `klr_url` holds the record's link, and `klr_status` says whether it's confirmed.
+3. The same link works for every buyer. There's no setup per buyer or per network.
+
+The full steps, and a version for a developer or AI agent, are in [Add lead records to your form](/lead-records/add-to-your-form).
+
+A form without a permission checkbox works too. Its records say that a submission was attempted with that wording on the page, and never that a box was ticked.
+
+## The record link
+
+Anyone with the link can open the record's public page. It shows that the lead record exists, the date it was issued, whether its timestamp is complete, and whether it can still be kept. It shows no personal data.
+
+## What it doesn't capture
+
+Nothing on the page is read until the visitor submits the form, with the permission box ticked if the form has one. (Like any web script, loading Klariqo's script and its form settings sends the visitor's network address to Klariqo's servers; it's used briefly for security and rate limiting and isn't stored for that.) Then only the fields you set up are read, plus the submission details above. There's no session recording, no screen replay, no keystroke capture, and no browsing history. The visitor's phone number and network details aren't stored in the record itself, only fingerprints of them.
+
+## How long submission details are kept
+
+Klariqo keeps the visit details (network, browser, time on page) while the record can still be looked up, while any account keeps it or a keep is still being completed, and while a legal hold is on it. After that they're deleted, and the record keeps only the fingerprint. The phone fingerprint check follows the record itself. Deleted details can remain in Klariqo's encrypted database backups until those backups expire. A hold placed after deletion can't bring them back.
+
+## What a record is for
+
+<Note>
+A lead record preserves the consent wording registered for the form, the checkbox states reported at submission (if the form has checkboxes), and Klariqo's recorded receipt time. It doesn't make anyone compliant, and it isn't legal advice. What it gives you is a record you can check yourself with standard tools. Those checks rely on the history of signing keys that Klariqo publishes, with its own DigiCert timestamp.
+</Note>

@@ -22,7 +22,7 @@ You paste one line, show Klariqo your form, and pass one link along with each le
     Open **Lead records**, then **Websites & forms**, and enter the website your form is on. Copy the line you see. It belongs to your account and this website.
   </Step>
   <Step title="Paste it in the head">
-    Put the line inside `<head>` on your homepage and on every page with your form. One shared header or layout covers both. Publish the change, then click the check button in Klariqo.
+    Put the line inside `<head>` on your homepage and on every page with your form. One shared header or layout covers both. Publish the change, then click the check button in Klariqo. The check usually takes under three minutes, and you can leave the page and come back.
 
     A tag manager won't work. The line has to be in the page your server sends.
   </Step>
@@ -84,6 +84,8 @@ In React, use the same two reads inside `onSubmit`. Don't send the lead from a b
 | What you see | What to do |
 |---|---|
 | We can't see the line yet | View the source of your homepage. The line must be inside `<head>`, unchanged. Leave it out of any tool that delays or combines scripts. |
+| The line is a different one | Copy the line again and replace the old one. |
+| We couldn't open your site | Check that the site is online. If it blocks automatic visits, choose **Other ways to prove it** and add a DNS record. |
 | Your homepage sends visitors to another address | The check doesn't follow redirects. Set up the address your form is on, for example the one with `www`. If its homepage redirects too, choose **Other ways to prove it** and add a DNS record. |
 | Your landing page is on a subdomain with no homepage | Choose **Other ways to prove it** and add a DNS record. Still paste the line on the page with your form. |
 | `klr_url` is missing from the lead | Look at `klr_status` first. If the link was in the form when it was sent, a later step dropped it. Add both fields to that step. |
@@ -91,6 +93,20 @@ In React, use the same two reads inside `onSubmit`. Don't send the lead from a b
 | `klr_status` is `capture_permission_missing` | The visitor didn't tick the consent box. |
 | `klr_url` and `klr_status` are both empty or absent | The script may not have loaded, or the form may not match what you approved. Check that the line is on the form's page, the wording is approved, and the fields are inside a `<form>`. If your site sends a Content-Security-Policy, allow `https://klr-api.klariqo.com` in `script-src` and `connect-src`. |
 | Your form is in an iframe from another company | The line has to go on the page inside the iframe. Ask that company, or use a form on your own page. |
+
+## Keep the line in place
+
+Klariqo checks the line again about once a day, and stops making records for the site if it's gone. A site you proved with a DNS record stays confirmed.
+
+## If your form has no consent checkbox
+
+Some forms put the consent wording next to the button instead, for example "By clicking Get my price, you agree that...". You can set these up too. In the guided setup, click **This form has no consent checkbox**. If you enter the setup by hand, answer **No** to **Does your form have a consent checkbox?**
+
+The review then shows that your records will say the form was set up without one.
+
+If your form has a checkbox, select it. Klariqo makes a record only when it's ticked.
+
+Setting up by hand also has an optional **Send button** field. Fill it in only if your form is sent by something other than a normal submit button.
 
 ## Already using another certificate script?
 
