@@ -51,9 +51,9 @@ When a visitor submits, Klariqo adds two hidden fields to your form.
 
 If your form posts normally, both fields are already in it. If your own code picks fields by name, add them. Check every step between the form and the buyer: your server, your database, your CRM, and the request that sends the lead out.
 
-Before you send the two fields to a buyer, confirm that the buyer accepts them. Some systems refuse a whole lead over a field they don't know. Never reject a lead because either field is missing or empty.
+Before you send the two fields to a buyer, confirm that the buyer accepts them. Some systems refuse a whole lead over a field they don't know. If your form posts straight to a buyer, or your site forwards every form field, confirm this before you paste the line. Never reject a lead because either field is missing or empty.
 
-Klariqo waits up to three seconds for the record to be confirmed, then lets your form go. The lead leaves with an `unconfirmed` link if there is one, or without a link.
+Klariqo waits up to three seconds for the record to be confirmed, then tries to resume the submission. If the record wasn't confirmed by then, the form carries an `unconfirmed` link when there is one, or no link. The form must still be valid, and the original form and its submit button must still be on the page.
 
 ### If your code builds the lead itself
 
@@ -126,6 +126,7 @@ On submit, Klariqo adds two hidden inputs to the form: klr_url (the record's lin
     const klr_status = fields.get('klr_status') || '';
 - Follow the lead all the way: server handler, validation schema, database, CRM, and every request that sends the lead to a buyer. Each step that lists fields by name needs both. This is the step people miss.
 - Before you add the fields to a buyer's request, the owner must confirm that the buyer accepts them. A strict buyer can refuse the whole lead over an unknown field. If you can't confirm it, save both fields with the lead on the site's side, leave that buyer's request as it is, and tell the owner.
+- If the form posts directly to a buyer, or the site forwards all form fields automatically, the fields reach the buyer as soon as the line is on the page. Confirm that the buyer accepts both BEFORE you paste the line. If you can't confirm it, stop and tell the owner.
 - Keep the names klr_url and klr_status everywhere, unless a buyer asks for other names.
 - Never block, delay or reject a lead because either field is missing or empty.
 
