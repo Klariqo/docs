@@ -16,7 +16,7 @@ metadata:
 
 Klariqo is a layer on top of an existing dialer (VICIdial or Genesys Cloud). It does not replace the dialer, campaigns, or agents. For each recorded, in-scope call it successfully processes, it produces a **signed call record** (a JWS-signed IETF vCon with transcript and recording fingerprint). Optional **Call QA** scores calls against a scorecard. Optional **lead records** and **compliance export webhooks** extend the evidence trail. Primary docs: https://docs.klariqo.com (full page index: https://docs.klariqo.com/llms.txt).
 
-Key surfaces: dashboard (Settings > Evidence export for webhooks; Lead records > API keys; Billing > Usage statement), public verifier at verify.klariqo.com (runs in-browser), lead-record API at `https://klr-api.klariqo.com/v1/klr/...`.
+Key surfaces: dashboard (Settings > Evidence export for webhooks; Settings > API keys, or Lead records > API keys on accounts that also have calls; Billing > Usage statement), public verifier at verify.klariqo.com (runs in-browser), lead-record API at `https://klr-api.klariqo.com/v1/klr/...`.
 
 ## When to use
 
@@ -38,7 +38,7 @@ Do not use this skill for voice AI build-outs beyond what the docs cover. VICIdi
 | Webhook endpoint | Settings > Evidence export > add HTTPS URL > copy secret (shown once) > Verify endpoint > Turn on delivery |
 | Webhook headers | `webhook-id`, `webhook-timestamp`, `webhook-signature` (`v1,<base64>`); secret `whsec_...` |
 | Add lead records to a form | Paste the account's line in `<head>` on the homepage and the form page, then pass `klr_url` and `klr_status` along with the lead. Confirm that each buyer accepts the two fields before adding them to its request. Follow https://docs.klariqo.com/lead-records/add-to-your-form.md |
-| Lead record API key | Lead records > API keys > New key (starts `klq_`, shown once). Header: `Authorization: Bearer klq_...` |
+| Lead record API key | Settings > API keys > New key (Lead records > API keys on accounts that also have calls; starts `klq_`, shown once). Header: `Authorization: Bearer klq_...` |
 | Phone match (free) | `POST /v1/klr/<id-or-encoded-link>/match` body `{"phone": "+1..."}` |
 | Keep lead record | `POST /v1/klr/<id>/retain` with a UUID `Idempotency-Key` per keep |
 | Download evidence | `GET /v1/klr/<id>/export` returns zip |

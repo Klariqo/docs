@@ -11,7 +11,7 @@ If you buy leads, your system can keep each lead record the moment the lead arri
 
 <Steps>
   <Step title="Create an API key">
-    In the dashboard, go to **Lead records**, then **API keys**, and select **New key**. Name it and choose what it may do: **Keep**, **Download**, or both. Copy the key when it appears. It starts with `klq_` and is shown only once. Klariqo stores only a fingerprint of it. An account owner or admin can create and revoke keys.
+    In the dashboard, go to **Settings**, then **API keys**, and select **New key**. If you don't see **API keys** there, it's under **Lead records**. Name it and choose what it may do: **Keep**, **Download**, or both. Copy the key when it appears. It starts with `klq_` and is shown only once. Klariqo stores only a fingerprint of it. An account owner or admin can create and revoke keys.
 
     <Frame caption="An example key.">
       <img src="/images/app/api-key-new.png" alt="The New key form on the API keys tab, with a name, the Keep and Download checkboxes, and the Create key button, above a list with one example key." />
@@ -89,7 +89,7 @@ A successful keep returns `200`:
 |---|---|---|
 | 409 | `timestamp_pending` | The record's timestamp proof isn't ready yet. Accept the lead, then retry later with the same `Idempotency-Key`, after the `Retry-After` seconds. |
 | 402 | `cap_reached`, `insufficient_funds`, `billing_hold` | Raise the monthly limit or add funds, then retry with the same `Idempotency-Key`. |
-| 409 | `price_changed` | The price changed, so keeping by API is paused, free keeps included. The account owner approves the new price on the **API keys** tab, then you retry with the same `Idempotency-Key`. |
+| 409 | `price_changed` | The price changed, so keeping by API is paused, free keeps included. The account owner approves the new price under **API keys**, then you retry with the same `Idempotency-Key`. |
 | 403 | `api_off` | Keeping by API is turned off for the account. |
 | 409 | `operation_conflict` | The `Idempotency-Key` was already used for a different record. Use a new UUID. |
 | 410 | `claim_window_closed`, `expired` | The record can no longer be kept. |
