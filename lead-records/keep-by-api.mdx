@@ -106,6 +106,8 @@ curl -o lead-record.zip "https://klr-api.klariqo.com/v1/klr/<lead record ID or e
 
 You get the same evidence file as the dashboard download, for records your account kept. Anyone can check it offline with the steps inside the file. See [Verify a lead record](/lead-records/verify-a-lead-record).
 
+If the form had session replay on, the replay is in the same file. It can take a moment to finish after the lead comes in. Until it's ready, you get `409 replay_not_ready` with a `Retry-After` header. Wait that many seconds and send the same request again. This lasts for up to two minutes after the lead was received. After that, the file downloads without the replay if it still isn't ready, and you can download it again later. Keeping the record never waits for the replay.
+
 A `410 evidence_removed` means the evidence can no longer be served. A `503` means it is temporarily unavailable, so retry after `Retry-After` seconds.
 
 ## Replace or revoke a key
