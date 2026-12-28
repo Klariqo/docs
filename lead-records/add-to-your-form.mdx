@@ -14,6 +14,7 @@ You paste one line, show Klariqo your form, and pass one link along with each le
 - A Klariqo account. [Sign up](https://app.klariqo.com) if you don't have one.
 - A way to edit your site's HTML, theme or layout.
 - A form with its consent wording inside the form.
+- A form that's part of your own page, not shown in a frame from another website. See [forms from a form builder](#forms-from-a-form-builder).
 
 ## Install it
 
@@ -104,7 +105,7 @@ In React, use the same two reads inside `onSubmit`. Don't send the lead from a b
 | `klr_status` is `capture_permission_missing` | The visitor didn't tick the consent box. |
 | `klr_url` and `klr_status` are both empty or absent | The script may not have loaded, or the form may not match what you approved. Check that the line is on the form's page, the wording is approved, and the fields are inside a `<form>`. If your site sends a Content-Security-Policy, allow `https://klr-api.klariqo.com` in `script-src` and `connect-src`. |
 | That site is already set up on another Klariqo account | A site can be on one account at a time. If the other account is yours, [remove the site there](#remove-a-website) first. |
-| Your form is in an iframe from another company | The line has to go on the page inside the iframe. Ask that company, or use a form on your own page. |
+| Your form is in an iframe from another company | Klariqo can't read it from your page. See [forms from a form builder](#forms-from-a-form-builder), or use a form on your own page. |
 
 ## Keep the line in place
 
@@ -117,6 +118,19 @@ Do this when you stop using a site, or want to move it to another Klariqo accoun
 Go to **Lead records**, then **Websites & forms**. Click **Remove** next to the site, then **Remove website**. New leads from that site won't get records. Your form still works, and records you already have stay.
 
 To use the site again, add it back and prove it's yours with the new line or DNS record. Then click **Connect to** next to your form.
+
+## Forms from a form builder
+
+Many form builders show their form in a frame (an iframe): your page displays a form that lives on the builder's website. Browsers don't let a script on your page read what's inside that frame, so Klariqo can't make lead records for it from your page.
+
+It works when the form is part of a page on a website you control:
+
+- a form in your own page's HTML, including one a builder lets you copy as full HTML code
+- a landing page on your own domain, if the builder lets you add a script to the page
+
+To make lead records for a form inside a frame, the line has to be on the page inside the frame, and you have to be able to prove that page's website is yours. You usually can't when it's the builder's own website.
+
+To check your form, right-click inside it. If the browser's menu has an option for a frame, such as **Reload frame** or **This Frame**, the form is in a frame.
 
 ## If your form has no consent checkbox
 
