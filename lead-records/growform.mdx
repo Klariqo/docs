@@ -44,7 +44,7 @@ Leads from your Growform form can carry a link to their Klariqo lead record. You
     Click **Save form settings**.
   </Step>
   <Step title="Click your consent wording">
-    In Klariqo, click **Open my form**. Go through your form to the last step, typing made-up answers to get there. We list the questions in your form that have choices, and you tell us if any of them asks for permission to contact the visitor. Then click your consent wording. Back in Klariqo, check it and click **Approve**. Every record will carry this exact wording.
+    In Klariqo, click **Open my form**. Go through your form to the last step, typing made-up answers to get there. We list the questions in your form, and you tell us if any of them asks for permission to contact the visitor. Then click your consent wording. Back in Klariqo, check it and click **Approve**. Every record will carry this exact wording.
   </Step>
   <Step title="Send one test lead">
     Click **Open my form** and fill it in once, like a customer would. If your form sends leads straight to a buyer, this test goes to them too, so tell them or pause it first. The record shows up in Klariqo, and the link is in `klr_url` under **View leads** in Growform.
@@ -66,5 +66,5 @@ Replay is off until you [turn it on](/lead-records/add-to-your-form#turn-on-sess
 | `klr_url` is empty in every lead | Check that both IDs are saved in Growform, that you published the container, and that you approved the wording in Klariqo. |
 | `klr_url` is empty now and then | Our script didn't load in time for that visitor. The lead still goes through. |
 | The address check fails | Check the TXT record's name and value, wait, and check again. |
-| We say the form has a consent checkbox or asks for permission, but it's an ordinary question | A question with only one checkbox counts as consent. So do words such as "agree", "consent", "authorize" or "call me". Change the question in Growform, publish it, and try again. |
+| We say the form has a consent checkbox or asks for permission, but it's an ordinary question | A question with only one checkbox counts as consent. A question with words such as "I agree", "consent", "I authorize" or "May we call you?" counts as asking for permission. Change the question in Growform, publish it, and try again. |
 | Records stop after you edit the form | If you changed the consent wording, set the form up again and approve the new wording. |
