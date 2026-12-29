@@ -1,0 +1,85 @@
+---
+title: "Connect Growform"
+description: "Make Klariqo lead records from your Growform form: prove your address, add Klariqo in Google Tag Manager, show us your form, and send a test lead."
+---
+
+Leads from your Growform form can carry a link to their Klariqo lead record. You set it up once per form, and each form needs its own address. Capturing lead records is free.
+
+## Before you start
+
+- A Klariqo account. [Sign up](https://app.klariqo.com) if you don't have one.
+- Your form on **your own address**, such as `quote.yourcompany.com`. In Growform, go to **Share form**, then **Add a custom domain**. A form on Growform's own address can't be connected.
+- A Growform plan that includes custom domains and Google Tag Manager.
+- A Google account for [Google Tag Manager](https://tagmanager.google.com). It's free.
+- Your consent wording as text on the form's last step, near the send button. It has to be the same for everyone, so don't use **Insert field** to put a visitor's answer in it.
+- No consent checkbox, and no question that asks for permission to call, text or email. Forms with one can't be connected. Ordinary questions with checkboxes are fine, such as "Which of these apply to you?"
+
+## Set it up
+
+<Steps>
+  <Step title="Prove the address is yours">
+    In Klariqo, open **Lead records**, then **Websites & forms**, and choose **Growform**. Enter your form's address and click **Continue**. Add the TXT record we show you at the company that manages your domain, such as GoDaddy or Cloudflare. It doesn't go in Growform. Then click **Check now**. A new TXT record can take a while to be found, so try again later if the first check fails.
+  </Step>
+  <Step title="Add a hidden field in Growform">
+    In **Build form**, add a hidden field to the first step. Choose the type **Parameter from URL** and name it `klr_url`. This is where the record link goes.
+  </Step>
+  <Step title="Add Klariqo in Google Tag Manager">
+    In Growform, go to **Edit form settings**, then **Tracking & tagging**, and scroll down to **Google Tag Manager**. There are two boxes. Klariqo asks if both hold your own IDs. Grey `GTM-AB1234` and `GTM-ZX4321` are only Growform's examples, so those boxes are empty.
+
+    <Tabs>
+      <Tab title="No, one or both are empty">
+        Click **Download our file** in Klariqo. It's made for your form. Then, in Tag Manager:
+
+        1. Create a **new container** for this form and choose **Web**. New to Tag Manager? Click **Create account** first; it makes your first container too.
+        2. Go to **Admin**, then **Import Container**. Choose the file, **Default Workspace** and **Overwrite**, then click **Add to workspace**.
+        3. Click **Submit**, then **Publish**.
+
+        Don't use a container you already have. **Overwrite** replaces everything in it. The file also loads Growform's own container, so your form keeps sending Growform's tracking events.
+
+        Then fill in the two boxes in Growform and click **Save form settings**:
+
+        | Field | What to enter |
+        |---|---|
+        | **Child Container ID** | The ID of your new container. It starts with `GTM-` and is at the top right in Tag Manager. |
+        | **Parent Container ID** | `GTM-TTNF65W`. This is Growform's own container, and it's the same for everyone. |
+      </Tab>
+      <Tab title="Yes, both hold my own IDs">
+        Leave both IDs in Growform as they are. You add one tag, and your other tags stay as they are.
+
+        1. In Klariqo, choose **Yes** and click **Get my code**. Copy the code.
+        2. In Tag Manager, open the container whose ID is in the form's **Child Container ID** box.
+        3. Go to **Tags**, then **New**, and choose **Custom HTML**. Paste the code.
+        4. Choose the trigger **All Pages**, then click **Save**, **Submit** and **Publish**.
+
+        The code only runs on this form's address. If other forms use the same container, add each form's own code as a separate tag.
+      </Tab>
+    </Tabs>
+
+    Back in Klariqo, click **Check my form**.
+  </Step>
+  <Step title="Click your consent wording">
+    In Klariqo, click **Open my form**. Go through your form to the last step, typing made-up answers to get there. We list the questions in your form, and you tell us if any of them asks for permission to contact the visitor. Then click your consent wording. Back in Klariqo, check it and click **Approve**. Every lead record will carry this exact wording.
+  </Step>
+  <Step title="Send one test lead">
+    Click **Open my form** and fill it in once, like a customer would. If your form sends leads straight to a buyer, this test goes to them too, so tell them or pause it first. The lead record shows up in Klariqo, and the link is in `klr_url` under **View leads** in Growform.
+  </Step>
+</Steps>
+
+## Send the link to your buyer
+
+Pass `klr_url` along with the lead, like any other field. Before you send it, confirm that your buyer accepts the field. Ask them to accept leads where it's empty, because now and then a lead goes out without it.
+
+## Turn on session replay
+
+Replay is off until you [turn it on](/lead-records/add-to-your-form#turn-on-session-replay). Recording starts after the form has appeared, so a very quick first answer may not be in it.
+
+## If something doesn't work
+
+| What you see | What to do |
+|---|---|
+| `klr_url` is empty in every lead | Check that both IDs are saved in Growform, that our tag's trigger is **All Pages** if you added it yourself, that you published the container, and that you approved the wording in Klariqo. |
+| `klr_url` is empty now and then | Our script didn't load in time for that visitor. The lead still goes through. |
+| We say more than one form uses this address | A Growform address can only have one form in Klariqo. Email [hello@klariqo.com](mailto:hello@klariqo.com) and we'll help you sort it out. |
+| The address check fails | Check the TXT record's name and value, wait, and check again. |
+| We say the form has a consent checkbox or asks for permission, but it's an ordinary question | A question with only one checkbox counts as consent. A question with words such as "I agree", "consent", "I authorize" or "May we call you?" counts as asking for permission. Change the question in Growform, publish it, and try again. |
+| Lead records stop after you edit the form | If you changed the consent wording, set the form up again and approve the new wording. |
