@@ -1,0 +1,73 @@
+---
+title: "Connect LanderLab"
+description: "Make Klariqo lead records from your LanderLab form: prove your domain, add one hidden field and one line, show us your form, and send a test lead."
+---
+
+Leads from your LanderLab form can carry a link to their Klariqo lead record. You set it up once per form, and each form needs its own address. Capturing lead records is free.
+
+## Before you start
+
+- A Klariqo account. [Sign up](https://app.klariqo.com) if you don't have one.
+- Your page on **your own domain**, such as `quote.yourcompany.com`. In LanderLab, click the gear at the top right, then **Domains**, and connect it there. It has to say **Active**. A page on LanderLab's own address can't be connected.
+- One form on the page, with one phone field and one send button.
+- Your consent wording as text on the same step as the send button. It has to be the same for everyone, so don't put a visitor's answer in it or show it only to some visitors.
+- No consent checkbox, no signature, and no question that asks for permission to call, text or email. Forms with one can't be connected. Ordinary questions are fine, such as "How many windows?"
+
+## Set it up
+
+<Steps>
+  <Step title="Prove the domain is yours">
+    In Klariqo, open **Lead records**, then **Websites & forms**. Click **Add website**, then choose **LanderLab**.
+
+    Enter your page's address and click **Continue**. Add the TXT record we show you at the company that manages your domain, such as GoDaddy or Cloudflare. It doesn't go in LanderLab. Then click **Check now**. A new TXT record can take a while to be found, so try again later if the first check fails.
+  </Step>
+  <Step title="Add a hidden field in LanderLab">
+    1. In LanderLab's editor, click your form, then **Edit Quiz**. LanderLab calls every form a quiz.
+    2. Click **Add Block**, then **Hidden Field**.
+    3. Name it `klr_url` and leave **Default Value** empty. This is where the record link goes.
+    4. Click **Update** at the top right. If you close the editor without it, the field is lost.
+  </Step>
+  <Step title="Paste one line in your domain's settings">
+    In Klariqo, click **Get my line** and copy it. Then, in LanderLab:
+
+    1. If you're still in the page editor, click LanderLab's logo at the top left, then **Dashboard**.
+    2. Click the gear at the top right, then **Domains**.
+    3. Next to your domain, open the **⋯** menu, then **Settings**.
+    4. Open **Custom Code**, paste the line in **Inside head** and click **Save**.
+  </Step>
+  <Step title="Republish your page">
+    In LanderLab, open your page again. Click **Republish** at the top right, then **Republish Landing Page**, so your live form gets the hidden field. If the page was never live, the button says **Publish**. Then go back to Klariqo and click **Check my form**.
+  </Step>
+  <Step title="Click your consent wording">
+    In Klariqo, click **Open my form**. A small Klariqo box appears on your form and guides you:
+
+    1. Go to the step with your consent wording, typing made-up answers to get there. Don't send the form. Then click **I can see the consent text**.
+    2. We list the questions in your form. Tell us if any of them asks for permission to call, text or email the visitor.
+    3. Click your consent wording.
+
+    Back in Klariqo, check it and click **Approve**. Every lead record will carry this exact wording.
+  </Step>
+  <Step title="Send one test lead">
+    Click **Open my form** and fill it in once, like a customer would. If your form sends leads straight to a buyer, this test goes to them too, so tell them or pause it first. The lead record shows up in Klariqo, and the link is in `klr_url` in your LanderLab leads.
+  </Step>
+</Steps>
+
+## Send the link to your buyer
+
+Pass `klr_url` along with the lead, like any other field. Before you send it, confirm that your buyer accepts the field. Ask them to accept leads where it's empty, because now and then a lead goes out without it.
+
+## Turn on session replay
+
+Replay is off until you [turn it on](/lead-records/add-to-your-form#turn-on-session-replay). Recording starts after the form has appeared, so a very quick first answer may not be in it.
+
+## If something doesn't work
+
+| What you see | What to do |
+|---|---|
+| `klr_url` is empty in every lead | Check that the hidden field is named `klr_url`, that you clicked **Update** and then **Republish**, that our line is saved under **Custom Code** for this domain, and that you approved the wording in Klariqo. |
+| `klr_url` is empty now and then | Our script didn't load in time for that visitor, or the consent wording wasn't on their screen when they clicked send. The lead still goes through. |
+| A lead has a link, but there's no record behind it | LanderLab can send a lead before the visitor clicks send, such as a partial lead or one sent after a pause. We only make a record when the visitor clicks send. |
+| We say more than one form uses this address | A LanderLab address can only have one form in Klariqo. Email [hello@klariqo.com](mailto:hello@klariqo.com) and we'll help you sort it out. |
+| The domain check fails | Check the TXT record's name and value, wait, and check again. |
+| We say the form has a consent checkbox or asks for permission, but it's an ordinary question | A question with only one checkbox counts as consent. A question with words such as "I agree", "consent", "I authorize" or "May we call you?" counts as asking for permission. Change the question in LanderLab, republish the page, and try again. |
+| Lead records stop after you edit the form | If you changed the consent wording, set the form up again and approve the new wording. |
