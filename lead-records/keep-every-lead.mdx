@@ -1,0 +1,79 @@
+---
+title: "Keep every lead automatically"
+description: "Buyers: get one private address for your lead system, and every lead record sent to it is kept. Sellers: keep every lead from your website, so your buyers get a copy free."
+"og:image": "https://docs.klariqo.com/images/og/lead-records-keep-every-lead.png?v=e1387d3f"
+"twitter:image": "https://docs.klariqo.com/images/og/lead-records-keep-every-lead.png?v=e1387d3f"
+---
+
+Turn it on once, and Klariqo keeps each new lead record for five years. Nobody has to paste links, and you don't need a developer if your lead system can send a webhook.
+
+There are two switches. Use the one that fits how you work:
+
+| You | The switch | What happens |
+| --- | --- | --- |
+| Buy leads | **Keep every lead record you receive** | Your lead system sends us each record link, and we keep the record. |
+| Sell leads | **Keep every lead record from** your website | We keep each new record from that website, and your buyers can get their copy free. |
+
+Only the account owner can turn a switch on. An admin can turn it off.
+
+## If you buy leads
+
+<Steps>
+  <Step title="Turn it on">
+    Go to **Lead records**, then **Kept**. Check the price under **Keep every lead record you receive**, then turn it on. Turning it on approves that price.
+  </Step>
+  <Step title="Copy your address">
+    Your private address appears as soon as the switch is on. Copy it right away, because we only show it once. If you lose it, click **Replace address**. The old one stops working as soon as you confirm.
+  </Step>
+  <Step title="Paste it into your lead system">
+    Add it as a webhook or postback that runs for every lead. Have it `POST` one field, `klr_url`, with the lead record link. Both JSON and an ordinary form post work:
+
+    ```json
+    { "klr_url": "https://verify.klariqo.com/l/KLR-EXAMPLE" }
+    ```
+
+    If your system sends its other lead fields too, we ignore them. We don't store or log them.
+  </Step>
+  <Step title="Send one lead">
+    The switch shows when the last link arrived, and the record appears in your kept list.
+  </Step>
+</Steps>
+
+The address answers `202` with `{"accepted": true}` when it has taken the link. That means we have the link, not that the record is already kept. The same link sent twice is kept and charged once.
+
+| Answer | What to do |
+| --- | --- |
+| `202` | Nothing. We have it. |
+| `400` | Send one field called `klr_url` with a lead record link. |
+| `403` | Automatic keeping is off. Turn it on and send the link again. |
+| `404` | The address is wrong or was replaced. Paste the current one. |
+| `429` or `503` | Send it again after the number of seconds in the `Retry-After` header. |
+
+## If you sell leads
+
+Go to **Lead records**, then **Websites & forms**. Check the price under **Keep every lead record from** your website, then turn it on. It covers new leads from then on, not earlier ones. You pay for the keep, so a buyer who keeps the same record pays nothing.
+
+## What you pay
+
+- **It's free when the seller covers it.** If the seller already pays to keep a record, your copy costs nothing.
+- **Otherwise, your free records are used first.** After that, each keep costs 1¢ from your prepaid balance.
+- **There's no monthly limit.** Paid keeps stop when your balance is too low.
+- **Each record is charged once** in your account, however many times its link arrives.
+- **We never charge a new price without your approval.** If the price changes, keeping stops until the owner approves it.
+
+## When your balance runs low
+
+We email the account owner when your balance would last 3 days or less at the rate your account spent over the last 3 days. We email again if keeping stops.
+
+- **Buyers:** we save the links that arrive while your balance is empty, and keep those records after you top up. The switch has to stay on, and the lead has to be less than 90 days old.
+- **Sellers:** leads that arrive while your balance is empty aren't kept later. New leads still get a record link, and your buyers can keep their own copy.
+
+## Turning it off
+
+Records already kept stay kept for their five years. If you're a buyer, links still waiting are dropped, and your address stops accepting new ones.
+
+## Related
+
+- [Keep a lead record](/lead-records/keep-a-lead-record): keep one by hand.
+- [Keep many lead records](/lead-records/keep-many-lead-records): paste up to 100 links.
+- [Keep records by API](/lead-records/keep-by-api): for developers who want each result back in the reply.
