@@ -1,0 +1,68 @@
+---
+title: "Connect Growform"
+description: "Make a Klariqo lead record for every lead from your Growform form: prove your address, import one file into Google Tag Manager, show us your form, and send a test lead."
+---
+
+Every lead from your Growform form can carry a link to its Klariqo lead record. You set it up once per form. Capturing lead records is free.
+
+## Before you start
+
+- A Klariqo account. [Sign up](https://app.klariqo.com) if you don't have one.
+- Your form on **your own address**, such as `quote.yourcompany.com`. In Growform, go to **Share form**, then **Add a custom domain**. A form on Growform's own address can't be connected.
+- A Growform plan that includes custom domains and Google Tag Manager.
+- A Google account for [Google Tag Manager](https://tagmanager.google.com). It's free.
+- Your consent wording as text on the form's last step, near the send button.
+- No checkboxes in the form. Forms with a checkbox can't be connected.
+
+## Set it up
+
+<Steps>
+  <Step title="Add a hidden field in Growform">
+    In **Build form**, add a hidden field to the first step. Choose the type **Parameter from URL** and name it `klr_url`. This is where the record link goes.
+  </Step>
+  <Step title="Prove the address is yours">
+    In Klariqo, open **Lead records**, then **Websites & forms**. Choose Growform and enter your form's address. Add the TXT record you see where you manage your domain, then click **Check now**. A new record can take a while to be found, so try again later if the first check fails.
+  </Step>
+  <Step title="Import our file into Google Tag Manager">
+    Download the file from Klariqo. It's made for your form, and it includes Growform's own starter tags.
+
+    1. In Tag Manager, create a **new container** and choose **Web**.
+    2. Go to **Admin**, then **Import Container**. Choose the file and **Default Workspace**, leave **Overwrite** selected, and click **Add to workspace**.
+    3. Click **Submit**, then **Publish**.
+
+    Use a new container. **Overwrite** replaces everything in the one you import into.
+  </Step>
+  <Step title="Add two IDs in Growform">
+    Go to **Edit form settings**, then **Tracking & tagging**, and scroll to **Google Tag Manager**.
+
+    | Field | What to enter |
+    |---|---|
+    | **Child Container ID** | The ID of your new container. It starts with `GTM-` and is at the top of Tag Manager. |
+    | **Parent Container ID** | `GTM-TTNF65W`. This is Growform's own container, and it's the same for everyone. |
+
+    Click **Save form settings**.
+  </Step>
+  <Step title="Show us your form">
+    In Klariqo, click **Set up my form**. Your form opens in a new tab. Go through it to the last step, click your consent wording, and approve it. Nothing is sent while you do this.
+  </Step>
+  <Step title="Send one test lead">
+    Fill in your form once, like a customer would. The record shows up under **Records** in Klariqo, and the link is in `klr_url` under **View leads** in Growform.
+  </Step>
+</Steps>
+
+## Send the link to your buyer
+
+Pass `klr_url` along with the lead, like any other field. Before you send it, confirm that your buyer accepts the field. Never reject a lead because it's empty.
+
+## Turn on session replay
+
+Replay is off until you [turn it on](/lead-records/add-to-your-form#turn-on-session-replay). Recording starts after the form has appeared, so a very quick first answer may not be in it.
+
+## If something doesn't work
+
+| What you see | What to do |
+|---|---|
+| `klr_url` is empty in every lead | Check that both IDs are saved in Growform, that you published the container, and that you approved the wording in Klariqo. |
+| `klr_url` is empty now and then | Our script didn't load in time for that visitor. The lead still goes through. |
+| The address check fails | Check the TXT record's name and value, wait, and check again. |
+| Records stop after you edit the form | If you changed the consent wording, set the form up again and approve the new wording. |
