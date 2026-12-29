@@ -8,7 +8,7 @@ Leads from your Growform form can carry a link to their Klariqo lead record. You
 ## Before you start
 
 - A Klariqo account. [Sign up](https://app.klariqo.com) if you don't have one.
-- Your form on **your own address**, such as `quote.yourcompany.com`. In Growform, go to **Share form**, then **Add a custom domain**. A form on Growform's own address can't be connected.
+- Your form on **your own address**, such as `quote.yourcompany.com`. In Growform, go to **Share form**. If the form is inactive, click **Activate form** first. Then click **Add a custom domain**. A form on Growform's own address can't be connected.
 - A Growform plan that includes custom domains and Google Tag Manager.
 - A Google account for [Google Tag Manager](https://tagmanager.google.com). It's free.
 - Your consent wording as text on the form's last step, near the send button. It has to be the same for everyone, so don't use **Insert field** to put a visitor's answer in it.
@@ -33,8 +33,8 @@ Leads from your Growform form can carry a link to their Klariqo lead record. You
   <Step title="Add a hidden field in Growform">
     In **Build form**, add a hidden field to the first step. Choose the type **Parameter from URL** and name it `klr_url`. This is where the record link goes.
 
-    <Frame caption="Copy the name from Klariqo.">
-      <img src="/images/app/growform-hidden-field.png" alt="The step in Klariqo that gives the hidden field name klr_url with a Copy button." />
+    <Frame caption="The hidden field in Growform.">
+      <img src="/images/app/growform-build-hidden-field.png" alt="Growform's hidden field settings, with the type Parameter from URL and the name klr_url." width="300" />
     </Frame>
   </Step>
   <Step title="Add Klariqo in Google Tag Manager">
@@ -48,8 +48,8 @@ Leads from your Growform form can carry a link to their Klariqo lead record. You
       <Tab title="No, one or both are empty">
         Click **Download our file** in Klariqo. It's made for your form. Then, in Tag Manager:
 
-        1. Create a **new container** for this form and choose **Web**. New to Tag Manager? Click **Create account** first; it makes your first container too.
-        2. Go to **Admin**, then **Import Container**. Choose the file, **Default Workspace** and **Overwrite**, then click **Add to workspace**.
+        1. Create a **new container** for this form and choose **Web**. New to Tag Manager? Click **Create account** first; it makes your first container too. If Tag Manager opens a window with installation instructions, close it. You don't need them.
+        2. Go to **Admin**, then **Import Container**. Choose the file, **Default Workspace** and **Overwrite**, then click **Add to workspace**. The preview says 1 item is added and a few are deleted. That's normal: the deleted ones are Tag Manager's own starting variables.
         3. Click **Submit**, then **Publish**.
 
         <Frame caption="Download the file here, then import it in Tag Manager.">
@@ -58,6 +58,14 @@ Leads from your Growform form can carry a link to their Klariqo lead record. You
 
         Don't use a container you already have. **Overwrite** replaces everything in it. The file also loads Growform's own container, so your form keeps sending Growform's tracking events.
 
+        <Frame caption="The import settings in Tag Manager.">
+          <img src="/images/app/growform-gtm-import.png" alt="Tag Manager's Import Container screen with our file chosen, Default Workspace, and Overwrite selected." />
+        </Frame>
+
+        <Frame caption="Your container's ID is next to Submit.">
+          <img src="/images/app/growform-gtm-submit.png" alt="The top right of Tag Manager, showing an example container ID, Preview and Submit." />
+        </Frame>
+
         Then fill in the two boxes in Growform and click **Save form settings**:
 
         | Field | What to enter |
@@ -65,8 +73,8 @@ Leads from your Growform form can carry a link to their Klariqo lead record. You
         | **Child Container ID** | The ID of your new container. It starts with `GTM-` and is at the top right in Tag Manager. |
         | **Parent Container ID** | `GTM-TTNF65W`. This is Growform's own container, and it's the same for everyone. |
 
-        <Frame caption="The two IDs for Growform.">
-          <img src="/images/app/growform-paste-two-ids.png" alt="The two container IDs to paste into Growform. The parent ID is GTM-TTNF65W." />
+        <Frame caption="Both boxes filled in. The first one is an example; use your own container's ID.">
+          <img src="/images/app/growform-two-ids-filled.png" alt="Growform's Google Tag Manager settings with an example Child Container ID and the Parent Container ID GTM-TTNF65W." />
         </Frame>
       </Tab>
       <Tab title="Yes, both hold my own IDs">
@@ -88,7 +96,13 @@ Leads from your Growform form can carry a link to their Klariqo lead record. You
     Back in Klariqo, click **Check my form**.
   </Step>
   <Step title="Click your consent wording">
-    In Klariqo, click **Open my form**. Go through your form to the last step, typing made-up answers to get there. We list the questions in your form, and you tell us if any of them asks for permission to contact the visitor. Then click your consent wording. Back in Klariqo, check it and click **Approve**. Every lead record will carry this exact wording.
+    In Klariqo, click **Open my form**. Go through your form to the last step, typing made-up answers to get there. We list the questions in your form, and you tell us if any of them asks for permission to contact the visitor. Then click your consent wording.
+
+    <Frame caption="We list your form's questions and ask about them.">
+      <img src="/images/app/growform-questions.png" alt="The Klariqo form picker listing a form's questions, with the buttons No, none of them, Yes, Back and Cancel." width="320" />
+    </Frame>
+
+    Back in Klariqo, check it and click **Approve**. Every lead record will carry this exact wording.
 
     <Frame caption="Check the wording, then approve it.">
       <img src="/images/app/growform-approve-wording.png" alt="The Check and approve screen, showing the consent wording that was picked, no consent checkbox, and the phone field." />
