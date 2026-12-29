@@ -11,9 +11,9 @@ Leads from your Growform form can carry a link to their Klariqo lead record. You
 - Your form on **your own address**, such as `quote.yourcompany.com`. In Growform, go to **Share form**, then **Add a custom domain**. A form on Growform's own address can't be connected.
 - A Growform plan that includes custom domains and Google Tag Manager.
 - A Google account for [Google Tag Manager](https://tagmanager.google.com). It's free.
-- Your consent wording as text on the form's last step, near the send button.
+- Your consent wording as text on the form's last step, near the send button. It has to be the same for everyone, so don't use **Insert field** to put a visitor's answer in it.
 - Nothing in Growform's two Google Tag Manager boxes yet. If they already have IDs, don't replace them: your current tags would stop working. [Contact us](mailto:hello@klariqo.com) first.
-- No checkboxes in the form. Forms with a checkbox can't be connected.
+- No consent checkbox. Forms with one can't be connected. Ordinary questions with checkboxes are fine, such as "Which of these apply to you?"
 
 ## Set it up
 
@@ -66,4 +66,5 @@ Replay is off until you [turn it on](/lead-records/add-to-your-form#turn-on-sess
 | `klr_url` is empty in every lead | Check that both IDs are saved in Growform, that you published the container, and that you approved the wording in Klariqo. |
 | `klr_url` is empty now and then | Our script didn't load in time for that visitor. The lead still goes through. |
 | The address check fails | Check the TXT record's name and value, wait, and check again. |
+| We say the form has a consent checkbox, but it's an ordinary question | A question counts as consent if it has only one checkbox, or if its words include "agree", "consent" or "privacy". Change the question in Growform, publish it, and try again. |
 | Records stop after you edit the form | If you changed the consent wording, set the form up again and approve the new wording. |
