@@ -21,6 +21,10 @@ You paste one line, show Klariqo your form, and pass one link along with each le
 <Steps>
   <Step title="Get your line">
     Open **Lead records**, then **Websites & forms**, and enter the website your form is on. Copy the line you see. It belongs to your account and this website.
+
+    <Frame caption="Click Add website to start.">
+      <img src="/images/app/form-websites-list.png" alt="The Websites and forms tab with two example websites and the Add website button." />
+    </Frame>
   </Step>
   <Step title="Paste it in the head">
     Put the line inside `<head>` in two places:
@@ -32,15 +36,27 @@ You paste one line, show Klariqo your form, and pass one link along with each le
 
     Publish the change, then click **Check now**. Klariqo looks for the line on your homepage. You can leave the page and come back.
 
+    <Frame caption="An example line. Yours has your own key.">
+      <img src="/images/app/form-add-one-line.png" alt="The Add one line to your site screen with an example line, a Copy button and the Check now button." />
+    </Frame>
+
     Don't want the line on your homepage? Choose **Use a DNS record instead** and add the TXT record Klariqo gives you. You still paste the line on every page with your form.
 
     A tag manager won't work. The line has to be in the page your server sends.
   </Step>
   <Step title="Show us your form">
     Enter the page your form is on and click **Set up my form**. Your page opens in a new tab. Click your form, the consent wording, and the permission checkbox if there is one. What you click stays outlined in green, and **Back** undoes a step. Then click your phone field, or **Skip** if the form has none.
+
+    <Frame caption="Enter your form page, then click Set up my form.">
+      <img src="/images/app/form-show-us-your-form.png" alt="The Show us your form screen with a box for the form page and the Set up my form button." />
+    </Frame>
   </Step>
   <Step title="Approve the wording">
     Read the consent wording Klariqo picked up, then click **Approve**. Records start from here.
+
+    <Frame caption="Check the wording, then approve it.">
+      <img src="/images/app/form-approve-wording.png" alt="The Check and approve screen, showing the consent wording, the consent checkbox and the phone field." />
+    </Frame>
   </Step>
   <Step title="Pass the link to your buyer">
     Each lead now carries two extra fields, `klr_url` and `klr_status`. Ask your buyer to accept both, then send them. See [where the link goes](#where-the-link-goes).
@@ -116,6 +132,10 @@ Klariqo checks the line again about once a day, and stops making records for the
 Session replay records the visit, so whoever keeps the lead record can watch the form being filled in, and download the replay to play offline. It's off until you turn it on, and each form has its own switch.
 
 An account owner or admin can turn it on: go to **Lead records**, then **Websites & forms**, find the form, and switch on **Session replay**. It applies to new visits. Turning it off prevents recording on new visits. A visit already in progress may continue recording. Replays already attached to a lead record stay with it.
+
+<Frame caption="Session replay turned on. It starts off.">
+  <img src="/images/app/form-session-replay-switch.png" alt="The Session replay switch for a form, turned on." />
+</Frame>
 
 **What the replay shows.** A replay covers the whole page. If a page has two forms, switching it on for one also records what's typed in the other. A form embedded in a frame from another website isn't recorded. The replay can show what the visitor types anywhere on the page, including names, emails and phone numbers, except in:
 

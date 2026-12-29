@@ -19,12 +19,24 @@ Leads from your Growform form can carry a link to their Klariqo lead record. You
 <Steps>
   <Step title="Prove the address is yours">
     In Klariqo, open **Lead records**, then **Websites & forms**, and choose **Growform**. Enter your form's address and click **Continue**. Add the TXT record we show you at the company that manages your domain, such as GoDaddy or Cloudflare. It doesn't go in Growform. Then click **Check now**. A new TXT record can take a while to be found, so try again later if the first check fails.
+
+    <Frame caption="Choose Growform.">
+      <img src="/images/app/growform-choose.png" alt="The Where is your lead form screen, with My own website and Growform as the two choices." />
+    </Frame>
   </Step>
   <Step title="Add a hidden field in Growform">
     In **Build form**, add a hidden field to the first step. Choose the type **Parameter from URL** and name it `klr_url`. This is where the record link goes.
+
+    <Frame caption="Copy the name from Klariqo.">
+      <img src="/images/app/growform-hidden-field.png" alt="The step in Klariqo that gives the hidden field name klr_url with a Copy button." />
+    </Frame>
   </Step>
   <Step title="Add Klariqo in Google Tag Manager">
     In Growform, go to **Edit form settings**, then **Tracking & tagging**, and scroll down to **Google Tag Manager**. There are two boxes. Klariqo asks if both hold your own IDs. Grey `GTM-AB1234` and `GTM-ZX4321` are only Growform's examples, so those boxes are empty.
+
+    <Frame caption="Most forms are a No.">
+      <img src="/images/app/growform-tag-manager-question.png" alt="The question Do both Tag Manager boxes hold your own IDs, with No selected." />
+    </Frame>
 
     <Tabs>
       <Tab title="No, one or both are empty">
@@ -34,6 +46,10 @@ Leads from your Growform form can carry a link to their Klariqo lead record. You
         2. Go to **Admin**, then **Import Container**. Choose the file, **Default Workspace** and **Overwrite**, then click **Add to workspace**.
         3. Click **Submit**, then **Publish**.
 
+        <Frame caption="Download the file here, then import it in Tag Manager.">
+          <img src="/images/app/growform-import-our-file.png" alt="The Import our file step in Klariqo with the Download our file button." />
+        </Frame>
+
         Don't use a container you already have. **Overwrite** replaces everything in it. The file also loads Growform's own container, so your form keeps sending Growform's tracking events.
 
         Then fill in the two boxes in Growform and click **Save form settings**:
@@ -42,6 +58,10 @@ Leads from your Growform form can carry a link to their Klariqo lead record. You
         |---|---|
         | **Child Container ID** | The ID of your new container. It starts with `GTM-` and is at the top right in Tag Manager. |
         | **Parent Container ID** | `GTM-TTNF65W`. This is Growform's own container, and it's the same for everyone. |
+
+        <Frame caption="The two IDs for Growform.">
+          <img src="/images/app/growform-paste-two-ids.png" alt="The two container IDs to paste into Growform. The parent ID is GTM-TTNF65W." />
+        </Frame>
       </Tab>
       <Tab title="Yes, both hold my own IDs">
         Leave both IDs in Growform as they are. You add one tag, and your other tags stay as they are.
@@ -51,6 +71,10 @@ Leads from your Growform form can carry a link to their Klariqo lead record. You
         3. Go to **Tags**, then **New**, and choose **Custom HTML**. Paste the code.
         4. Choose the trigger **All Pages**, then click **Save**, **Submit** and **Publish**.
 
+        <Frame caption="Example code. Yours has your own address and key.">
+          <img src="/images/app/growform-own-ids-code.png" alt="The Add one tag step in Klariqo, showing example code with a Copy button." />
+        </Frame>
+
         The code only runs on this form's address. If other forms use the same container, add each form's own code as a separate tag.
       </Tab>
     </Tabs>
@@ -59,9 +83,17 @@ Leads from your Growform form can carry a link to their Klariqo lead record. You
   </Step>
   <Step title="Click your consent wording">
     In Klariqo, click **Open my form**. Go through your form to the last step, typing made-up answers to get there. We list the questions in your form, and you tell us if any of them asks for permission to contact the visitor. Then click your consent wording. Back in Klariqo, check it and click **Approve**. Every lead record will carry this exact wording.
+
+    <Frame caption="Check the wording, then approve it.">
+      <img src="/images/app/growform-approve-wording.png" alt="The Check and approve screen, showing the consent wording that was picked, no consent checkbox, and the phone field." />
+    </Frame>
   </Step>
   <Step title="Send one test lead">
     Click **Open my form** and fill it in once, like a customer would. If your form sends leads straight to a buyer, this test goes to them too, so tell them or pause it first. The lead record shows up in Klariqo, and the link is in `klr_url` under **View leads** in Growform.
+
+    <Frame caption="Your test lead made a record.">
+      <img src="/images/app/growform-record-arrived.png" alt="The A new lead record arrived screen with an example record ID and the See the record button." />
+    </Frame>
   </Step>
 </Steps>
 
