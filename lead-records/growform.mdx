@@ -18,7 +18,7 @@ Leads from your Growform form can carry a link to their Klariqo lead record. You
 
 <Steps>
   <Step title="Prove the address is yours">
-    In Klariqo, open **Lead records**, then **Websites & forms**, and choose **Growform**. Enter your form's address and click **Continue**. Add the TXT record we show you at the company that manages your domain, such as GoDaddy or Cloudflare. It doesn't go in Growform. Then click **Check now**. A new record can take a while to be found, so try again later if the first check fails.
+    In Klariqo, open **Lead records**, then **Websites & forms**, and choose **Growform**. Enter your form's address and click **Continue**. Add the TXT record we show you at the company that manages your domain, such as GoDaddy or Cloudflare. It doesn't go in Growform. Then click **Check now**. A new TXT record can take a while to be found, so try again later if the first check fails.
   </Step>
   <Step title="Add a hidden field in Growform">
     In **Build form**, add a hidden field to the first step. Choose the type **Parameter from URL** and name it `klr_url`. This is where the record link goes.
@@ -58,10 +58,10 @@ Leads from your Growform form can carry a link to their Klariqo lead record. You
     Back in Klariqo, click **Check my form**.
   </Step>
   <Step title="Click your consent wording">
-    In Klariqo, click **Open my form**. Go through your form to the last step, typing made-up answers to get there. We list the questions in your form, and you tell us if any of them asks for permission to contact the visitor. Then click your consent wording. Back in Klariqo, check it and click **Approve**. Every record will carry this exact wording.
+    In Klariqo, click **Open my form**. Go through your form to the last step, typing made-up answers to get there. We list the questions in your form, and you tell us if any of them asks for permission to contact the visitor. Then click your consent wording. Back in Klariqo, check it and click **Approve**. Every lead record will carry this exact wording.
   </Step>
   <Step title="Send one test lead">
-    Click **Open my form** and fill it in once, like a customer would. If your form sends leads straight to a buyer, this test goes to them too, so tell them or pause it first. The record shows up in Klariqo, and the link is in `klr_url` under **View leads** in Growform.
+    Click **Open my form** and fill it in once, like a customer would. If your form sends leads straight to a buyer, this test goes to them too, so tell them or pause it first. The lead record shows up in Klariqo, and the link is in `klr_url` under **View leads** in Growform.
   </Step>
 </Steps>
 
@@ -79,7 +79,7 @@ Replay is off until you [turn it on](/lead-records/add-to-your-form#turn-on-sess
 |---|---|
 | `klr_url` is empty in every lead | Check that both IDs are saved in Growform, that our tag's trigger is **All Pages** if you added it yourself, that you published the container, and that you approved the wording in Klariqo. |
 | `klr_url` is empty now and then | Our script didn't load in time for that visitor. The lead still goes through. |
-| We say more than one form uses this address | A Growform address can only have one form in Klariqo. Email [hello@klariqo.com](mailto:hello@klariqo.com) and we'll fix it. |
+| We say more than one form uses this address | A Growform address can only have one form in Klariqo. Email [hello@klariqo.com](mailto:hello@klariqo.com) and we'll help you sort it out. |
 | The address check fails | Check the TXT record's name and value, wait, and check again. |
 | We say the form has a consent checkbox or asks for permission, but it's an ordinary question | A question with only one checkbox counts as consent. A question with words such as "I agree", "consent", "I authorize" or "May we call you?" counts as asking for permission. Change the question in Growform, publish it, and try again. |
-| Records stop after you edit the form | If you changed the consent wording, set the form up again and approve the new wording. |
+| Lead records stop after you edit the form | If you changed the consent wording, set the form up again and approve the new wording. |
