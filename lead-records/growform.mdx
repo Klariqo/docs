@@ -1,9 +1,9 @@
 ---
 title: "Connect Growform"
-description: "Make a Klariqo lead record for every lead from your Growform form: prove your address, import one file into Google Tag Manager, show us your form, and send a test lead."
+description: "Make Klariqo lead records from your Growform form: prove your address, import one file into Google Tag Manager, show us your form, and send a test lead."
 ---
 
-Every lead from your Growform form can carry a link to its Klariqo lead record. You set it up once per form. Capturing lead records is free.
+Leads from your Growform form can carry a link to their Klariqo lead record. You set it up once per form. Capturing lead records is free.
 
 ## Before you start
 
@@ -12,13 +12,14 @@ Every lead from your Growform form can carry a link to its Klariqo lead record. 
 - A Growform plan that includes custom domains and Google Tag Manager.
 - A Google account for [Google Tag Manager](https://tagmanager.google.com). It's free.
 - Your consent wording as text on the form's last step, near the send button.
+- Nothing in Growform's two Google Tag Manager boxes yet. If they already have IDs, don't replace them: your current tags would stop working. [Contact us](mailto:support@klariqo.com) first.
 - No checkboxes in the form. Forms with a checkbox can't be connected.
 
 ## Set it up
 
 <Steps>
   <Step title="Prove the address is yours">
-    In Klariqo, open **Lead records**, then **Websites & forms**, and choose **Growform**. Enter your form's address and click **Continue**. Add the TXT record you see where you manage your domain, then click **Check now**. A new record can take a while to be found, so try again later if the first check fails.
+    In Klariqo, open **Lead records**, then **Websites & forms**, and choose **Growform**. Enter your form's address and click **Continue**. Add the TXT record we show you at the company that manages your domain, such as GoDaddy or Cloudflare. It doesn't go in Growform. Then click **Check now**. A new record can take a while to be found, so try again later if the first check fails.
   </Step>
   <Step title="Add a hidden field in Growform">
     In **Build form**, add a hidden field to the first step. Choose the type **Parameter from URL** and name it `klr_url`. This is where the record link goes.
@@ -26,7 +27,7 @@ Every lead from your Growform form can carry a link to its Klariqo lead record. 
   <Step title="Import our file into Google Tag Manager">
     In Klariqo, click **Download our file**. It's made for your form.
 
-    1. In Tag Manager, create a **new container** and choose **Web**.
+    1. In Tag Manager, create a **new container** and choose **Web**. New to Tag Manager? Click **Create account** first; it makes your first container too.
     2. Go to **Admin**, then **Import Container**. Choose the file, **Default Workspace** and **Overwrite**, then click **Add to workspace**.
     3. Click **Submit**, then **Publish**.
 
@@ -43,16 +44,16 @@ Every lead from your Growform form can carry a link to its Klariqo lead record. 
     Click **Save form settings**.
   </Step>
   <Step title="Click your consent wording">
-    In Klariqo, click **Open my form**. Go through your form to the last step and click your consent wording. Back in Klariqo, check it and click **Approve**. Every record will carry this exact wording.
+    In Klariqo, click **Open my form**. Go through your form to the last step, typing made-up answers to get there, and click your consent wording. Back in Klariqo, check it and click **Approve**. Every record will carry this exact wording.
   </Step>
   <Step title="Send one test lead">
-    Click **Open my form** and fill it in once, like a customer would. The record shows up in Klariqo, and the link is in `klr_url` under **View leads** in Growform.
+    Click **Open my form** and fill it in once, like a customer would. If your form sends leads straight to a buyer, this test goes to them too, so tell them or pause it first. The record shows up in Klariqo, and the link is in `klr_url` under **View leads** in Growform.
   </Step>
 </Steps>
 
 ## Send the link to your buyer
 
-Pass `klr_url` along with the lead, like any other field. Before you send it, confirm that your buyer accepts the field. Never reject a lead because it's empty.
+Pass `klr_url` along with the lead, like any other field. Before you send it, confirm that your buyer accepts the field. Ask them to accept leads where it's empty, because now and then a lead goes out without it.
 
 ## Turn on session replay
 
