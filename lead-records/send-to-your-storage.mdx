@@ -3,26 +3,47 @@ title: "Send lead records to your own storage"
 description: "Connect an Amazon S3 or Cloudflare R2 bucket once, and every lead record you keep is sent there as a file, named with its lead record ID."
 ---
 
-Connect your bucket once, and each lead record you keep is sent there as a file. Nobody has to download anything. It works with Amazon S3 and Cloudflare R2, and there's no extra cost.
+Every lead record you keep can be saved to your own Amazon S3 or Cloudflare R2 storage, by itself. You connect it once. After that there's nothing to download and nothing to click, and there's no extra cost.
 
-Each file is the same signed ZIP you can download in Klariqo, named with the lead record's ID:
+Each record arrives as the same signed ZIP you can download in Klariqo, named with its lead record ID:
 
 ```text
 KLR-EXAMPLE.klr.zip
 ```
 
-If your form sends the lead record link or ID to your CRM, that ID finds the file in your bucket.
+If your form sends the lead record link or ID to your CRM, that ID finds the file in your storage.
 
-Only the account owner can connect, change or disconnect storage.
+## Before you start
 
-## Amazon S3
+- **You're the owner of your Klariqo account.** Only the owner can connect, change or disconnect storage.
+- **You can sign in to your company's Amazon AWS or Cloudflare account.** If someone else looks after it, send them this page. They need to give you the values listed at the start of the last step.
+- **A place to paste four values** while you work, such as your password manager. One of them is shown only once.
+
+Two words you'll see below: a **bucket** is a folder in your cloud storage, and an **access key** is a username and password that lets Klariqo add files to it.
+
+<Tabs>
+<Tab title="Amazon S3">
 
 <Steps>
   <Step title="Create a bucket">
-    In Amazon S3, create a bucket for your lead records. Keep **Block all public access** on. Note its name and region.
+    1. Sign in to the [AWS console](https://console.aws.amazon.com), type **S3** in the search bar at the top and open it.
+    2. Check the region at the top right. Any region works. Pick the one closest to you.
+    3. Click **Create bucket**.
+    4. Under **Bucket name**, type a name such as `your-company-lead-records`. If Amazon says it's taken, add a few numbers.
+    5. Leave everything else as it is, including **Block all public access**, which should be ticked.
+    6. Click **Create bucket** at the bottom.
+
+    <Frame caption="Note the region and the bucket name. You need both later.">
+      <img src="/images/app/storage-s3-create-bucket.png" alt="Amazon's Create bucket page, with the region US East (N. Virginia) us-east-1 and the bucket name your-company-lead-records." />
+    </Frame>
   </Step>
   <Step title="Create a policy that can only add files">
-    In IAM, create a policy with this JSON. Replace `YOUR-BUCKET` with your bucket's name. A key with this policy can add files. It can't read, list or delete them.
+    A policy is a list of what a key may do. This one lets Klariqo add files to this one bucket. It can't read, list or delete anything.
+
+    1. Type **IAM** in the search bar at the top and open it.
+    2. In the menu on the left, click **Policies**, then **Create policy**.
+    3. Click **JSON**, at the top right of the policy editor.
+    4. Delete everything in the box and paste this:
 
     ```json
     {
@@ -31,35 +52,89 @@ Only the account owner can connect, change or disconnect storage.
         {
           "Effect": "Allow",
           "Action": "s3:PutObject",
-          "Resource": "arn:aws:s3:::YOUR-BUCKET/*"
+          "Resource": "arn:aws:s3:::your-company-lead-records/*"
         }
       ]
     }
     ```
+
+    5. Change `your-company-lead-records` to your bucket's name. Keep the `/*` after it.
+    6. Click **Next**, name the policy `klariqo-add-files`, then click **Create policy**.
+
+    <Frame caption="Only the bucket name changes.">
+      <img src="/images/app/storage-s3-policy.png" alt="Amazon's policy editor in JSON mode, with the policy that allows s3:PutObject on one bucket." />
+    </Frame>
   </Step>
-  <Step title="Create a user and its access key">
-    Create an IAM user for Klariqo, without console access, and attach the policy. Open the user's **Security credentials** and choose **Create access key**. Amazon shows the secret once, so copy both values.
+  <Step title="Create a user for Klariqo">
+    1. Still in IAM, click **IAM users** on the left, then **Create user**.
+    2. Type `klariqo` as the user name. Leave the box about access to the AWS Management Console empty, so nobody can sign in with this user. Click **Next**.
+    3. Choose **Attach policies directly**.
+    4. Search for `klariqo-add-files`, tick it, and click **Next**.
+    5. Click **Create user**.
+
+    <Frame caption="Tick only klariqo-add-files.">
+      <img src="/images/app/storage-s3-attach-policy.png" alt="The Set permissions step, with Attach policies directly chosen and the klariqo-add-files policy ticked." />
+    </Frame>
+  </Step>
+  <Step title="Create the access key">
+    1. Click the `klariqo` user you just made, then **Create access key**.
+    2. Choose **Third-party service**. Amazon suggests other ways to connect. Tick the confirmation box and click **Next**.
+    3. The description is only a note for you. Type something like `Klariqo lead records`, then click **Create access key**.
+    4. Copy the **Access key** and the **Secret access key** somewhere safe before you leave the page. Amazon never shows the secret again. If you lose it, create a new key.
+
+    <Frame caption="Choose Third-party service.">
+      <img src="/images/app/storage-s3-access-key.png" alt="Amazon's list of uses for an access key, with Third-party service selected." />
+    </Frame>
   </Step>
   <Step title="Connect it in Klariqo">
-    Go to **Lead records**, then **Kept**, and click **Connect your storage**. Choose Amazon S3, then paste the bucket name, region, access key ID and secret access key.
+    You need four values: the **bucket name**, its **region**, the **access key** and the **secret access key**.
+
+    1. In Klariqo, go to **Lead records**, then **Kept** (**Kept by you** if you sell leads).
+    2. Next to **Save to your own storage**, click **Connect**.
+    3. Choose **Amazon S3**.
+    4. Enter the bucket name, choose the region, and paste the two keys. Amazon's **Access key** goes in **Access key ID**.
+    5. Click **Connect**.
   </Step>
 </Steps>
 
-<Note>If your bucket encrypts files with your own KMS key, the user also needs `kms:GenerateDataKey` on that key.</Note>
+<Note>If your bucket encrypts files with your own KMS key, the user also needs `kms:GenerateDataKey` on that key. If you didn't set one up, skip this.</Note>
 
-## Cloudflare R2
+</Tab>
+<Tab title="Cloudflare R2">
 
 <Steps>
   <Step title="Create a bucket">
-    In Cloudflare, create an R2 bucket that's only for Klariqo. R2 keys that can add files can also read and list them, so don't share the bucket with anything else.
+    1. Sign in to the [Cloudflare dashboard](https://dash.cloudflare.com) and open **R2 object storage**.
+    2. Click **Create bucket** and type a name, such as `your-company-lead-records`.
+    3. Leave everything else as it is and create the bucket.
+
+    Use this bucket only for Klariqo. An R2 key that can add files can also read and list them, so don't keep anything else in it.
   </Step>
   <Step title="Create a key for that bucket">
-    On the R2 **Overview** page, find **API Tokens** and select **Manage**. Create a token with **Object Read & Write**, limited to that bucket. Copy the **Access Key ID**, the **Secret Access Key** and the address that ends in `r2.cloudflarestorage.com`.
+    1. Go back to the R2 **Overview** page. Under **Account Details**, next to **API Tokens**, click **Manage**.
+    2. Click **Create Account API token**. If you can't, **Create User API token** works too, but it stops working if that person leaves your Cloudflare account.
+    3. Under **Permissions**, choose **Object Read & Write**.
+    4. Limit it to the bucket you just made, not all buckets.
+    5. Create the token.
+    6. Copy the **Access Key ID**, the **Secret Access Key** and the address that ends in `r2.cloudflarestorage.com` before you leave the page. Cloudflare never shows the secret again.
   </Step>
   <Step title="Connect it in Klariqo">
-    Go to **Lead records**, then **Kept**, and click **Connect your storage**. Choose Cloudflare R2, then paste the bucket name, address, access key ID and secret access key.
+    You need four values: the **bucket name**, the **address**, the **access key ID** and the **secret access key**.
+
+    1. In Klariqo, go to **Lead records**, then **Kept** (**Kept by you** if you sell leads).
+    2. Next to **Save to your own storage**, click **Connect**.
+    3. Choose **Cloudflare R2**.
+    4. Enter the bucket name, paste the address into **S3 API address**, then paste the two keys.
+    5. Click **Connect**.
   </Step>
 </Steps>
+
+</Tab>
+</Tabs>
+
+## Check that it worked
+
+On the **Kept** page you now see your bucket's name and how many records are on the way. In your bucket, you see `klariqo-connection-test.txt`, then your lead records as they arrive.
 
 ## What happens when you connect
 
