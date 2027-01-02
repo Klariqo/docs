@@ -78,6 +78,7 @@
           "lead-records/keep-a-lead-record",
           "lead-records/keep-many-lead-records",
           "lead-records/keep-every-lead",
+          "lead-records/send-to-your-storage",
           "lead-records/verify-a-lead-record",
           "lead-records/legal-hold",
           "lead-records/lead-records-in-call-records",

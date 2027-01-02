@@ -1,0 +1,98 @@
+---
+title: "Send lead records to your own storage"
+description: "Connect an Amazon S3 or Cloudflare R2 bucket once, and every lead record you keep is sent there as a file, named with its lead record ID."
+---
+
+Connect your bucket once, and each lead record you keep is sent there as a file. Nobody has to download anything. It works with Amazon S3 and Cloudflare R2, and there's no extra cost.
+
+Each file is the same signed ZIP you can download in Klariqo, named with the lead record's ID:
+
+```text
+KLR-EXAMPLE.klr.zip
+```
+
+If your form sends the lead record link or ID to your CRM, that ID finds the file in your bucket.
+
+Only the account owner can connect, change or disconnect storage.
+
+## Amazon S3
+
+<Steps>
+  <Step title="Create a bucket">
+    In Amazon S3, create a bucket for your lead records. Keep **Block all public access** on. Note its name and region.
+  </Step>
+  <Step title="Create a policy that can only add files">
+    In IAM, create a policy with this JSON. Replace `YOUR-BUCKET` with your bucket's name. A key with this policy can add files. It can't read, list or delete them.
+
+    ```json
+    {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": "s3:PutObject",
+          "Resource": "arn:aws:s3:::YOUR-BUCKET/*"
+        }
+      ]
+    }
+    ```
+  </Step>
+  <Step title="Create a user and its access key">
+    Create an IAM user for Klariqo, without console access, and attach the policy. Open the user's **Security credentials** and choose **Create access key**. Amazon shows the secret once, so copy both values.
+  </Step>
+  <Step title="Connect it in Klariqo">
+    Go to **Lead records**, then **Kept**, and click **Connect your storage**. Choose Amazon S3, then paste the bucket name, region, access key ID and secret access key.
+  </Step>
+</Steps>
+
+<Note>If your bucket encrypts files with your own KMS key, the user also needs `kms:GenerateDataKey` on that key.</Note>
+
+## Cloudflare R2
+
+<Steps>
+  <Step title="Create a bucket">
+    In Cloudflare, create an R2 bucket that's only for Klariqo. R2 keys that can add files can also read and list them, so don't share the bucket with anything else.
+  </Step>
+  <Step title="Create a key for that bucket">
+    On the R2 **Overview** page, find **API Tokens** and select **Manage**. Create a token with **Object Read & Write**, limited to that bucket. Copy the **Access Key ID**, the **Secret Access Key** and the address that ends in `r2.cloudflarestorage.com`.
+  </Step>
+  <Step title="Connect it in Klariqo">
+    Go to **Lead records**, then **Kept**, and click **Connect your storage**. Choose Cloudflare R2, then paste the bucket name, address, access key ID and secret access key.
+  </Step>
+</Steps>
+
+## What happens when you connect
+
+Klariqo adds a small file called `klariqo-connection-test.txt` to your bucket. If that works, you're connected. If it doesn't, you see what to fix and nothing is saved. You can delete the test file.
+
+Lead records you keep from then on are sent automatically. To send the ones you kept earlier, click **Send the ones you've already kept**.
+
+A new lead record can take a few minutes to arrive, because we wait for its timestamp and, if the form uses it, its session replay.
+
+## Good to know
+
+- **We never replace a file.** If your bucket already has a file with the same name, we leave it alone and tell you.
+- **Your key is encrypted** and never shown again. To change it, connect again with a new one.
+- **Records are kept in Klariqo too**, for their five years.
+- **The visitor's network address and location aren't in the file.** You can see them in Klariqo when you're signed in.
+
+## If sending stops
+
+We email the account owner once, and the **Kept** page shows the reason. Fix it, connect again, and the waiting records are sent.
+
+| What you see | What to check |
+| --- | --- |
+| The key didn't work | The key was deleted or turned off, or wasn't copied in full. Create a new one. |
+| The key isn't allowed to add files | The policy or token doesn't cover this bucket. |
+| We couldn't find the bucket | The bucket name, and for R2, the address. |
+| Different region | Choose the region shown for the bucket in Amazon S3. |
+| We couldn't reach your storage | Try again in a few minutes. |
+
+## Changing or disconnecting
+
+If you connect a different bucket, new records go there. If you disconnect, sending stops. Either way, files already in your bucket stay where they are.
+
+## Related
+
+- [Keep every lead automatically](/lead-records/keep-every-lead)
+- [Keep records by API](/lead-records/keep-by-api)
